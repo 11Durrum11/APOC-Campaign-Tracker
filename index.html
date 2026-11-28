@@ -126,7 +126,7 @@
        title-height on EVERY screen — no dead space above the hub,
        nothing to scroll past before anything is open. */
     min-height:0;margin:0 -16px;padding:6px 24px 6px;
-    display:flex;flex-direction:column;justify-content:flex-start;
+    display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;column-gap:28px;justify-content:flex-start;
     border-bottom:1px solid var(--card-border);
   }
   .hero::before{
@@ -145,6 +145,17 @@
   .hero[data-sky="Rare"]::before{background:linear-gradient(180deg,hsla(264,16%,34%,.42),hsla(222,22%,10%,.66) 56%,hsl(222 22% 10%))}
   .hero[data-sky="Hatestorm"]::before{background:linear-gradient(180deg,hsla(350,32%,22%,.48),hsla(222,22%,10%,.72) 56%,hsl(222 22% 10%))}
   .hero-copy{position:relative;z-index:3;max-width:760px;text-shadow:0 2px 14px rgba(0,0,0,.72)}
+  /* The Table Reconvenes lives in the hero, beside the header
+     (Shaun, 2026-11-28): unnested out of its hub button/panel and
+     set up top, always on show, above the buttons. On phones it
+     stacks full-width under the header copy. */
+  .hero-recon{position:relative;z-index:3;margin-left:auto;text-align:right;text-shadow:0 2px 14px rgba(0,0,0,.72)}
+  .hero-recon .timer{justify-content:flex-end;margin-top:8px}
+  .hero-recon-sub{margin:2px 0 0;font-size:.85rem;color:var(--muted-foreground)}
+  @media (max-width:760px){
+    .hero-recon{margin-left:0;text-align:left;margin-top:10px}
+    .hero-recon .timer{justify-content:flex-start}
+  }
   .eyebrow{margin:0 0 2px;color:var(--primary);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
   /* "SYSTEM HUB" small-caps line directly under the APOC Survival
      heading (Shaun, 2026-11-07) — it replaces the old "APOC System
@@ -186,7 +197,7 @@
      bubble's lower half. When either top bubble is open, the hero
      grows tall enough for the whole panel — nothing clipped, no
      inner scroll box. The toggle listener below sets .bubble-open. */
-  #reconPanel .timer{justify-content:flex-start;margin-top:10px}
+  .hero-recon .timer{margin-top:8px}
   .countdown-date{font-size:1.1rem;margin:2px 0 0}
   .timer{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .timer div{min-width:64px;text-align:center;background:var(--secondary);border:1px solid var(--border);border-radius:10px;padding:6px 8px}
@@ -808,9 +819,21 @@
           .catch(function () {});
       </script>
     </div>
+    <div class="hero-recon" aria-label="The table reconvenes">
+      <p class="eyebrow">The Table Reconvenes</p>
+      <p class="countdown-date" id="nextSessionLabel">Sunday, December 6, 2026 at 11:00 AM</p>
+      <p class="hero-recon-sub">Every other Sunday · 11:00 AM · Phoenix</p>
+      <div class="timer" id="cdTimer" aria-label="Countdown to the next session">
+        <div><b id="cdDays">—</b><span>Days</span></div>
+        <div><b id="cdHours">—</b><span>Hours</span></div>
+        <div><b id="cdMins">—</b><span>Minutes</span></div>
+        <div><b id="cdSecs">—</b><span>Seconds</span></div>
+      </div>
+      <p class="countdown-note muted" id="cdNote" style="margin:6px 0 0;font-size:.85rem">Until the table reconvenes</p>
+    </div>
   </header>
 
-  <!-- 2 / The table reconvenes -->
+  <!-- 2 / The table reconvenes — lives in the hero, beside the header -->
   
 
   <!-- 3 / APOC System Hub -->
@@ -979,9 +1002,6 @@
       </div>
       <div class="hub-item">
         <button class="hub-btn" type="button" data-hub-action="cosmetology" aria-expanded="false" id="cosmetologyButton" title="Open Cosmetology — the Crystal Sphere, Realmspace around Toril"><span class="hub-name">Cosmetology</span></button>
-      </div>
-      <div class="hub-item">
-        <button class="hub-btn" type="button" data-hub-action="reconvenes" aria-expanded="false" id="reconButton" title="Open The Table Reconvenes — the countdown to the next session"><span class="hub-name">The Table Reconvenes</span></button>
       </div>
       <div class="hub-item hub-spacer" aria-hidden="true"></div>
       <div class="hub-item">
@@ -1187,19 +1207,6 @@
     <p class="sky-fact" id="skyFact">Regular fog over the Bastion — steady, thick, England-like. Only regular fog ever falls inside the walls.</p>
     <p class="sky-note" id="skyNote">Out in the badlands all around the Bastion, the set weather rules. The Fog of Life is inert and untouchable. The sky is grey or worse: no sun, no stars, no moon.</p>
   </section>
-
-  <section class="panel hub-content-panel" id="reconPanel" hidden aria-label="The table reconvenes">
-    <p class="eyebrow">Every other Sunday · 11:00 AM · Phoenix</p>
-    <p class="countdown-date" id="nextSessionLabel">Sunday, November 8, 2026 at 11:00 AM</p>
-    <div class="timer" id="cdTimer" aria-label="Countdown to the next session">
-      <div><b id="cdDays">—</b><span>Days</span></div>
-      <div><b id="cdHours">—</b><span>Hours</span></div>
-      <div><b id="cdMins">—</b><span>Minutes</span></div>
-      <div><b id="cdSecs">—</b><span>Seconds</span></div>
-    </div>
-    <p class="countdown-note muted" id="cdNote" style="margin:6px 0 0;font-size:.85rem">Until the table reconvenes</p>
-  </section>
-
 
   <section class="panel hub-content-panel" id="trackerPanel" hidden aria-label="Campaign Status Tracker">
     <p class="eyebrow">Campaign status</p>
@@ -1649,7 +1656,7 @@ function toggleHubPanel(panelId, btnId){
   if (!panel || !btn) return;
   const opening = panel.hidden;
   document.querySelectorAll(".hub-content-panel").forEach(p => { p.hidden = true; });
-  ["canonButton", "trackerButton", "lairButton", "cosmetologyButton", "skyButton", "reconButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
+  ["canonButton", "trackerButton", "lairButton", "cosmetologyButton", "skyButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
   panel.hidden = !opening;
   btn.setAttribute("aria-expanded", opening ? "true" : "false");
   if (opening) {
@@ -1668,8 +1675,6 @@ function activateHub(btn){
     toggleHubPanel("cosmetologyPanel", "cosmetologyButton");
   } else if (action === "sky") {
     toggleHubPanel("skyPanel", "skyButton");
-  } else if (action === "reconvenes") {
-    toggleHubPanel("reconPanel", "reconButton");
   } else if (action === "gallery") {
     openGallery();
   }
@@ -2649,7 +2654,7 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
   if (!row) return;
   var ORDER_KEY = "apoc-hub-button-order";
   /* Keys in the order the buttons ship in — this IS the default. */
-  var KEYS = ["tracker","tavern","lair","weather","blendcrafter","critgen","vtt","encounter","canon","sky","cosmetology","reconvenes","empty","johnshouse","calendar"];
+  var KEYS = ["tracker","tavern","lair","weather","blendcrafter","critgen","vtt","encounter","canon","sky","cosmetology","empty","johnshouse","calendar"];
   var items = Array.prototype.slice.call(row.querySelectorAll(".hub-item"));
   if (items.length !== KEYS.length) return;
   var byKey = {};
