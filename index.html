@@ -240,9 +240,11 @@
   /* Laptop side (Shaun, 2026-11-29): the "?" help badge and the
      "Hold any button — or hover on a computer…" line are gone on
      wide screens. They stay on phones, where the press-and-hold
-     help is the table's route. The hover/press help itself is
-     untouched — only the badge and the line are hidden. (Placed
-     after both base rules so it wins at equal specificity.) */
+     help is the table's route. The mouse-hover bubble itself was
+     also removed later in the same call (see the press-and-hold
+     script at the end of the body); press-and-hold on touch is
+     unchanged. (Placed after both base rules so it wins at
+     equal specificity.) */
   @media (min-width:761px){
     .hub-help-q{display:none}
     .hub-help-line{display:none}
@@ -2556,10 +2558,14 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
 
 
 <script>
-/* Press-and-hold help (Shaun, 2026-11-18): the hover
-   explanations work on BOTH sides — hover with a mouse, and on
-   touch screens press and hold any control to read what it
-   does, without the control firing. Same words both sides. */
+/* Press-and-hold help (Shaun, 2026-11-18): on touch screens,
+   press and hold any control to read what it does, without the
+   control firing. The mouse-hover bubble that used to mirror it
+   on computers was REMOVED at Shaun's word (2026-11-29, "that
+   hover help on the laptop needs to go") — the handlers below
+   still stash a hovered control's title so the browser's own
+   tooltip doesn't take the bubble's place, but no bubble is
+   shown for a mouse. Press-and-hold on touch is unchanged. */
 (() => {
   let timer = null, target = null, sx = 0, sy = 0, fired = false;
   const tip = document.createElement("div");
@@ -2581,11 +2587,12 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
   }
   function hide(){ tip.hidden = true; }
   function cancel(){ if (timer) { clearTimeout(timer); timer = null; } }
-  /* Mouse hover (2026-11-21, hover-help enlargement): the mouse
-     sees the same bubble at the same size — hovering a titled
-     control shows its title in the bubble; the title is stashed
-     while the bubble is up so the native tooltip does not double
-     it, and restored when the pointer leaves. */
+  /* Mouse hover (2026-11-21, hover-help enlargement; bubble
+     REMOVED 2026-11-29 at Shaun's word): hovering a titled
+     control no longer shows the bubble on the computer side.
+     The title is still stashed while the pointer is over the
+     control so the browser's native tooltip does not appear
+     either, and restored when the pointer leaves. */
   let hoverEl = null, hoverText = "";
   function showText(el, text){
     tip.textContent = text;
@@ -2613,7 +2620,8 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
     if (!text) return;
     hoverEl = el; hoverText = text;
     el.removeAttribute("title");
-    showText(el, text);
+    /* No bubble for the mouse (Shaun, 2026-11-29): the stash
+       above is all that happens on hover now. */
   }, true);
   document.addEventListener("pointerout", e => {
     if (e.pointerType !== "mouse") return;
