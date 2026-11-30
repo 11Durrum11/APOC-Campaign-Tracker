@@ -513,6 +513,7 @@
     </div>
     <p class="init-nownext" id="initNowNext" title="Whose turn it is now, and who acts next"></p>
     </div>
+    <div class="init-block" data-block="saved"><div class="init-saved-head"><h4 data-savedfold="1" title="Fights that were run and saved when the board closed — Load brings one back">Saved scenarios <span class="init-foldglyph" id="initSavedGlyph">\u25B8</span></h4><button type="button" class="init-lock-btn" id="initClearLogBtn" title="Clear the combat log — tap once to arm it, tap again to clear it. Saved scenarios keep their own logs">Clear log</button></div><div class="init-saved" id="initSaved"></div></div>
     <div class="init-controls init-block" data-block="bar">
       <span class="init-turnbox" data-mk="turn" data-mkgrp="bar"><button type="button" class="init-turn-zone" id="initPrevBtn" aria-label="Prev turn" title="Move the turn back to the previous combatant">−</button><span class="init-turn-word" aria-hidden="true">Turn</span><button type="button" class="init-turn-zone" id="initNextBtn" aria-label="Next turn" title="Move the turn to the next combatant — someone delaying is skipped">+</button></span>
       <span class="init-rollbox" id="initRollBox" data-mk="initRollAllBtn" data-mkgrp="bar" aria-pressed="false"><button type="button" class="init-roll-zone" id="initRollingOnBtn" aria-label="Rolling initiative on" title="Rolling initiative on: everyone re-rolls initiative and the order re-sorts at the start of every new round">On</button><button type="button" class="init-roll-zone" id="initRollAllBtn" title="Roll a fresh d20 + modifier for everyone and go back to rolled order">Roll ALL</button><button type="button" class="init-roll-zone" id="initRollingOffBtn" aria-label="Rolling initiative off" title="Rolling initiative off: the order stays fixed">Off</button></span>
@@ -528,7 +529,6 @@
         <button type="button" class="btn" id="initMultiCancelBtn" title="Leave multi-target mode without dealing anything">Done</button>
       </div>
     </div>
-    <div class="init-block" data-block="saved"><div class="init-saved-head"><h4 data-savedfold="1" title="Fights that were run and saved when the board closed — Load brings one back">Saved scenarios <span class="init-foldglyph" id="initSavedGlyph">\u25B8</span></h4><button type="button" class="init-lock-btn" id="initClearLogBtn" title="Clear the combat log — tap once to arm it, tap again to clear it. Saved scenarios keep their own logs">Clear log</button></div><div class="init-saved" id="initSaved"></div></div>
     <div class="init-party init-block" data-block="party" id="initParty" hidden>
       <div class="init-party-head"><h4 title="The saved PC roster — the Add party button drops them all onto the board">PC roster</h4><button type="button" class="btn" id="initPartyAddBtn" data-mk="initPartyAddBtn" data-mkgrp="partyhead" title="Drop the whole PC roster onto the board — each member rolls their own initiative">Add party</button></div>
       <div id="initPartyRows"></div>
@@ -2227,7 +2227,7 @@ window.addEventListener("pagehide", () => {
   var ROW2 = ["delay", "ready", "surprised", "clocks", "hp", "tmp", "nl", "cr", "amt", "hint", "status"];
   var PROW = ["pic", "name", "mod", "ac", "hp", "fort", "ref", "will", "state", "del"];
   var SROW = ["body", "btns"];
-  var BLOCKS = ["header", "bar", "party", "form", "list", "log"];
+  var BLOCKS = ["header", "saved", "bar", "party", "form", "list", "log"];
   var CONTS = { head: ".init-head", bar: ".init-controls", form: ".init-form", partyadd: ".init-party-add", logbar: ".init-saved-head", partyhead: ".init-party-head" };
   var slice = function (nl) { return Array.prototype.slice.call(nl); };
   slice(bar.querySelectorAll(".btn")).forEach(function (b) { if (b.closest("[data-mk]")) return; b.setAttribute("data-mk", b.id); b.setAttribute("data-mkgrp", "bar"); });
@@ -2252,6 +2252,18 @@ window.addEventListener("pagehide", () => {
   function validList(stored, known) {
     var out = (stored || []).filter(function (k) { return known.indexOf(k) >= 0; });
     known.forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+    return out;
+  }
+  function validBlocks(stored) {
+    /* v51.124: Saved scenarios became a normal block, seated directly
+       under the header (below the Non-combat tally and Reset timers).
+       A blocks record with no "saved" entry predates the move — seat
+       it under the header rather than letting validList append it at
+       the end. Records saved after the move carry "saved" wherever it
+       was dragged and are respected as-is. */
+    var had = (stored || []).indexOf("saved") >= 0;
+    var out = validList(stored, BLOCKS);
+    if (!had) { var si = out.indexOf("saved"); if (si >= 0) out.splice(si, 1); var hi = out.indexOf("header"); out.splice(hi >= 0 ? hi + 1 : 0, 0, "saved"); }
     return out;
   }
   function validPlace(stored) {
@@ -2289,7 +2301,7 @@ window.addEventListener("pagehide", () => {
   rec.prow = validList(rec.prow, PROW);
   if (!prowHadState) { var psi = rec.prow.indexOf("state"), pdi = rec.prow.indexOf("del"); if (psi >= 0 && pdi >= 0 && psi > pdi) { rec.prow.splice(psi, 1); rec.prow.splice(rec.prow.indexOf("del"), 0, "state"); } }
   rec.srow = validList(rec.srow, SROW);
-  rec.blocks = validList(rec.blocks, BLOCKS);
+  rec.blocks = validBlocks(rec.blocks);
   rec.bwidth = rec.bwidth || {};
   rec.scale = rec.scale || {};
   rec.nudge = rec.nudge || {};
@@ -2305,7 +2317,7 @@ window.addEventListener("pagehide", () => {
     return JSON.parse(JSON.stringify({ place: rec.place, lines: rec.lines, prow: rec.prow, srow: rec.srow, blocks: rec.blocks, bwidth: rec.bwidth, scale: rec.scale, nudge: rec.nudge }));
   }
   function adoptLayout(lay) {
-    rec = { place: validPlace(lay.place || {}), lines: validLines(lay.lines), prow: validList(lay.prow, PROW), srow: validList(lay.srow, SROW), blocks: validList(lay.blocks, BLOCKS), bwidth: JSON.parse(JSON.stringify(lay.bwidth || {})), scale: JSON.parse(JSON.stringify(lay.scale || {})), nudge: JSON.parse(JSON.stringify(lay.nudge || {})) };
+    rec = { place: validPlace(lay.place || {}), lines: validLines(lay.lines), prow: validList(lay.prow, PROW), srow: validList(lay.srow, SROW), blocks: validBlocks(lay.blocks), bwidth: JSON.parse(JSON.stringify(lay.bwidth || {})), scale: JSON.parse(JSON.stringify(lay.scale || {})), nudge: JSON.parse(JSON.stringify(lay.nudge || {})) };
     bases = {}; innerBases = new WeakMap();
     applyPlace(); applyBlocks();
     if (typeof renderInitiative === "function") renderInitiative();
@@ -2348,12 +2360,9 @@ window.addEventListener("pagehide", () => {
       var w = rec.bwidth[k];
       b.style.width = (w && w < 100) ? w + "%" : "";
     });
-    /* Saved scenarios is locked in place (Shaun, 2026-11-20): directly
-       below the buttons, above every result — it is not in BLOCKS, so
-       no saved layout, drag or reset can move it; this pins it back
-       under the action bar after every reorder. */
-    var sv = panel.querySelector('[data-block="saved"]'), bb = panel.querySelector('[data-block="bar"]');
-    if (sv && bb) bb.after(sv);
+    /* v51.124: the 2026-11-20 pin is retired — Saved scenarios is a
+       normal block in BLOCKS now, seated under the header by default
+       and movable like every other block. */
   }
 
   /* ---- looks: continuous scale, nudge, selection, clamp ---- */
@@ -2540,7 +2549,7 @@ window.addEventListener("pagehide", () => {
   });
 
   /* Block grips: one strip per block, visible only while editing. */
-  var BLOCK_NAMES = { header: "Header", bar: "Action bar", party: "PC roster", form: "Add foe", list: "Combatants", log: "Combat log" };
+  var BLOCK_NAMES = { header: "Header", saved: "Saved scenarios", bar: "Action bar", party: "PC roster", form: "Add foe", list: "Combatants", log: "Combat log" };
   Object.keys(BLOCK_NAMES).forEach(function (k) {
     var b = panel.querySelector('[data-block="' + k + '"]'); if (!b) return;
     var g = document.createElement("div");
