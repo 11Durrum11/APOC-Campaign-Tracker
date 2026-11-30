@@ -148,10 +148,20 @@
   /* The Table Reconvenes lives in the hero, beside the header
      (Shaun, 2026-11-28): unnested out of its hub button/panel and
      set up top, always on show, above the buttons. On phones it
-     stacks full-width under the header copy. */
+     stacks full-width under the header copy.
+     Computer side (Shaun, 2026-11-29): ONE row — the APOC Survival
+     header, then the reconvenes line next to it running all the way
+     to "Phoenix", then the actual countdown next to that. The
+     reconvenes block is a flex row on wide screens only: text
+     segment, then the timer segment. Phones keep the stack. */
   .hero-recon{position:relative;z-index:3;margin-left:auto;text-align:right;text-shadow:0 2px 14px rgba(0,0,0,.72)}
   .hero-recon .timer{justify-content:flex-end;margin-top:8px}
   .hero-recon-sub{margin:2px 0 0;font-size:.85rem;color:var(--muted-foreground)}
+  @media (min-width:761px){
+    .hero-recon{display:flex;align-items:flex-start;gap:22px}
+    .hero-recon-count .timer{flex-wrap:nowrap;margin-top:2px}
+    .hero-recon-count .countdown-note{text-align:right}
+  }
   @media (max-width:760px){
     .hero-recon{margin-left:0;text-align:left;margin-top:10px}
     .hero-recon .timer{justify-content:flex-start}
@@ -227,6 +237,16 @@
   .hub-share-note{font-size:11.5px;opacity:.85}
   .hub-help-line{font-size:11.5px;opacity:.75;margin:0 0 6px;text-align:right}
   .hub-help-q{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid #f3c969;border-radius:50%;color:#f3c969;font-weight:700;font-size:12.5px;cursor:help;flex:none}
+  /* Laptop side (Shaun, 2026-11-29): the "?" help badge and the
+     "Hold any button — or hover on a computer…" line are gone on
+     wide screens. They stay on phones, where the press-and-hold
+     help is the table's route. The hover/press help itself is
+     untouched — only the badge and the line are hidden. (Placed
+     after both base rules so it wins at equal specificity.) */
+  @media (min-width:761px){
+    .hub-help-q{display:none}
+    .hub-help-line{display:none}
+  }
   /* Share menu (Shaun, 2026-11-18 — "shareable to every available
      aspect", both halves): every shareable piece of the campaign
      gets a row; where the device has a share sheet the row shares
@@ -820,16 +840,20 @@
       </script>
     </div>
     <div class="hero-recon" aria-label="The table reconvenes">
-      <p class="eyebrow">The Table Reconvenes</p>
-      <p class="countdown-date" id="nextSessionLabel">Sunday, December 6, 2026 at 11:00 AM</p>
-      <p class="hero-recon-sub">Every other Sunday · 11:00 AM · Phoenix</p>
-      <div class="timer" id="cdTimer" aria-label="Countdown to the next session">
-        <div><b id="cdDays">—</b><span>Days</span></div>
-        <div><b id="cdHours">—</b><span>Hours</span></div>
-        <div><b id="cdMins">—</b><span>Minutes</span></div>
-        <div><b id="cdSecs">—</b><span>Seconds</span></div>
+      <div class="hero-recon-text">
+        <p class="eyebrow">The Table Reconvenes</p>
+        <p class="countdown-date" id="nextSessionLabel">Sunday, December 6, 2026 at 11:00 AM Phoenix</p>
+        <p class="hero-recon-sub">Every other Sunday · 11:00 AM · Phoenix</p>
       </div>
-      <p class="countdown-note muted" id="cdNote" style="margin:6px 0 0;font-size:.85rem">Until the table reconvenes</p>
+      <div class="hero-recon-count">
+        <div class="timer" id="cdTimer" aria-label="Countdown to the next session">
+          <div><b id="cdDays">—</b><span>Days</span></div>
+          <div><b id="cdHours">—</b><span>Hours</span></div>
+          <div><b id="cdMins">—</b><span>Minutes</span></div>
+          <div><b id="cdSecs">—</b><span>Seconds</span></div>
+        </div>
+        <p class="countdown-note muted" id="cdNote" style="margin:6px 0 0;font-size:.85rem">Until the table reconvenes</p>
+      </div>
     </div>
   </header>
 
@@ -1630,7 +1654,7 @@ function tickCountdown(){
   const label = new Intl.DateTimeFormat("en-US", { timeZone:"America/Phoenix", weekday:"long", month:"long", day:"numeric", year:"numeric" }).format(new Date(start));
   $("nextSessionLabel").textContent = inSession
     ? `The table is gathered now — session began ${label} at 11:00 AM`
-    : `${label} at 11:00 AM`;
+    : `${label} at 11:00 AM Phoenix`;
   /* The digits count to the session END while a session is running
      and to the next session's start otherwise — say which, so the
      numbers never sit under the wrong label (bug sweep, 2026-11-08). */
