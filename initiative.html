@@ -529,34 +529,6 @@
         <button type="button" class="btn" id="initMultiCancelBtn" title="Leave multi-target mode without dealing anything">Done</button>
       </div>
     </div>
-    <div class="init-party init-block" data-block="party" id="initParty" hidden>
-      <div class="init-party-head"><h4 title="The saved PC roster — the Add party button drops them all onto the board">PC roster</h4><button type="button" class="btn" id="initPartyAddBtn" data-mk="initPartyAddBtn" data-mkgrp="partyhead" title="Drop the whole PC roster onto the board — each member rolls their own initiative">Add party</button></div>
-      <div id="initPartyRows"></div>
-      <div class="init-party-add">
-        <input id="initPartyName" data-mk="pname" data-mkgrp="partyadd" type="text" placeholder="New member name" aria-label="New party member name" title="Name of a new party member">
-        <button type="button" class="btn" data-mk="padd" data-mkgrp="partyadd" id="initPartyNewBtn" title="Add this member to the roster">Add member</button>
-      </div>
-    </div>
-    <div class="init-form init-block folded" data-block="form">
-      <button type="button" class="btn" id="initAddFoeBtn" data-mk="addfoe" data-mkgrp="form" aria-expanded="false" title="Add a foe — tap to open the combatant line nested under this button; tap again to fold it away">Add foe</button>
-      <input id="initName" data-mk="name" data-mkgrp="form" type="text" placeholder="Combatant name" aria-label="Combatant name" title="The combatant's name">
-      <input id="initTotal" data-mk="total" data-mkgrp="form" type="number" placeholder="Init" aria-label="Initiative total — leave blank to roll" title="Initiative total — type it, or leave blank to roll d20 + Mod">
-      <input id="initMod" data-mk="mod" data-mkgrp="form" type="number" placeholder="Mod" aria-label="Initiative modifier, used when rolling" title="Initiative modifier, used when the total is rolled for you">
-      <input id="initAc" data-mk="ac" data-mkgrp="form" type="number" placeholder="AC" aria-label="Armour class" title="Armour class">
-      <input id="initHp" data-mk="hp" data-mkgrp="form" type="number" placeholder="HP" aria-label="Hit points — starts full" title="Hit points — the combatant starts at full">
-      <input id="initQty" data-mk="qty" data-mkgrp="form" type="number" value="1" min="1" max="50" aria-label="Quantity to add" title="How many to add at once — they land numbered, like Goblin 1, Goblin 2">
-      <button type="button" class="btn" data-mk="add" data-mkgrp="form" id="initAddBtn" title="Add the combatant to the board">Add</button>
-    </div>
-    <div class="init-block" data-block="list"><div id="initPicChooser" class="init-pic-chooser" hidden>
-      <span class="init-pic-for" id="initPicFor"></span>
-      <button type="button" class="btn" id="initPicUploadBtn" title="Upload a picture from this device — it is stored with the campaign pictures, and the link is what stays on the row">Upload a picture</button>
-      <input type="url" id="initPicUrl" placeholder="…or paste a picture link" aria-label="Picture link" title="Paste a link to a picture instead of uploading one">
-      <button type="button" class="btn" id="initPicUrlBtn" title="Use the pasted link as the picture">Set link</button>
-      <button type="button" class="btn" id="initPicCloseBtn" data-nohold aria-label="Close the picture picker" title="Close the picture picker">✕</button>
-      <button type="button" class="btn" id="initPicRemoveBtn" title="Take the picture off — the slot goes back to empty">Remove</button>
-      <span class="init-pic-note" id="initPicNote"></span>
-    </div><input type="file" id="initPicFile" accept="image/*" hidden title="The device file picker for picture uploads"><div class="init-list" id="initList"></div></div>
-    <div class="init-block" data-block="log"><div class="init-log" id="initLog"></div></div>
   </section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1215,7 +1187,7 @@ const ROW2_KEYS = ["delay","ready","surprised","clocks","hp","tmp","nl","cr","am
 const PARTYROW_KEYS = ["pic","name","mod","ac","hp","fort","ref","will","state","del"];
 const SAVED_KEYS = ["body","btns"];
 function renderInitiative(){
-  const wrap = $("initList"); if (!wrap) return;
+  const wrap = $("initList");
   if (initPicTarget && !initPicObj()) initPicClose();
   renderInitSaved();
   renderInitLog();
@@ -1234,7 +1206,7 @@ function renderInitiative(){
   const nn = $("initNowNext");
   if (!rows.length) {
     nn.textContent = "";
-    wrap.innerHTML = '';
+    if (wrap) wrap.innerHTML = '';
     paintPartyStates();
     return;
   }
@@ -1245,6 +1217,11 @@ function renderInitiative(){
     const ni = initNextIdx(rows, ti, 1);
     nn.textContent = "Now: " + rows[ti].name + " · Next: " + rows[ni].name;
   }
+  /* v51.125: the combatant list block is gone from the page (Shaun's
+     order) — everything above (saved scenarios, log, arms, pills,
+     round, clocks, now/next) still paints; only the row build and
+     its wiring are skipped when there is no list to build into. */
+  if (!wrap) return;
   const statusOptions = '<option value="">+ Status</option>' + Object.keys(INIT_CONDITIONS).map(k => '<option value="' + esc(k) + '">' + esc(k) + '</option>').join("");
   const rowOpen = initRowOpenSet();
   const arrangingNow = document.body.classList.contains("init-arranging");
@@ -1914,36 +1891,8 @@ function initPicSet(url){
   if (kind === "party") renderParty(); else renderInitiative();
   initPicClose();
 }
-$("initPicCloseBtn").addEventListener("click", initPicClose);
-$("initPicRemoveBtn").addEventListener("click", () => initPicSet(""));
-$("initPicUrlBtn").addEventListener("click", () => {
-  const v = $("initPicUrl").value.trim();
-  if (v) initPicSet(v);
-});
-$("initPicUrl").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { e.preventDefault(); const v = e.target.value.trim(); if (v) initPicSet(v); }
-  else if (e.key === "Escape") { e.preventDefault(); initPicClose(); }
-});
-$("initPicUploadBtn").addEventListener("click", () => { const f = $("initPicFile"); if (f) f.click(); });
-$("initPicFile").addEventListener("change", async (e) => {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = "";
-  if (!file || !initPicTarget) return;
-  const note = $("initPicNote");
-  if (!db || !db.storage) { if (note) note.textContent = "Uploads aren't reachable from here — paste a link instead."; return; }
-  if (file.size > 10 * 1024 * 1024) { if (note) note.textContent = "That picture is over 10 MB — pick a smaller one, or paste a link."; return; }
-  if (note) note.textContent = "Uploading…";
-  const ext = ((file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "")) || "jpg";
-  const path = "portraits/" + initPicTarget.id + "-" + Date.now() + "." + ext;
-  try {
-    const up = await db.storage.from("cody-artwork").upload(path, file, { upsert: true, contentType: file.type || undefined });
-    if (up.error) throw up.error;
-    const pub = db.storage.from("cody-artwork").getPublicUrl(path);
-    const url = pub && pub.data && pub.data.publicUrl;
-    if (!url) throw new Error("no public url");
-    initPicSet(url);
-  } catch (err) { if (note) note.textContent = "The upload didn't go through — paste a link instead."; }
-});
+/* v51.125: the picture chooser is gone with the blocks below the
+   action bar (Shaun's order) — its wiring went with it. */
 /* One surface (Shaun, 2026-11-20): the add-combatant form and
    the roster's add form stand open on the page — no nesting
    inside toggle buttons. */
@@ -2116,32 +2065,16 @@ $("initFightABtn").addEventListener("click", () => initSwitchFight("A"));
 $("initFightBBtn").addEventListener("click", () => initSwitchFight("B"));
 $("initMultiBtn").addEventListener("click", () => { if (!initMultiMode) initSetMulti(true); else initMultiApply(); });
 $("initMultiCancelBtn").addEventListener("click", () => initSetMulti(false));
-$("initAddBtn").addEventListener("click", initAdd);
-$("initAddFoeBtn").addEventListener("click", () => {
-  const b = $("initAddFoeBtn"), form = document.querySelector("#initiativePanel .init-form");
-  if (!form) return;
-  const open = form.classList.contains("folded");
-  form.classList.toggle("folded", !open); if (b) b.setAttribute("aria-expanded", String(open));
-  if (open) { const n = $("initName"); if (n) n.focus(); }
-});
 $("initNextBtn").addEventListener("click", initNext);
 $("initPrevBtn").addEventListener("click", initPrev);
 $("initRollAllBtn").addEventListener("click", initRollAll);
 $("initResetBtn").addEventListener("click", initReset);
 $("initClearBtn").addEventListener("click", initClear);
 $("initUndoBtn").addEventListener("click", initUndo);
-$("initPartyAddBtn").addEventListener("click", initAddParty);
 $("initPartyBtn").addEventListener("click", () => { const p = $("initParty"); if (p) { p.hidden = !p.hidden; if (!p.hidden) renderParty(); } });
 $("initChimeBtn").addEventListener("click", () => {
   try { localStorage.setItem("apoc-personal-chime", initChimeOn() ? "0" : "1"); } catch (e) {}
   initChimeBtnLabel();
-});
-$("initPartyNewBtn").addEventListener("click", () => {
-  const inp = $("initPartyName");
-  const name = inp.value.trim(); if (!name) { inp.focus(); return; }
-  initState.party = (initState.party || []).concat([partyNorm({ name })]);
-  inp.value = "";
-  saveInitiative(); renderParty();
 });
 ["initName", "initTotal", "initMod", "initAc", "initHp", "initQty"].forEach(id => { const el = $(id); if (el) el.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); initAdd(); } }); });
 initChimeBtnLabel();
@@ -2227,7 +2160,7 @@ window.addEventListener("pagehide", () => {
   var ROW2 = ["delay", "ready", "surprised", "clocks", "hp", "tmp", "nl", "cr", "amt", "hint", "status"];
   var PROW = ["pic", "name", "mod", "ac", "hp", "fort", "ref", "will", "state", "del"];
   var SROW = ["body", "btns"];
-  var BLOCKS = ["header", "saved", "bar", "party", "form", "list", "log"];
+  var BLOCKS = ["header", "saved", "bar"];
   var CONTS = { head: ".init-head", bar: ".init-controls", form: ".init-form", partyadd: ".init-party-add", logbar: ".init-saved-head", partyhead: ".init-party-head" };
   var slice = function (nl) { return Array.prototype.slice.call(nl); };
   slice(bar.querySelectorAll(".btn")).forEach(function (b) { if (b.closest("[data-mk]")) return; b.setAttribute("data-mk", b.id); b.setAttribute("data-mkgrp", "bar"); });
@@ -2549,7 +2482,7 @@ window.addEventListener("pagehide", () => {
   });
 
   /* Block grips: one strip per block, visible only while editing. */
-  var BLOCK_NAMES = { header: "Header", saved: "Saved scenarios", bar: "Action bar", party: "PC roster", form: "Add foe", list: "Combatants", log: "Combat log" };
+  var BLOCK_NAMES = { header: "Header", saved: "Saved scenarios", bar: "Action bar" };
   Object.keys(BLOCK_NAMES).forEach(function (k) {
     var b = panel.querySelector('[data-block="' + k + '"]'); if (!b) return;
     var g = document.createElement("div");
