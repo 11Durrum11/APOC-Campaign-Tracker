@@ -993,6 +993,9 @@
         </button>
       </div>
       <div class="hub-item">
+        <a class="hub-btn" href="dm-screen.html" target="_blank" rel="noopener" title="Open the DM Screen on its own page — the Best of Everything 3.5 reference screen"><span class="hub-name">DM Screen</span><span class="hub-sub">Best of Everything 3.5</span></a>
+      </div>
+      <div class="hub-item">
         <a class="hub-btn" href="https://11durrum11.github.io/APOC-Weather-Engine/" target="_blank" rel="noopener" title="Open the Weather Engine in a new tab — the campaign's living weather"><span class="hub-name">The Weather</span></a>
       </div>
       <div class="hub-item">
@@ -2600,7 +2603,7 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
   if (!row) return;
   var ORDER_KEY = "apoc-hub-button-order";
   /* Keys in the order the buttons ship in — this IS the default. */
-  var KEYS = ["tracker","tavern","weather","blendcrafter","critgen","vtt","encounter","canon","sky","cosmetology","empty","johnshouse","calendar"];
+  var KEYS = ["tracker","tavern","dmscreen","weather","blendcrafter","critgen","vtt","encounter","canon","sky","cosmetology","empty","johnshouse","calendar"];
   var items = Array.prototype.slice.call(row.querySelectorAll(".hub-item"));
   if (items.length !== KEYS.length) return;
   var byKey = {};

@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- APOC-GATE v1.1 — shared-password gate (Shaun's order, 2026-11-23; persistent-unlock amendment same day). One unlock per device/browser is permanent — it asks again only if storage is cleared or a new device/browser is used. When locked, this script writes the gate and stops the page: no page content, scripts, or data load behind it. -->
+<script>
+(function () {
+  var KEY = 'apoc_gate_until';
+  function ok() { try { return localStorage.getItem(KEY) !== null; } catch (e) { return false; } }
+  if (ok()) return;
+  window.__apocTry = function () {
+    var inp = document.getElementById('apocGatePw');
+    if (inp && inp.value === 'APOC') {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      location.reload();
+    } else {
+      var err = document.getElementById('apocGateErr');
+      if (err) err.style.display = 'block';
+      if (inp) { inp.value = ''; inp.focus(); }
+    }
+    return false;
+  };
+  document.write(
+    '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<title>APOC Survival — Closed Gate</title>'
+    + '<style>'
+    + 'html,body{margin:0;padding:0;background:#0d0b09 !important}'
+    + '.apoc-gate-wrap{position:fixed;inset:0;background:#0d0b09;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;z-index:2147483647}'
+    + '.apoc-gate-card{background:#171310;border:1px solid #8a6d2f;border-radius:10px;max-width:340px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 12px 44px rgba(0,0,0,.75)}'
+    + '.apoc-gate-card h1{margin:0 0 6px;font-size:24px;letter-spacing:.14em;color:#e8c268;font-weight:700}'
+    + '.apoc-gate-card p{margin:0 0 18px;font-size:14.5px;line-height:1.45;color:#b8a888}'
+    + '.apoc-gate-card input{width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border-radius:6px;border:1px solid #5c4a22;background:#0d0b09;color:#f0e2b6;text-align:center;letter-spacing:.08em}'
+    + '.apoc-gate-card button{margin-top:14px;width:100%;padding:11px 12px;font-size:16px;font-family:inherit;letter-spacing:.1em;border-radius:999px;border:1px solid #8a6d2f;background:#241b0d;color:#e8c268;cursor:pointer}'
+    + '#apocGateErr{display:none;margin-top:12px;font-size:13.5px;color:#d97b6c}'
+    + '</style>'
+    + '<div class="apoc-gate-wrap"><form class="apoc-gate-card" onsubmit="return __apocTry()">'
+    + '<h1>APOC SURVIVAL</h1>'
+    + '<p>The gate is closed to strangers.<br>Speak the word to enter.</p>'
+    + '<input id="apocGatePw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password" autofocus>'
+    + '<div id="apocGateErr">That word does not open this gate.</div>'
+    + '<button type="submit">Enter</button>'
+    + '</form></div>'
+  );
+  setTimeout(function () { var i = document.getElementById('apocGatePw'); if (i) i.focus(); }, 60);
+  if (window.stop) window.stop();
+})();
+</script>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>DM Screen — Best of Everything 3.5</title>
+<style>
+:root{
+  --bg: hsl(222 22% 10%);
+  --card: hsl(222 20% 14%);
+  --border: hsl(220 16% 24%);
+  --text: hsl(42 38% 88%);
+  --amber: hsl(38 92% 50%);
+  --amber-dim: hsl(38 70% 38%);
+  --muted-bg: hsl(220 16% 20%);
+  --muted-text: hsl(220 12% 62%);
+  --accent: hsl(222 18% 22%);
+  --danger: hsl(0 65% 62%);
+  --good: hsl(140 45% 58%);
+  --radius: 10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+a{color:var(--amber)}
+button{cursor:pointer;font:inherit}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--border);padding:.6rem .8rem .7rem}
+.topbar-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.brand h1{font-size:1.35rem;margin:0;line-height:1.15;color:var(--text)}
+.brand p{margin:.15rem 0 0;color:var(--muted-text);font-size:.92rem}
+.top-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.55rem .85rem;font-weight:600}
+.btn:hover{border-color:var(--amber)}
+.btn-amber{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+.btn-amber:hover{background:hsl(38 92% 58%)}
+.btn-small{padding:.4rem .65rem;font-size:.92rem;min-height:40px}
+#editToggle[aria-pressed="true"]{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+#resetLayout{display:none}
+body.editing #resetLayout{display:inline-block}
+.help-line{margin:.55rem 0 0;color:var(--muted-text);font-size:.92rem}
+.help-line strong{color:var(--text)}
+
+/* law strip */
+.lawstrip{margin:.7rem .8rem 0;background:var(--card);border:1px solid var(--amber-dim);border-radius:var(--radius);padding:.65rem .8rem}
+.lawstrip h2{font-size:1rem;margin:0 0 .3rem;color:var(--amber);letter-spacing:.02em}
+.lawstrip p{margin:.2rem 0;font-size:.95rem}
+.lawstrip .conduct{color:var(--muted-text);font-size:.9rem;border-top:1px solid var(--border);padding-top:.45rem;margin-top:.5rem}
+
+/* presets + search + lookup */
+.controls{margin:.7rem .8rem 0;display:grid;gap:.6rem}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem}
+.preset{flex:1 1 auto;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.6rem .5rem;font-weight:700}
+.preset[aria-pressed="true"]{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+.searchrow{display:flex;gap:.45rem;flex-wrap:wrap}
+.searchrow input{flex:1 1 200px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.6rem .7rem;font-size:1rem}
+.lookup{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.7rem .8rem}
+.lookup h2{font-size:1.05rem;margin:0 0 .25rem}
+.lookup p{margin:.25rem 0;color:var(--muted-text);font-size:.95rem}
+.lookup-term{font-family:Georgia,serif;font-size:1.5rem;color:var(--amber);margin:.4rem 0;word-break:break-word;min-height:1.6em}
+.lookup-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.4rem}
+.lookup-actions a{text-decoration:none;display:inline-flex;align-items:center}
+
+/* ---------- Panels ---------- */
+.panels{padding:.8rem;display:grid;grid-template-columns:1fr;gap:.8rem;align-items:start;max-width:1400px;margin:0 auto}
+@media(min-width:900px){.panels{grid-template-columns:1fr 1fr}}
+@media(min-width:1250px){.panels{grid-template-columns:1fr 1fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.panel.pinned{border-color:var(--amber)}
+.panel.hidden-by-filter{display:none}
+.panel-head{display:flex;align-items:flex-start;gap:.4rem;padding:.65rem .7rem;background:var(--accent);border-bottom:1px solid var(--border)}
+.panel-head h2{font-size:1.12rem;margin:0;line-height:1.25;flex:1}
+.panel-head .sub{display:block;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted-text);font-weight:400;margin-top:.15rem}
+.icon-btn{background:var(--muted-bg);border:1px solid var(--border);color:var(--text);border-radius:7px;min-width:44px;padding:.35rem .5rem;font-size:1rem;line-height:1}
+.icon-btn[aria-pressed="true"]{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+.drag-handle{display:none;cursor:grab;font-size:1.1rem}
+body.editing .drag-handle{display:inline-block}
+body.editing .panel{outline:1px dashed var(--amber-dim)}
+body.editing .panel{resize:vertical;overflow:auto}
+.panel-body{padding:.7rem .8rem .85rem}
+.panel-body[hidden]{display:none}
+.panel.nested{margin:.6rem 0 0;border-color:var(--amber-dim)}
+.unnest-btn{display:none}
+body.editing .unnest-btn{display:inline-block}
+
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:.4rem 0 .7rem}
+th,td{border-bottom:1px solid var(--border);padding:.38rem .45rem;text-align:left;vertical-align:top}
+th{color:var(--amber);font-weight:700;font-size:.9rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr[data-tip]{cursor:help}
+.compact td,.compact th{padding:.3rem .4rem}
+.face-note{color:var(--muted-text);font-size:.92rem;margin:.2rem 0 .5rem}
+.kicker{color:var(--amber);font-weight:700}
+ul.tight{margin:.3rem 0 .7rem;padding-left:1.2rem}
+ul.tight li{margin:.28rem 0}
+ol.tight{margin:.3rem 0 .7rem;padding-left:1.3rem}
+ol.tight li{margin:.28rem 0}
+
+/* nested accordions */
+details.nest{border:1px solid var(--border);border-radius:8px;margin:.55rem 0;background:hsl(222 20% 12%)}
+details.nest>summary{padding:.6rem .7rem;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+details.nest>summary::-webkit-details-marker{display:none}
+details.nest>summary::after{content:"+";color:var(--amber);font-size:1.2rem}
+details.nest[open]>summary::after{content:"–"}
+details.nest .nest-body{padding:0 .7rem .7rem}
+
+/* library links */
+.lib-link{background:none;border:1px solid var(--amber-dim);color:var(--amber);border-radius:999px;padding:.15rem .6rem;font-size:.85rem;font-weight:700;min-height:36px;margin-left:.35rem;white-space:nowrap}
+.lib-link:hover{background:var(--amber);color:#1a1405}
+
+/* hover bubble */
+#tipBubble{position:fixed;z-index:100;display:none;background:hsl(222 24% 7%);color:var(--text);border:1px solid var(--amber);border-radius:10px;font-size:1.3rem;line-height:1.4;padding:.8rem 1rem;max-width:min(88vw,450px);box-shadow:0 10px 34px rgba(0,0,0,.6);pointer-events:none}
+#tipBubble.show{display:block}
+#tipBubble .tip-title{display:block;color:var(--amber);font-weight:700;margin-bottom:.25rem;font-size:1.3rem}
+
+@media(max-width:560px){
+  table{font-size:.88rem}
+  th,td{padding:.3rem .28rem}
+  td.num,th.num{white-space:normal}
+  .panel-body{padding:.6rem .55rem .75rem}
+  details.nest .nest-body{padding:0 .45rem .6rem}
+}
+footer{padding:1rem .9rem 2.2rem;color:var(--muted-text);font-size:.92rem;max-width:900px;margin:0 auto}
+footer p{margin:.35rem 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:120;background:var(--amber);color:#1a1405;font-weight:700;border-radius:8px;padding:.6rem 1rem;display:none;max-width:90vw;text-align:center}
+.toast.show{display:block}
+.dragging{opacity:.45}
+.drop-hint{outline:2px solid var(--amber)!important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <h1>APOC Survival — DM Screen</h1>
+      <p>3.5 as this table plays it · Sunday table reference · Physical dice stay at the table</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="index.html" title="Back to the Campaign Hub — every page of the tracker is reached from there">← Campaign Hub</a>
+      <button class="btn" id="editToggle" aria-pressed="false" data-tip="Edit page lock. Starts LOCKED on every load. Tap to unlock: panels become movable (drag by the handle), resizable, and nestable, and no panel control fires while you arrange. Tap Done editing to lock again. Your arrangement saves on this device only.">🔓 Edit page</button>
+      <button class="btn" id="resetLayout" data-tip="Reset layout. Only visible while editing. Clears the arrangement saved on this device and restores the shipped panel order, sizes, and open/closed state.">Reset layout</button>
+    </div>
+  </div>
+  <p class="help-line"><strong>?</strong> Hover any control to see what it does; on phone/tablet press and hold instead. Press-and-hold shows the help without firing the control underneath.</p>
+</header>
+
+<section class="lawstrip" aria-label="World law at this table">
+  <h2>WORLD LAW — IN FORCE</h2>
+  <p><strong>Fog of Life</strong> is surface-only, grey and sunless, and never crosses mythals. The <strong>Melairshield</strong> bars aerial creatures, demons, undead and dragons from the Bastion. <strong>Gods are trapped outside the crystal sphere</strong> — power is drawn, not granted. <strong>Alchemy is the cornerstone.</strong> Raw magic is forbidden in law everywhere, enforceable only inside the Bastion walls.</p>
+  <p class="conduct">Conduct at this table: <strong>No cozy modes. No scaling</strong> — the world is the world, whatever it is. <strong>Dice are live</strong>, rolled visibly at the moment. <strong>Exploding dice — skill checks &amp; saving throws only:</strong> a natural 20 rolls again and adds, and keeps rolling on each further natural 20. <strong>Attack rolls do not explode.</strong></p>
+</section>
+
+<div class="controls">
+  <div class="presets" role="group" aria-label="Mode presets">
+    <button class="preset" data-preset="combat" aria-pressed="false" data-tip="Combat mode. Brings Initiative, Actions and Attacks of Opportunity, Attack and AC modifiers, Conditions, Manoeuvres, Wounds and Crits, Turning, and Weapons to the top and opens them. Everything else collapses below.">⚔ Combat</button>
+    <button class="preset" data-preset="exploration" aria-pressed="false" data-tip="Exploration mode. Brings Skills and High-Low, Movement and Light, Objects and Doors, Magic, and Potions to the top and opens them. Combat panels collapse below.">🧭 Exploration</button>
+    <button class="preset" data-preset="social" aria-pressed="false" data-tip="Social and Skills mode. Brings Skills and DCs, Conditions that matter in talk and fear, Magic law, and Turning to the top and opens them.">💬 Social &amp; Skills</button>
+    <button class="preset" data-preset="end" aria-pressed="false" data-tip="End of Session mode. Brings Milestone Leveling and Treasure, Potions, and Magic costs to the top — the wrap-up work: what was spent, what was scarred, what was earned.">🌙 End of Session</button>
+  </div>
+  <div class="searchrow">
+    <input id="panelSearch" type="search" placeholder="Filter panels — try: grapple, defiling, hardness, tumble…" aria-label="Filter panels by keyword" data-tip="Filter panels by keyword. Type any word from a panel title or table — grapple, hardness, tumble, defiling — and panels that do not match hide. Clear the box to see everything again. This filters panels; for a spell, monster, feat or item record, use the Blendcrafter lookup below." />
+    <button class="btn btn-small" id="clearSearch">Clear</button>
+    <button class="btn btn-small" id="expandAll" data-tip="Open every panel at once. Useful on desktop when you want the whole screen spread out. On phone this makes a long scroll — mode presets are usually faster.">Open all</button>
+    <button class="btn btn-small" id="collapseAll" data-tip="Close every panel except pinned ones. Gives you a clean face of titles to scan from.">Close all</button>
+  </div>
+
+  <section class="lookup" id="lookupDrawer" aria-label="Blendcrafter Library lookup">
+    <h2 data-tip="Blendcrafter Library lookup. One search box pools the whole 28,155-record 3.5 library — spells, feats, items, equipment, races, classes, templates, skills and rules — live as you type. Tap a result there for the full record in a detail dialog.">📚 Blendcrafter Library — 28,155 records · v20.141</h2>
+    <p>Tap <strong>Library</strong> beside any table entry, or type a term here. The term is carried below for copy/paste — the library search is <strong>not</strong> pre-filled. Open the library, then paste the term into its Reference search.</p>
+    <div class="lookup-term" id="lookupTerm">— no term yet —</div>
+    <div class="searchrow">
+      <input id="lookupInput" type="text" placeholder="Spell, monster, feat, item… e.g. Fireball, Grapple, Bag of Holding" aria-label="Lookup term" />
+    </div>
+    <div class="lookup-actions">
+      <button class="btn" id="copyTerm">Copy term</button>
+      <a class="btn btn-amber" href="https://11durrum11.github.io/Blendcrafter/#/step/reference" target="_blank" rel="noopener">Open in Blendcrafter Library ↗</a>
+    </div>
+  </section>
+</div>
+
+<main class="panels" id="panels">
+
+<!-- ============ INITIATIVE ============ -->
+<article class="panel" id="p-initiative" data-modes="combat" data-keywords="initiative round hold delay ready flat-footed order turn">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Initiative panel" data-tip="Drag handle. Only works while Edit page is unlocked. Drag the panel to reorder it, or drop it onto another panel to nest it under that panel.">⠿</button>
+    <h2>Initiative &amp; the Round <span class="sub">Re-rolled every round — APOC rule in force</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Initiative panel to top" data-tip="Pin to top. Moves this panel to the very top of the screen and keeps it open in every mode preset. Tap again to unpin.">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="true" aria-label="Open or close Initiative panel" data-tip="Open / close this panel. The panel stays on the screen either way — closing just folds its tables away until you need them.">▾</button>
+  </div>
+  <div class="panel-body">
+    <ul class="tight">
+      <li><span class="kicker">Re-roll initiative at the start of EVERY round.</span> No order carries over.</li>
+      <li><strong>Ties:</strong> higher initiative modifier → higher <strong>Constitution</strong> → higher <strong>Intelligence</strong>. Still tied after all three? Roll off.</li>
+      <li><strong>Flat-footed</strong> only in <strong>round 1</strong>, before your first turn.</li>
+      <li data-tip="Delay: choose to act later in the same round. Your initiative count changes to when you actually act. You cannot delay past the end of the round, and you cannot interrupt another action by coming out of delay."><strong>Delay</strong> = act later in the same round.</li>
+      <li><strong>HOLD (house):</strong> do nothing this round, add this round's initiative result to next round's roll. Can repeat. No other action in a held round. Resets once you act.</li>
+      <li data-tip="Readying works as 3.5: pick a trigger and one standard, move, or free action. It goes off just before the triggering action. Your initiative shifts to that count for following rounds — but at this table the next round re-rolls anyway. Readied piercing weapon set against a charge deals double damage. Counterspell at this table works across the arcane/divine line."><strong>Ready</strong> works as 3.5. Counterspell works <strong>across the arcane/divine line</strong>. A readied piercing weapon set vs a charge deals <strong>double damage</strong>.</li>
+    </ul>
+    <p class="face-note">Surprise round (when it happens): standard or move action only, then round 1 begins and initiative re-rolls as normal from round 2 onward.</p>
+  </div>
+</article>
+
+<!-- ============ ACTIONS ============ -->
+<article class="panel" id="p-actions" data-modes="combat" data-keywords="actions combat aoo attack of opportunity standard move full-round free swift immediate provoke">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Actions panel">⠿</button>
+    <h2>Actions in Combat &amp; AoO <span class="sub">PHB p.141 · The table DMs reach for most</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Actions panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="true" aria-label="Open or close Actions panel">▾</button>
+  </div>
+  <div class="panel-body">
+    <table class="compact">
+      <thead><tr><th>Action</th><th>Type</th><th>AoO?</th></tr></thead>
+      <tbody>
+        <tr><td>Attack (melee)</td><td>Standard</td><td>No</td></tr>
+        <tr data-tip="Ranged attack: a standard action and it provokes an attack of opportunity from threatened enemies. Firing into melee takes −4 unless the shooter has Precise Shot."><td>Attack (ranged) <button class="lib-link" data-lookup="Precise Shot">Library</button></td><td>Standard</td><td><strong>Yes</strong></td></tr>
+        <tr data-tip="Casting a spell is a standard action (unless the spell says otherwise) and provokes. Casting defensively avoids the AoO but needs a Concentration check, DC 15 + spell level — see Skills."><td>Cast a spell</td><td>Standard</td><td><strong>Yes</strong></td></tr>
+        <tr><td>Use a skill</td><td>Standard</td><td>Varies</td></tr>
+        <tr data-tip="Total defense: standard action, +4 dodge bonus to AC for 1 round. You cannot make attacks of opportunity while in total defense."><td>Total defense (+4 AC)</td><td>Standard</td><td>No</td></tr>
+        <tr data-tip="Moving your speed is a move action and does not itself provoke — but leaving a threatened square does. The first square of a Withdraw (full-round) does not count as leaving."><td>Move your speed</td><td>Move</td><td>No*</td></tr>
+        <tr data-tip="Standing up from prone is a move action and it provokes. While prone you take −4 on melee attacks, +4 AC vs ranged, −4 AC vs melee."><td>Stand up from prone</td><td>Move</td><td><strong>Yes</strong></td></tr>
+        <tr data-tip="Drawing a weapon is a move action and does not provoke. With +1 or better base attack bonus you can draw as part of a regular move. Quick Draw makes it free."><td>Draw / sheathe weapon</td><td>Move</td><td>No</td></tr>
+        <tr data-tip="Full attack: a full-round action. You may take a 5-foot step before, during, or after it. Only the first attack decides whether you can turn it into a move instead."><td>Full attack</td><td>Full-round</td><td>No</td></tr>
+        <tr data-tip="Charge: full-round action, move up to double your speed in a straight line to the closest space you can attack from. +2 attack, −2 AC until your next turn. No 5-foot step in a charge round."><td>Charge (+2 atk, −2 AC)</td><td>Full-round</td><td>No</td></tr>
+        <tr data-tip="Coup de grace: full-round action against a helpless adjacent foe. Auto-hit, automatic critical. Fort save DC 10 + damage dealt or die. It provokes."><td>Coup de grace</td><td>Full-round</td><td><strong>Yes</strong></td></tr>
+        <tr data-tip="Run: full-round, up to ×4 speed (×3 in heavy armour) in a straight line. You lose Dex bonus to AC unless you have Run. Running provokes."><td>Run (×3 / ×4)</td><td>Full-round</td><td><strong>Yes</strong></td></tr>
+        <tr data-tip="5-foot step: not an action. Once per round if you take no other movement. Never provokes. You cannot take one if your speed is reduced to 5 ft or less, or in difficult terrain / darkness without a check where the screen says so."><td>5-foot step</td><td>—</td><td>No</td></tr>
+        <tr data-tip="Free actions: drop an item, drop prone, speak a few sentences, cease concentration on a spell. The DM can limit free actions if a player tries to stack too many in one round."><td>Drop item / drop prone / speak</td><td>Free</td><td>No</td></tr>
+      </tbody>
+    </table>
+    <p class="face-note">* Leaving a threatened square provokes — the move itself does not. Only one AoO per opponent per round unless they have Combat Reflexes. <button class="lib-link" data-lookup="Combat Reflexes">Library</button></p>
+  </div>
+</article>
+
+<!-- ============ MODIFIERS ============ -->
+<article class="panel" id="p-modifiers" data-modes="combat" data-keywords="attack modifiers ac cover concealment flanking prone blinded modifiers attack rolls do not explode exploding dice">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Modifiers panel">⠿</button>
+    <h2>Attack, AC, Cover &amp; Concealment <span class="sub">PHB p.151–153 · One combined combat-modifiers block</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Modifiers panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="true" aria-label="Open or close Modifiers panel">▾</button>
+  </div>
+  <div class="panel-body">
+    <table class="compact">
+      <thead><tr><th>Attacker is…</th><th class="num">Melee</th><th class="num">Ranged</th></tr></thead>
+      <tbody>
+        <tr data-tip="Flanking: you and an ally threaten opposite sides of the same foe. Melee only. +2 to hit. Rogues can sneak attack a flanked foe."><td>Flanking the defender</td><td class="num">+2</td><td class="num">—</td></tr>
+        <tr data-tip="Higher ground: +1 on melee attacks when you stand above your foe — on a table, a slope, mounted."><td>On higher ground</td><td class="num">+1</td><td class="num">+1</td></tr>
+        <tr><td>Invisible</td><td class="num">+2</td><td class="num">+2</td></tr>
+        <tr data-tip="Prone attacker: −4 on melee attacks. You cannot use most ranged weapons prone (a crossbow is the exception). Standing up is a move action that provokes."><td>Prone</td><td class="num">−4</td><td class="num">—*</td></tr>
+        <tr><td>Charging</td><td class="num">+2</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+    <table class="compact">
+      <thead><tr><th>Defender is…</th><th class="num">Melee AC</th><th class="num">Ranged AC</th></tr></thead>
+      <tbody>
+        <tr data-tip="Blinded defender: −2 AC, loses Dex bonus to AC, moves at half speed, −4 on Search and most Str/Dex checks, 50% miss chance on its own attacks."><td>Blinded</td><td class="num">−2, no Dex</td><td class="num">−2, no Dex</td></tr>
+        <tr><td>Prone</td><td class="num">−4</td><td class="num">+4</td></tr>
+        <tr data-tip="Stunned defender: −2 AC, loses Dex bonus, drops everything held, cannot act."><td>Stunned</td><td class="num">−2, no Dex</td><td class="num">−2, no Dex</td></tr>
+        <tr data-tip="Entangled defender: −4 Dexterity (which lowers AC), −2 on attacks, half speed, cannot run or charge."><td>Entangled</td><td class="num">via −4 Dex</td><td class="num">via −4 Dex</td></tr>
+        <tr><td>Helpless (Dex 0)</td><td class="num">+4 to hit it</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+    <table class="compact">
+      <thead><tr><th>Cover</th><th class="num">AC</th><th class="num">Ref</th></tr></thead>
+      <tbody>
+        <tr data-tip="Cover: +4 AC, +2 Reflex. If a creature has cover, it also cannot be hit by attacks of opportunity for moving? No — cover means attacks through it take the penalty; a defender with cover does not provoke AoO from that attacker. Soft cover (creatures) gives AC but no Reflex bonus and no hide help."><td>Cover</td><td class="num">+4</td><td class="num">+2</td></tr>
+        <tr data-tip="Improved cover: +8 AC, +4 Reflex, and improved evasion for that save. Reserved for a defender who is mostly hidden — an arrow slit, a portcullis."><td>Improved cover</td><td class="num">+8</td><td class="num">+4</td></tr>
+        <tr data-tip="Concealment: a 20% miss chance, rolled separately (d%). Total concealment is 50% and the attacker must guess the square. Concealment lets you Hide and negates sneak attack precision where the target has concealment against you."><td>Concealment / Total</td><td class="num" colspan="2">20% / 50% miss</td></tr>
+      </tbody>
+    </table>
+    <p class="face-note"><strong>Attack rolls do NOT explode.</strong> Exploding dice are for skill checks and saving throws only. A natural 20 on an attack is handled by the Laying Waste crit rules in Wounds — unchanged, no confirmation rolls.</p>
+  </div>
+</article>
+
+<!-- ============ CONDITIONS ============ -->
+<article class="panel" id="p-conditions" data-modes="combat exploration social" data-keywords="conditions blinded confused cowering dazed dazzled deafened entangled exhausted fatigued frightened helpless nauseated panicked paralyzed prone shaken sickened stunned">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Conditions panel">⠿</button>
+    <h2>Conditions <span class="sub">DMG p.300 · Short effect on the face — hover any row for the full text</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Conditions panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="true" aria-label="Open or close Conditions panel">▾</button>
+  </div>
+  <div class="panel-body">
+    <table class="compact">
+      <tbody>
+        <tr data-tip="Blinded — full: −2 AC, loses Dex bonus to AC, half speed, −4 Search and most Str/Dex-based checks, cannot use vision-based skills, 50% miss chance on attacks, opponents have total concealment from it."><td><strong>Blinded</strong></td><td>−2 AC, no Dex, 50% miss</td></tr>
+        <tr data-tip="Confused — roll each round: 01–10 attack caster, 11–20 act normally, 21–50 babble (no action), 51–70 flee from caster, 71–100 attack nearest creature. A confused creature attacks whoever attacked it last until that creature is dead or gone."><td><strong>Confused</strong></td><td>d% behaviour each round</td></tr>
+        <tr data-tip="Cowering: frozen in fear. −2 AC, loses Dex bonus, cannot act."><td><strong>Cowering</strong></td><td>No action, −2 AC, no Dex</td></tr>
+        <tr data-tip="Dazed: can take no actions for 1 round (usually), but takes no AC penalty."><td><strong>Dazed</strong></td><td>No actions, AC normal</td></tr>
+        <tr data-tip="Dazzled: −1 attack, −1 Search and Spot, from overwhelming light. Minor but it stacks in bright-light fights."><td><strong>Dazzled</strong></td><td>−1 atk, Search, Spot</td></tr>
+        <tr data-tip="Deafened: −4 initiative, 20% spell failure on spells with verbal components, cannot hear, −4 Listen (auto-fail most)."><td><strong>Deafened</strong></td><td>−4 init, 20% verbal fail</td></tr>
+        <tr data-tip="Entangled: −2 attack, −4 Dex, half speed, no run/charge. Concentration DC 15 + spell level to cast. Escape: Escape Artist or Strength DC set by the effect (net 20 / 25 burst)."><td><strong>Entangled</strong></td><td>−2 atk, −4 Dex, half speed</td></tr>
+        <tr data-tip="Exhausted: −6 Str, −6 Dex, speed halved, cannot run or charge. One hour of rest → fatigued. From forced march, spells, or a second fatigued hit."><td><strong>Exhausted</strong></td><td>−6 Str/Dex, half speed</td></tr>
+        <tr data-tip="Fatigued: −2 Str, −2 Dex, cannot run or charge. Rest 8 hours removes it. Anything that would fatigue an already-fatigued creature exhausts it."><td><strong>Fatigued</strong></td><td>−2 Str/Dex, no run/charge</td></tr>
+        <tr data-tip="Flat-footed at this table: only round 1 before your first turn (APOC initiative). Loses Dex bonus to AC, cannot make attacks of opportunity. Uncanny Dodge keeps Dex."><td><strong>Flat-footed</strong></td><td>No Dex to AC (round 1 only)</td></tr>
+        <tr data-tip="Frightened: −2 attack, saves, skills, ability checks. Must flee from the source if able; can fight if cornered. Worse than shaken, less than panicked."><td><strong>Frightened</strong></td><td>−2 all, must flee if able</td></tr>
+        <tr data-tip="Grappling: loses Dex bonus to AC against everyone except the grappler, cannot move, −4 on attacks against others. See Manoeuvres for what you can do in a grapple."><td><strong>Grappling</strong></td><td>No Dex vs others</td></tr>
+        <tr data-tip="Helpless: Dex 0. Bound, held, paralyzed, sleeping, or unconscious. Melee +4 to hit it. Can be coup de graced."><td><strong>Helpless</strong></td><td>Dex 0, coup de grace</td></tr>
+        <tr data-tip="Invisible: +2 attack, defender loses Dex vs its attacks, total concealment (50% miss) if attacked by square-guessing. See Modifiers."><td><strong>Invisible</strong></td><td>+2 atk, foe no Dex</td></tr>
+        <tr data-tip="Nauseated: move action only. No attacks, no spells, no concentration. Miserable and common from spells and undead stench."><td><strong>Nauseated</strong></td><td>Move action only</td></tr>
+        <tr data-tip="Panicked: −2 saves/skills/checks, drops what it holds, flees at top speed by a random route, cowers if it cannot flee."><td><strong>Panicked</strong></td><td>Drops all, flees, else cowers</td></tr>
+        <tr data-tip="Paralyzed: Str 0, Dex 0, helpless. Frozen in place. Mental actions still possible."><td><strong>Paralyzed</strong></td><td>Str/Dex 0, helpless</td></tr>
+        <tr data-tip="Petrified: turned to stone, unconscious, considered dead for most purposes until restored."><td><strong>Petrified</strong></td><td>Stone, out of play</td></tr>
+        <tr data-tip="Prone: −4 melee attack, cannot use most ranged weapons, −4 AC vs melee, +4 AC vs ranged. Standing is a move action that provokes."><td><strong>Prone</strong></td><td>−4 atk, −4/+4 AC</td></tr>
+        <tr data-tip="Shaken: −2 attack, saves, skills, ability checks. The entry-level fear state."><td><strong>Shaken</strong></td><td>−2 all checks</td></tr>
+        <tr data-tip="Sickened: −2 attack, damage, saves, skills, ability checks."><td><strong>Sickened</strong></td><td>−2 all, incl. damage</td></tr>
+        <tr data-tip="Staggered: at exactly 0 HP (or nonlethal = HP). One move OR standard action per round. Doing a standard action at 0 HP deals 1 damage after the action → disabled/dying."><td><strong>Staggered</strong></td><td>One action only (0 HP)</td></tr>
+        <tr data-tip="Stunned: drops everything, cannot act, −2 AC, loses Dex bonus."><td><strong>Stunned</strong></td><td>No action, −2 AC, no Dex</td></tr>
+        <tr data-tip="Dying and disabled at this table still follow 3.5 for hit points as the pool underneath — but wounds are tracked separately per wound (see Wounds). Disabled: 0 HP, move or standard (standard costs 1 HP after). Dying: −1 to −9, 10% to stabilize each round. Dead at −10."><td><strong>Disabled / Dying</strong></td><td>0 HP / −1 to −9, dead −10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<!-- ============ MANOEUVRES ============ -->
+<article class="panel" id="p-manoeuvres" data-modes="combat" data-keywords="grapple trip disarm sunder bull rush overrun charge two-weapon fighting manoeuvre">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Manoeuvres panel">⠿</button>
+    <h2>Special Manoeuvres <span class="sub">PHB pp.154–160 · Steps nested — open what the moment needs</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Manoeuvres panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Manoeuvres panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <p class="face-note">Size modifier for grapple / trip / bull rush / overrun opposed checks: <strong>+4 per size category larger, −4 per smaller</strong>. Improved feats remove the AoO and grant +4.</p>
+    <details class="nest" data-nest="grapple">
+      <summary>Grapple — 4 steps <button class="lib-link" data-lookup="Improved Grapple">Library</button></summary>
+      <div class="nest-body">
+        <ol class="tight">
+          <li><strong>Provoke:</strong> starting a grapple provokes an AoO. If it hits and damages you, the grapple fails.</li>
+          <li><strong>Grab:</strong> melee touch attack. Miss = fail.</li>
+          <li><strong>Hold:</strong> opposed grapple check (BAB + Str + size). Win = hold + deal unarmed damage. You move into the foe's space (provokes from others, not the target).</li>
+          <li><strong>Maintain:</strong> each round, opposed check to do a grapple action.</li>
+        </ol>
+        <ul class="tight">
+          <li><strong>In a grapple you can:</strong> deal unarmed damage, pin, break a pin, draw a light weapon, cast a spell (Concentration DC 20 + spell level, no somatic), escape (opposed check or Escape Artist vs grapple +10).</li>
+          <li><strong>Pin:</strong> opposed check after holding 1 round. Pinned = −4 AC vs others, loses Dex vs others, can only speak / try to escape. Pin lasts 1 round per successful check.</li>
+          <li><strong>Consequences:</strong> both grapplers lose Dex vs everyone else, no threatened area, move only together on a maintained check.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="nest" data-nest="trip">
+      <summary>Trip · Disarm · Sunder</summary>
+      <div class="nest-body">
+        <ul class="tight">
+          <li><strong>Trip:</strong> melee touch → opposed Str or Dex (defender's best; +4 if more than 2 legs / stable). Lose = you may be tripped in return (drop the weapon / fall instead where the weapon allows). Success = foe prone.</li>
+          <li><strong>Disarm:</strong> opposed attack rolls (two-handed weapon +4; light weapon −4). Lose = you are disarmed instead. Success = weapon drops in the foe's square.</li>
+          <li><strong>Sunder:</strong> opposed attack roll vs a weapon/shield (object AC = 10 + size + Dex + magic). Damage the object — see Objects for hardness/HP. A sundered limb at this table uses the Limbs rules in Wounds.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="nest" data-nest="bullrush">
+      <summary>Bull Rush · Overrun · Charge</summary>
+      <div class="nest-body">
+        <ul class="tight">
+          <li><strong>Bull Rush:</strong> move into foe's space (provokes) → opposed Str (+2 if charging, size). Push foe back 5 ft + 5 ft per 5 you beat the check by. Cannot push into a solid object — foe falls prone if blocked.</li>
+          <li><strong>Overrun:</strong> as part of a move/charge, foe may step aside or block → opposed Str/Dex as Trip. Success = foe prone, you continue. Improved Overrun denies the step-aside.</li>
+          <li><strong>Charge:</strong> straight line, clear path, closest attack space. +2 attack, −2 AC. Lance / set spear interactions per Ready (Initiative panel).</li>
+        </ul>
+      </div>
+    </details>
+    <details class="nest" data-nest="twf">
+      <summary>Two-Weapon Fighting</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th>Situation</th><th class="num">Main</th><th class="num">Off</th></tr></thead>
+          <tbody>
+            <tr><td>No feat, normal off-hand</td><td class="num">−6</td><td class="num">−10</td></tr>
+            <tr><td>No feat, light off-hand</td><td class="num">−4</td><td class="num">−8</td></tr>
+            <tr><td>Two-Weapon Fighting, normal</td><td class="num">−4</td><td class="num">−4</td></tr>
+            <tr><td>TWF + light off-hand</td><td class="num">−2</td><td class="num">−2</td></tr>
+          </tbody>
+        </table>
+        <p class="face-note">Off-hand deals half Str bonus damage. <button class="lib-link" data-lookup="Two-Weapon Fighting">Library</button></p>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ WOUNDS & CRITS ============ -->
+<article class="panel" id="p-wounds" data-modes="combat" data-keywords="wounds limbs bleeding crit fumble laying waste severity prosthetics sunder limb attack rolls do not explode exploding dice saving throws">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Wounds panel">⠿</button>
+    <h2>Wounds, Limbs &amp; Laying Waste <span class="sub">How damage actually lands at this table</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Wounds panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Wounds panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <ul class="tight">
+      <li data-tip="Wounds are tracked wound by wound, each with a type: B bludgeoning, S slashing, P piercing, M magic (arcane). The HP pool still exists underneath for dying/dead — wounds are how the damage is carried and healed."><strong>Track each wound separately</strong>, typed <strong>B / S / P / M</strong>.</li>
+      <li><strong>Wound total &gt; 2× Con</strong> (still above 0 HP) = Fort DC <strong>half total wounds</strong> or unconscious <strong>1d4+1 rounds</strong>, then staggered until wounds ≤ Con.</li>
+      <li><strong>Bleeding (every 30 min):</strong> each <strong>S +1</strong>, each <strong>P +2</strong>. Bandage: Heal DC <strong>10 + wound value</strong>, 1 min, stops it.</li>
+      <li data-tip="Bruises fester socially, not just physically: an untreated bludgeoning wound each day forces Fort DC 15 + value or 1 Charisma damage. It is ability damage — it heals — not a permanent loss."><strong>Bruises:</strong> untreated B wound each day = Fort DC <strong>15 + value</strong> or <strong>1 Cha damage</strong>.</li>
+      <li><strong>Arcane M wounds</strong> grow <strong>+1 per 30 min</strong> untreated.</li>
+    </ul>
+    <details class="nest" data-nest="limbs">
+      <summary>Limbs — sunder, disable, sever</summary>
+      <div class="nest-body">
+        <ul class="tight">
+          <li><strong>Limb AC</strong> = full AC with size modifier shifted <strong>2 categories in the limb's favour</strong>.</li>
+          <li><strong>Limb HP</strong> = max HP ÷ (number of limbs − 2, minimum 2).</li>
+          <li>At <strong>half limb HP</strong> = disabled. At <strong>0</strong> = broken (bludgeoning) or severed (slashing).</li>
+          <li>Missing/broken limb: <strong>−1 Con per round</strong> until Heal DC <strong>15</strong> stabilizes it.</li>
+          <li><strong>Prosthetics:</strong> crutch 5 gp, speed 10 · wood leg 15 gp, speed 20 · clockwork leg 300 gp, normal speed, Cha −1.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="nest" data-nest="crits" open>
+      <summary>Crit / Fumble — Laying Waste (no confirmation)</summary>
+      <div class="nest-body">
+        <ul class="tight">
+          <li><strong>No confirmation rolls.</strong> Roll in threat range = critical, <strong>maximum base damage automatically</strong>.</li>
+          <li><strong>Attack rolls do NOT explode</strong> — a natural 20 on an attack does not roll again and add. Exploding dice apply to <strong>skill checks and saving throws only</strong>; the crit rules here stand unchanged.</li>
+          <li><strong>Severity check:</strong> d20 + crit modifier + margin (how much the attack beat AC by) vs <strong>DC 20 light / 30 moderate / 40 severe</strong>.</li>
+          <li><strong>Crit modifier:</strong> ×2 <strong>+0</strong>, ×3 <strong>+4</strong>, ×4 <strong>+8</strong>; size <strong>+2 per category larger, −2 per smaller</strong>.</li>
+          <li>If the target <strong>saves vs the effect</strong> (DC <strong>20 / 25 / 30</strong> by grade), trade the effect for bonus damage: ×2 = <strong>2d6</strong>, ×3 = <strong>3d6</strong>, ×4 = <strong>4d6</strong>.</li>
+          <li><strong>Fumble:</strong> natural 1 = possible fumble — save <strong>DC 20</strong> or the fumble effect applies.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ SKILLS ============ -->
+<article class="panel" id="p-skills" data-modes="exploration social" data-keywords="skills dc concentration tumble climb listen spot search disable device use magic device jump balance swim high-low availability exploding dice natural 20 saving throws saves explode">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Skills panel">⠿</button>
+    <h2>Skills, DCs &amp; High-Low <span class="sub">DMG task DCs · Only the skills rolled every session get face space</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Skills panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="true" aria-label="Open or close Skills panel">▾</button>
+  </div>
+  <div class="panel-body">
+    <div class="dc-line" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .7rem">
+      <span class="dc-chip">Very easy <strong>DC 0</strong></span>
+      <span class="dc-chip">Easy <strong>DC 5</strong></span>
+      <span class="dc-chip">Average <strong>DC 10</strong></span>
+      <span class="dc-chip">Tough <strong>DC 15</strong></span>
+      <span class="dc-chip">Challenging <strong>DC 20</strong></span>
+      <span class="dc-chip">Formidable <strong>DC 25</strong></span>
+      <span class="dc-chip">Heroic <strong>DC 30</strong></span>
+      <span class="dc-chip">Almost impossible <strong>DC 40</strong></span>
+    </div>
+    <style>.dc-chip{background:var(--accent);border:1px solid var(--border);border-radius:999px;padding:.35rem .7rem;font-size:.95rem;white-space:nowrap}.dc-chip strong{color:var(--amber)}</style>
+    <ul class="tight">
+      <li><span class="kicker">EXPLODING DICE — SKILLS &amp; SAVING THROWS ONLY:</span> On a <strong>skill check</strong> or a <strong>saving throw</strong>, a <strong>natural 20 explodes</strong> — roll again and add it to the total, and keep rolling and adding on each further natural 20. <strong>Attack rolls do NOT explode.</strong></li>
+      <li data-tip="High-Low is Shaun's availability system, and it is NOT a Search check. High-Low decides whether a thing is there at all. Search decides whether hunting finds a thing that is there. A failed hunt never proves absence — the thing may be there and simply missed."><span class="kicker">HIGH-LOW — availability:</span> player wants an ordinary thing in a place → DM rolls <strong>% to set the bar</strong> (modified by how likely it is there) → second <strong>% roll below the bar = it's there</strong>, at/above = not there.</li>
+      <li data-tip="Concentration — the full DC list: damage taken 10 + damage; continuous damage 10 + half last damage; spell affecting you (distracted) = that spell's save DC; vigorous motion 10 + spell level; violent motion 15 + spell level; violent weather 5 or 10 + spell level; casting defensively 15 + spell level; grappling/pinned 20 + spell level; entangled 15 + spell level."><strong>Concentration:</strong> damage <strong>10 + dmg</strong> · continuous <strong>10 + ½ dmg</strong> · defensive <strong>15 + spell lvl</strong> · grappling <strong>20 + spell lvl</strong></li>
+      <li data-tip="Tumble: DC 15 tumble past an opponent (move at half speed, no AoO), DC 25 tumble through an opponent's space. DC 15 also treats a fall as 10 ft shorter (and negates it with a successful check where the fall rules allow). Difficult surface +2, slippery / sloped modifiers per PHB."><strong>Tumble:</strong> past <strong>DC 15</strong> · through <strong>DC 25</strong> · treat fall 10 ft shorter <strong>DC 15</strong> <button class="lib-link" data-lookup="Tumble">Library</button></li>
+    </ul>
+    <details class="nest" data-nest="skilltables">
+      <summary>Full skill DC tables — Climb · Listen · Spot · Search · Disable · UMD · Jump · Balance · Swim</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th>Skill / task</th><th class="num">DC</th></tr></thead>
+          <tbody>
+            <tr data-tip="Climb: a slope too steep to walk is DC 0 (you still need the check if rushed/distracted). Rope against a wall 5, knotted rope 10, uneven surface 15, overhang / ceiling 25. Accelerated climb −5 DC for double speed? No — accelerated climbing is −5 on the check. Climbing while fighting: you cannot use a shield and foes get +2? You lose Dex? Climbers are flat-footed unless they have a climb speed."><td>Climb — slope / rope+wall / surface with ledges / rough wall / overhang</td><td class="num">0 / 5 / 15 / 20 / 25</td></tr>
+            <tr data-tip="Listen: hear people talking DC 0 (then −? per distance +1 per 10 ft), a battle −10, a key turning in a well-oiled lock 20, a cat stalking 19 (Move Silently opposed in practice). Through a door +5, through a wall +15 per foot of thickness. Sleeping listener −10 on the check."><td>Listen — battle / people talking / through door / through wall (per ft)</td><td class="num">−10 / 0 / +5 / +15</td></tr>
+            <tr data-tip="Spot: opposed by Hide in most real use. Distance penalty −1 per 10 ft. Maximum spotting distance by terrain (Deluxe screen kept this for a reason): forest 3d6×10 ft, swamp 6d6×10, plains 6d6×40, desert 6d6×20, hills 2d10×10, mountains 4d10×10."><td>Spot — distance penalty; max distance by terrain (nested note)</td><td class="num">−1 / 10 ft</td></tr>
+            <tr data-tip="Search: find a simple trap or secret door DC 20, a typical dungeon trap / well-hidden door higher by construction (rogue traps commonly 20–34). Find tracks uses Survival, not Search. Search takes a full-round action per 5-ft square."><td>Search — simple trap / secret door (typical)</td><td class="num">20</td></tr>
+            <tr data-tip="Disable Device: simple device 10 (1d4 rounds), typical 15 (2d4), difficult 20 (2d4), wicked 25 (2d4+). Sabotage/jam variants add +5/+10. Fail by 5+ on a trap = set it off. Open Lock is separate: simple 20, average 25, good 30, amazing 40."><td>Disable Device — simple / typical / difficult / wicked</td><td class="num">10 / 15 / 20 / 25</td></tr>
+            <tr data-tip="Use Magic Device: activate blindly 25, decipher a written spell 25 + spell level, emulate an alignment 30, emulate a class feature 20, emulate an ability score = result − 15 effective score, emulate a race 25, use a scroll 20 + caster level, use a wand 20. Natural 1 while blind-activating = mishap, item unusable 24h."><td>UMD — wand / scroll / blind / emulate alignment</td><td class="num">20 / 20+CL / 25 / 30</td></tr>
+            <tr data-tip="Jump: long jump DC = distance in feet (with 20-ft running start; doubled without). High jump DC = 4× height in feet. Vertical reach by size matters for grabbing ledges — Medium reach 8 ft. A running long jump can clear its DC in feet; max distance is capped by height in some readings — use the PHB table in the Library for edge cases."><td>Jump — long (DC = ft) / high (DC = 4× ft)</td><td class="num">varies</td></tr>
+            <tr data-tip="Balance: narrow surface 7–12 in wide DC 10, 2–6 in DC 15, under 2 in DC 20. Slippery +5 DC equivalent modifiers per PHB (wet floor +2? use surface modifiers +2/+5 as printed for Tumble/Balance family). Fail by 5+ = fall."><td>Balance — 7–12″ / 2–6″ / &lt;2″ wide</td><td class="num">10 / 15 / 20</td></tr>
+            <tr data-tip="Swim: calm water DC 10, rough 15, stormy 20. Each hour of swimming: Swim check or take 1d6 nonlethal and risk fatigue. Armour check penalty doubles for Swim. Weight carried can drag you under — check encumbrance."><td>Swim — calm / rough / stormy</td><td class="num">10 / 15 / 20</td></tr>
+          </tbody>
+        </table>
+        <p class="face-note">Any other skill's full record: <button class="lib-link" data-lookup="Skills">Library</button> — one search pools every skill in the library.</p>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ TURNING & UNDEAD ============ -->
+<article class="panel" id="p-turning" data-modes="combat exploration" data-keywords="turning undead rebuke zombie bite control resistance maximized">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Turning panel">⠿</button>
+    <h2>Turning &amp; Undead <span class="sub">PHB p.159, as APOC runs it — undead are worse here</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Turning panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Turning panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <ul class="tight">
+      <li data-tip="Turning check: d20 + Charisma modifier. The result sets the most powerful undead you can affect: 0 or lower = cleric level −4; 1–3 = −3; 4–6 = −2; 7–9 = −1; 10–12 = cleric level; 13–15 = +1; 16–18 = +2; 19–21 = +3; 22+ = +4. Knowledge (religion) 5+ ranks grants +2 on this check."><strong>Turning check:</strong> d20 + Cha → most HD affected (level −4 up to +4 by result).</li>
+      <li data-tip="Turning damage: 2d6 + cleric level + Charisma modifier = total Hit Dice of undead turned. Closest undead first, within 60 ft, line of effect. Turned undead flee 10 rounds; cornered ones cower (−2 AC, no Dex). Destroy: if your level is at least double the undead's HD, turning destroys (or commands, for evil) instead."><strong>Turning damage:</strong> <strong>2d6 + cleric level + Cha</strong> total HD. <button class="lib-link" data-lookup="Turning Undead">Library</button></li>
+      <li><span class="kicker">APOC:</span> <strong>ALL undead maximized HP.</strong> <strong>+4 turn resistance</strong> (stacks), <strong>re-rolled every round</strong>.</li>
+      <li><strong>Control:</strong> re-attempt <strong>each round</strong> at cumulative <strong>+1 resistance</strong>. Failure = breaks free — treat a freed controlled undead as hostile and aware of who held it.</li>
+      <li><strong>Zombie bite:</strong> bite damage <strong>repeats every round, stacks per bite</strong>. Dying from it = <strong>rise as that undead type</strong>. Only <strong>magical healing negates</strong> it — other healing only postpones (bleed slows to 1/hour).</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ============ MOVEMENT & LIGHT ============ -->
+<article class="panel" id="p-movement" data-modes="exploration" data-keywords="movement speed hustle run hampered light illumination candle torch lantern darkness travel">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Movement panel">⠿</button>
+    <h2>Movement, Light &amp; Travel <span class="sub">PHB pp.162–165</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Movement panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Movement panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <table class="compact">
+      <thead><tr><th>Speed</th><th class="num">Walk / round</th><th class="num">Hustle / hr</th><th class="num">Run ×4 / round</th><th class="num">Day (walk)</th></tr></thead>
+      <tbody>
+        <tr><td>20 ft</td><td class="num">20 ft</td><td class="num">4 mi</td><td class="num">80 ft</td><td class="num">16 mi</td></tr>
+        <tr><td>30 ft</td><td class="num">30 ft</td><td class="num">6 mi</td><td class="num">120 ft</td><td class="num">24 mi</td></tr>
+        <tr><td>40 ft</td><td class="num">40 ft</td><td class="num">8 mi</td><td class="num">160 ft</td><td class="num">32 mi</td></tr>
+      </tbody>
+    </table>
+    <ul class="tight">
+      <li><strong>Hampered:</strong> one condition <strong>×2</strong> cost, two <strong>×3</strong>, three <strong>×4</strong>. No run/charge/5-ft step into it.</li>
+      <li><strong>Encumbered speed:</strong> 30 → <strong>20</strong>, 20 → <strong>15</strong>, run ×3.</li>
+    </ul>
+    <details class="nest" data-nest="light">
+      <summary>Illumination · Detect ranges</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th>Source</th><th class="num">Bright</th><th class="num">Shadowy</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>Candle</td><td class="num">5 ft</td><td class="num">—</td><td>1 hr</td></tr>
+            <tr><td>Lamp (common)</td><td class="num">15 ft</td><td class="num">30 ft</td><td>6 hr / pint</td></tr>
+            <tr><td>Torch</td><td class="num">20 ft</td><td class="num">40 ft</td><td>1 hr</td></tr>
+            <tr><td>Bullseye lantern</td><td class="num">60-ft cone</td><td class="num">120-ft cone</td><td>6 hr / pint</td></tr>
+            <tr><td>Hooded lantern</td><td class="num">30 ft</td><td class="num">60 ft</td><td>6 hr / pint</td></tr>
+            <tr><td><em>Light</em> spell</td><td class="num">20 ft</td><td class="num">40 ft</td><td>10 min/level</td></tr>
+            <tr><td><em>Daylight</em> spell</td><td class="num">60 ft</td><td class="num">120 ft</td><td>30 min/level</td></tr>
+          </tbody>
+        </table>
+        <ul class="tight">
+          <li data-tip="Shadowy illumination: 20% miss chance (concealment), cannot use vision-based skills normally, can Hide. Darkness (the spell and natural) is total concealment without darkvision."><strong>Shadowy</strong> = concealment, 20% miss. Creatures with low-light vision double all radii above.</li>
+          <li data-tip="Detect Magic / Detect Evil: 60-ft cone. Round 1 presence, round 2 number and strongest strength, round 3 each aura's strength and location. Through barriers: blocked by 1 ft stone, 1 in common metal, a thin sheet of lead, or 3 ft wood/dirt."><strong>Detect Magic / Evil:</strong> 60-ft cone, 3 rounds to pinpoint. <button class="lib-link" data-lookup="Detect Magic">Library</button></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ OBJECTS ============ -->
+<article class="panel" id="p-objects" data-modes="exploration combat" data-keywords="hardness hit points break dc doors walls objects sunder substance">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Objects panel">⠿</button>
+    <h2>Objects — Hardness, HP, Break DCs <span class="sub">PHB p.166 · DMG pp.60–61 · The table the Dragon screen was slammed for missing</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Objects panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Objects panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <table class="compact">
+      <thead><tr><th>Substance</th><th class="num">Hardness</th><th class="num">HP</th></tr></thead>
+      <tbody>
+        <tr><td>Paper / cloth</td><td class="num">0</td><td class="num">2 / in</td></tr>
+        <tr data-tip="Rope: hardness 0, 2 HP per inch of thickness, burst DC 23. The most-cut thing in dungeons."><td>Rope</td><td class="num">0</td><td class="num">2 / in</td></tr>
+        <tr><td>Glass</td><td class="num">1</td><td class="num">1 / in</td></tr>
+        <tr><td>Leather</td><td class="num">2</td><td class="num">5 / in</td></tr>
+        <tr><td>Wood</td><td class="num">5</td><td class="num">10 / in</td></tr>
+        <tr><td>Stone</td><td class="num">8</td><td class="num">15 / in</td></tr>
+        <tr><td>Iron / steel</td><td class="num">10</td><td class="num">30 / in</td></tr>
+        <tr data-tip="Mithral: hardness 15, 30 HP per inch. Adamantine: hardness 20, 40 HP per inch, and weapons of it ignore hardness under 20 when sundering."><td>Mithral / Adamantine</td><td class="num">15 / 20</td><td class="num">30 / 40 per in</td></tr>
+      </tbody>
+    </table>
+    <details class="nest" data-nest="doors">
+      <summary>Doors · Walls · Common objects</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th>Object</th><th class="num">Hard.</th><th class="num">HP</th><th class="num">Break DC</th></tr></thead>
+          <tbody>
+            <tr><td>Simple wooden door (1 in)</td><td class="num">5</td><td class="num">10</td><td class="num">13 stuck · 15 locked</td></tr>
+            <tr><td>Good wooden door (1½ in)</td><td class="num">5</td><td class="num">15</td><td class="num">16 stuck · 18 locked</td></tr>
+            <tr><td>Strong wooden door (2 in)</td><td class="num">5</td><td class="num">20</td><td class="num">23 stuck · 25 locked</td></tr>
+            <tr><td>Stone door (4 in)</td><td class="num">8</td><td class="num">60</td><td class="num">28</td></tr>
+            <tr><td>Iron door (2 in)</td><td class="num">10</td><td class="num">60</td><td class="num">28</td></tr>
+            <tr><td>Portcullis, wood / iron</td><td class="num">5 / 10</td><td class="num">30 / 60</td><td class="num">25 lift · 28</td></tr>
+            <tr><td>Chain / manacles</td><td class="num">10</td><td class="num">5 / 10</td><td class="num">26 burst / 28</td></tr>
+            <tr><td>Hinge / lock (typical)</td><td class="num">10</td><td class="num">15</td><td class="num">— (Open Lock 20–40)</td></tr>
+          </tbody>
+        </table>
+        <ul class="tight">
+          <li data-tip="Walls, per 10×10 section: masonry (1 ft, hardness 8, 90 HP, break DC 35, Climb DC 20); superior masonry (1 ft, 8, 90, break 35, Climb 20 — smoother); hewn stone (3 ft, 8, 540, break 50, Climb 25); unworked stone (5 ft, 8, 900, break 65, Climb 15); wooden wall (6 in, 5, 60, break 20, Climb 21); magically treated walls double hardness and HP (or +20 break DC)."><strong>Walls (10×10):</strong> masonry 90 HP / break 35 · hewn stone 540 / 50 · unworked stone 900 / 65 · wood 60 / 20. Magically treated: double.</li>
+          <li data-tip="Energy attacks vs objects: electricity and fire deal half damage to most objects, cold deals a quarter, sonic and acid deal full (minus hardness). Ranged weapons deal half vs objects (siege weapons excepted). Ineffective weapons (whips vs armour-grade hardness, etc.) deal nothing — DM call, stated plainly."><strong>Damage vs objects:</strong> fire/electricity ½, cold ¼, acid/sonic full — hardness always applies first.</li>
+          <li><strong>Object AC</strong> = 3 + size − 5 (Dex 0). Animated objects use their own stat block. <button class="lib-link" data-lookup="Hardness">Library</button></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ MAGIC ============ -->
+<article class="panel" id="p-magic" data-modes="combat exploration social end" data-keywords="magic defiling cost reagents transdimensional summoning teleport darkness spells warforged">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Magic panel">⠿</button>
+    <h2>Magic at This Table <span class="sub">Defiling · Reagents · What simply does not connect</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Magic panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Magic panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <ul class="tight">
+      <li><span class="kicker">SUMMONING SPELLS DON'T WORK</span> as cast. Terrestrial rework only (mage types): creature <strong>travels</strong> through the real world, <strong>3 rounds per HD</strong>, clear path required. <button class="lib-link" data-lookup="Summon Monster">Library</button></li>
+      <li><span class="kicker">TRANSDIMENSIONAL EFFECTS CAN'T CONNECT:</span> teleport, plane shift, blink, extradimensional storage all fail. A bag of holding holds lint; the magic still radiates. <button class="lib-link" data-lookup="Bag of Holding">Library</button></li>
+      <li><strong>Portation (reworked):</strong> moves atoms through open sky. Demons <strong>7+ HD</strong> sense it — <strong>Shunt: 10% per HD</strong> to stop it, range <strong>½ mile per HD</strong>.</li>
+      <li><strong>Elemental reagents:</strong> fire/air/earth/water spells <strong>fail</strong> without that element's reagent — <strong>25 gp per spell level</strong> per casting, 1/10 lb.</li>
+      <li><strong>Level shifts:</strong> <em>Darkness</em> 0-level · <em>Deeper Darkness</em> 2nd · <em>No Light</em> 3rd. <strong>Wizard</strong> starts with <strong>2× spells in spellbook</strong> per level vs spells/day. <strong>Warforged:</strong> heal naturally, healing at <strong>full effect</strong>, inert (0 to −10) bleeds no further.</li>
+    </ul>
+    <details class="nest" data-nest="defiling" open>
+      <summary>Cost of Magic — Defiling radius (squares)</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th>Terrain</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th></tr></thead>
+          <tbody>
+            <tr><td>Silt sea / ocean / desert / air</td><td class="num">12</td><td class="num">16</td><td class="num">20</td><td class="num">22</td><td class="num">24</td><td class="num">26</td><td class="num">28</td><td class="num">30</td><td class="num">32</td></tr>
+            <tr><td>Boulder / salt flats / sandy wastes</td><td class="num">10</td><td class="num">14</td><td class="num">17</td><td class="num">20</td><td class="num">22</td><td class="num">24</td><td class="num">26</td><td class="num">28</td><td class="num">30</td></tr>
+            <tr><td>Mountains / rocky badlands</td><td class="num">5</td><td class="num">7</td><td class="num">9</td><td class="num">10</td><td class="num">11</td><td class="num">12</td><td class="num">13</td><td class="num">14</td><td class="num">15</td></tr>
+            <tr><td>Scrub plains</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">6</td><td class="num">6</td></tr>
+            <tr><td>Verdant belts</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr>
+            <tr><td>Forests</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">3</td></tr>
+          </tbody>
+        </table>
+        <ul class="tight">
+          <li><strong>Same spot, repeat casting:</strong> radius for highest spell <strong>+1 per spell cast</strong>.</li>
+          <li><strong>Living beings in radius:</strong> no damage, <strong>initiative penalty next round = spell level</strong>. Caster unaffected.</li>
+          <li><strong>Exempt:</strong> healing / positive &amp; negative channeling spells leave <strong>no ash</strong>.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="nest" data-nest="specialtypes">
+      <summary>Special ability types — Ex / Sp / Su</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th>Type</th><th>Dispel?</th><th>SR?</th><th>Antimagic?</th><th>AoO?</th></tr></thead>
+          <tbody>
+            <tr><td>Extraordinary (Ex)</td><td>No</td><td>No</td><td>Works</td><td>No</td></tr>
+            <tr><td>Spell-Like (Sp)</td><td>Yes</td><td>Yes</td><td>Fails</td><td>Yes</td></tr>
+            <tr><td>Supernatural (Su)</td><td>No</td><td>No</td><td>Fails</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ POTIONS ============ -->
+<article class="panel" id="p-potions" data-modes="exploration end" data-keywords="potions alchemical brew miscibility healing cure">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Potions panel">⠿</button>
+    <h2>Potions &amp; Alchemy <span class="sub">Magic is instant — alchemy takes its rounds</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Potions panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Potions panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <ul class="tight">
+      <li><strong>Magic-item potions: immediate</strong>, full effect at once.</li>
+      <li><strong>Alchemical potions:</strong> spread over <strong>rounds = spell level</strong>, in <strong>equal shares per round</strong>. <em>Example: alchemical Cure Critical (4th) = 4 rounds, ¼ of total each round.</em> Cure line: <strong>1d8+1 / round</strong>.</li>
+    </ul>
+    <details class="nest" data-nest="brew">
+      <summary>Brew chain — CL 1 / 5 / 9</summary>
+      <div class="nest-body">
+        <ul class="tight">
+          <li><strong>Brew Potion</strong> at caster level <strong>1st</strong> (not 3rd).</li>
+          <li><strong>Improved</strong> (CL 5): costs halved, ×25 gp base.</li>
+          <li><strong>Greater</strong> (CL 9): spells up to <strong>5th level</strong> as potions.</li>
+        </ul>
+        <p class="face-note">Full feat records: <button class="lib-link" data-lookup="Brew Potion">Library</button></p>
+      </div>
+    </details>
+    <details class="nest" data-nest="miscibility">
+      <summary>Miscibility — drinking a 2nd potion while one is active (d100)</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th class="num">d100</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td class="num">01–50</td><td>Both work normally</td></tr>
+            <tr><td class="num">51–60</td><td>One has primacy, the other dissipates</td></tr>
+            <tr><td class="num">61–70</td><td>One duration doubled / variable maximized, other dissipates</td></tr>
+            <tr><td class="num">71–80</td><td>Neither works</td></tr>
+            <tr><td class="num">81–99</td><td>Roll on the miscibility effect table</td></tr>
+            <tr><td class="num">100</td><td>One becomes permanent (invoke 1/day after 24 h)</td></tr>
+          </tbody>
+        </table>
+        <p class="face-note">Save DCs = <strong>10 + total spell levels mixed</strong>.</p>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ WEAPONS ============ -->
+<article class="panel" id="p-weapons" data-modes="combat" data-keywords="weapons armour firearms simple weapon size damage coin weight twisted template">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move Weapons panel">⠿</button>
+    <h2>Weapons, Armour &amp; Kit <span class="sub">Firearms are simple weapons here</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin Weapons panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Weapons panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <ul class="tight">
+      <li><span class="kicker">FIREARMS ARE SIMPLE WEAPONS.</span> Simple-weapon proficiency covers them.</li>
+      <li><strong>Armour / weapon hardness:</strong> see Objects panel. Any specific weapon: <button class="lib-link" data-lookup="Weapons">Library</button></li>
+    </ul>
+    <details class="nest" data-nest="weaponsize">
+      <summary>Weapon damage by size</summary>
+      <div class="nest-body">
+        <p>Damage steps up one per size category: <strong>1d2 → 1d3 → 1d4 → 1d6 → 1d8 → 2d6 → 3d6 → 4d6 → 6d6 → 8d6</strong> · <strong>1d10 → 2d8 → 3d8 → 4d8 → 6d8</strong> · <strong>2d10 → 4d8</strong>. Reverse the chain to shrink.</p>
+      </div>
+    </details>
+    <details class="nest" data-nest="carrying">
+      <summary>Carrying · Coin &amp; script weights</summary>
+      <div class="nest-body">
+        <ul class="tight">
+          <li><strong>Coin:</strong> 50 / lb · <strong>Gems:</strong> 10 / lb · <strong>Scripts:</strong> 1 gp each, 500 / lb · <strong>Cheqs:</strong> any amount, negligible weight.</li>
+          <li><strong>Loads:</strong> medium = speed 30→20, max Dex +3, −3 checks · heavy = max Dex +1, −6 checks, run ×3. Full Strength table: <button class="lib-link" data-lookup="Carrying Capacity">Library</button></li>
+        </ul>
+      </div>
+    </details>
+    <details class="nest" data-nest="twisted">
+      <summary>Twisted template — summary</summary>
+      <div class="nest-body">
+        <p><strong>+4 Str, +4 Con, −2 Cha</strong> · Int at least 3 · alignment evil · <strong>DR 5/cold iron</strong> · natural armour +2 · resist acid/cold/fire 10 · immune electricity &amp; poison · darkvision 60 ft · Smite Good 1/day (+HD damage, max +20) · two claws. <button class="lib-link" data-lookup="Twisted">Library</button></p>
+      </div>
+    </details>
+  </div>
+</article>
+
+<!-- ============ END OF SESSION ============ -->
+<article class="panel" id="p-end" data-modes="end" data-keywords="milestone leveling xp treasure encounter end session awards saving throws saves exploding dice natural 20">
+  <div class="panel-head">
+    <button class="icon-btn drag-handle" aria-label="Drag to move End of Session panel">⠿</button>
+    <h2>End of Session — Milestone &amp; Treasure <span class="sub">Levels come when the story earns them</span></h2>
+    <button class="icon-btn pin-btn" aria-pressed="false" aria-label="Pin End of Session panel to top">📌</button>
+    <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close End of Session panel">▾</button>
+  </div>
+  <div class="panel-body" hidden>
+    <ul class="tight">
+      <li><span class="kicker">MILESTONE LEVELING — RULE IN FORCE.</span> Levels come when the story earns them, not per-creature XP.</li>
+      <li><strong>Treasure yardstick (DMG p.51):</strong> EL 1 ≈ <strong>300 gp</strong> → EL 20 ≈ <strong>80,000 gp</strong> per encounter.</li>
+    </ul>
+    <details class="nest" data-nest="xpref">
+      <summary>Book XP table — reference only, not how this table levels</summary>
+      <div class="nest-body">
+        <p>This table levels by <strong>milestone</strong>. The book's per-creature XP matrix is deliberately not printed on this screen — it invites tally-play this table doesn't run. If a conversion is ever needed: <button class="lib-link" data-lookup="Experience Points">Library</button></p>
+      </div>
+    </details>
+    <details class="nest" data-nest="party">
+      <summary>Party scratch — AC · Spot · Listen · Saves</summary>
+      <div class="nest-body">
+        <table class="compact">
+          <thead><tr><th>PC</th><th class="num">AC</th><th class="num">Spot</th><th class="num">Listen</th><th class="num">Fort</th><th class="num">Ref</th><th class="num">Will</th></tr></thead>
+          <tbody>
+            <tr><td colspan="7" style="color:var(--muted-text)">Fill in at the table for tonight's five — prompts only; this page saves layout, not party data.</td></tr>
+          </tbody>
+        </table>
+        <p class="face-note"><strong>Saving throws explode:</strong> Fort, Ref and Will — a natural 20 rolls again and adds to the total, and keeps rolling and adding on each further natural 20. Skill checks explode the same way. <strong>Attack rolls do not explode.</strong></p>
+      </div>
+    </details>
+  </div>
+</article>
+
+</main>
+
+<footer>
+  <p><strong>About this screen's selection.</strong> Panel choice follows a survey of DM screens from 1979–2024 (official 3.0 / 3.5 / Deluxe, 1e–5e, Pathfinder 1 &amp; 2, HackMaster, Savage Worlds, Hammerdog, GURPS, OSE, DCC and community 3.5 screens): Tier 1 tables DMs use every session sit on the face; Tier 2 lives one nest down; known dead weight — NPC generators, mounts &amp; vehicles, airborne manoeuvrability, random weather generation, full A–Z skill essays — was cut, not shrunk. The official Dragon #310 3.5 screen was criticised in its own era as a “hodge-podge … put together to fill space,” with Harbinger miniature photos wasting its bottom strip and (per one contemporary account) no Hardness / Break DC tables — the table that poster used “more than anything else.” Those tables are here.</p>
+  <p>All numbers are D&amp;D 3.5 (PHB/DMG/SRD) as this campaign runs them, with Shaun's rules already in force in the panels. No other edition's numbers are blended in. Full records — every spell, feat, item, and rule — live in the <a href="https://11durrum11.github.io/Blendcrafter/#/step/reference" target="_blank" rel="noopener">Blendcrafter Library</a> (28,155 records, v20.141).</p>
+</footer>
+
+<div id="tipBubble" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- Toast ---------- */
+var toast=$('#toast'), toastT=null;
+function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){toast.classList.remove('show')},2200); }
+
+/* ---------- Hover help: mouse + press-and-hold ---------- */
+var bubble=$('#tipBubble');
+var holdTimer=null, suppressClick=false, currentTipEl=null;
+function tipText(el){
+  var t=el.getAttribute('data-tip'); if(!t) return null;
+  return t;
+}
+function showTip(el){
+  var t=tipText(el); if(!t) return;
+  currentTipEl=el;
+  bubble.textContent=t;
+  bubble.classList.add('show');
+  var r=el.getBoundingClientRect();
+  var bw=Math.min(window.innerWidth*0.88,450);
+  var left=Math.max(8, Math.min(r.left, window.innerWidth-bw-8));
+  var top=r.bottom+8;
+  bubble.style.left=left+'px';
+  bubble.style.top=top+'px';
+  bubble.style.maxWidth='min(88vw, 450px)';
+  /* if it would overflow bottom, place above */
+  var bh=bubble.offsetHeight||120;
+  if(top+bh>window.innerHeight-8){ bubble.style.top=Math.max(8, r.top-bh-8)+'px'; }
+}
+function hideTip(){ bubble.classList.remove('show'); currentTipEl=null; }
+document.addEventListener('mouseover',function(e){
+  var el=e.target.closest?e.target.closest('[data-tip]'):null;
+  if(el){ showTip(el); }
+});
+document.addEventListener('mouseout',function(e){
+  var el=e.target.closest?e.target.closest('[data-tip]'):null;
+  if(el && el===currentTipEl) hideTip();
+});
+document.addEventListener('touchstart',function(e){
+  var el=e.target.closest?e.target.closest('[data-tip]'):null;
+  clearTimeout(holdTimer);
+  if(!el) return;
+  holdTimer=setTimeout(function(){ suppressClick=true; showTip(el); setTimeout(function(){suppressClick=false},700); },450);
+},{passive:true});
+document.addEventListener('touchend',function(){ clearTimeout(holdTimer); setTimeout(hideTip,1200); },{passive:true});
+document.addEventListener('touchmove',function(){ clearTimeout(holdTimer); },{passive:true});
+document.addEventListener('click',function(e){
+  if(suppressClick){ e.preventDefault(); e.stopPropagation(); suppressClick=false; }
+},true);
+window.addEventListener('scroll',hideTip,{passive:true});
+
+/* ---------- Panel open/close, pin ---------- */
+var panelsEl=$('#panels');
+function setPanelOpen(panel,open){
+  var body=$('.panel-body',panel), btn=$('.toggle-btn',panel);
+  if(!body||!btn) return;
+  body.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false'); btn.textContent=open?'▾':'▸';
+  saveLayout();
+}
+$$('.panel').forEach(function(panel){
+  var btn=$('.toggle-btn',panel);
+  if(btn) btn.addEventListener('click',function(){
+    if(document.body.classList.contains('editing')) return;
+    var body=$('.panel-body',panel);
+    setPanelOpen(panel, body.hidden);
+  });
+  var pin=$('.pin-btn',panel);
+  if(pin) pin.addEventListener('click',function(){
+    if(document.body.classList.contains('editing')) return;
+    var on=pin.getAttribute('aria-pressed')==='true';
+    pin.setAttribute('aria-pressed', on?'false':'true');
+    panel.classList.toggle('pinned',!on);
+    if(!on){ panelsEl.insertBefore(panel, panelsEl.firstChild); setPanelOpen(panel,true); showToast('Pinned to top: '+($('h2',panel).textContent.trim().split('·')[0])); }
+    saveLayout();
+  });
+});
+$('#expandAll').addEventListener('click',function(){ $$('.panel').forEach(function(p){setPanelOpen(p,true)}); });
+$('#collapseAll').addEventListener('click',function(){ $$('.panel').forEach(function(p){ if(!p.classList.contains('pinned')) setPanelOpen(p,false); }); });
+
+/* ---------- Mode presets ---------- */
+var presetBtns=$$('.preset');
+presetBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var mode=b.getAttribute('data-preset');
+    presetBtns.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false')});
+    var match=[], rest=[];
+    $$('.panel').forEach(function(p){
+      var modes=(p.getAttribute('data-modes')||'').split(/\s+/);
+      if(p.classList.contains('pinned') || modes.indexOf(mode)>-1) match.push(p); else rest.push(p);
+    });
+    match.concat(rest).forEach(function(p){ panelsEl.appendChild(p); });
+    match.forEach(function(p){ setPanelOpen(p,true); $$('details.nest',p).forEach(function(d){ if(mode==='combat'&&(d.getAttribute('data-nest')==='grapple'||d.getAttribute('data-nest')==='crits')) d.open=true; if(mode==='exploration'&&d.getAttribute('data-nest')==='defiling') d.open=true; }); });
+    rest.forEach(function(p){ setPanelOpen(p,false); });
+    window.scrollTo({top:0,behavior:'smooth'});
+    showToast(b.textContent.trim()+' — panels reordered');
+    saveLayout();
+  });
+});
+
+/* ---------- Search filter ---------- */
+var searchInput=$('#panelSearch');
+function applyFilter(){
+  var q=(searchInput.value||'').trim().toLowerCase();
+  $$('.panel').forEach(function(p){
+    if(!q){ p.classList.remove('hidden-by-filter'); return; }
+    var hay=(p.textContent+' '+(p.getAttribute('data-keywords')||'')).toLowerCase();
+    p.classList.toggle('hidden-by-filter', hay.indexOf(q)===-1);
+  });
+}
+searchInput.addEventListener('input',applyFilter);
+$('#clearSearch').addEventListener('click',function(){ searchInput.value=''; applyFilter(); searchInput.focus(); });
+
+/* ---------- Lookup drawer ---------- */
+var lookupInput=$('#lookupInput'), lookupTerm=$('#lookupTerm');
+function setLookup(term){
+  term=(term||'').trim(); if(!term) return;
+  lookupInput.value=term; lookupTerm.textContent=term;
+  $('#lookupDrawer').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$$('.lib-link').forEach(function(b){
+  b.addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(document.body.classList.contains('editing')) return;
+    setLookup(b.getAttribute('data-lookup'));
+    showToast('Term carried to the lookup drawer — Copy, then Open the Library');
+  });
+});
+lookupInput.addEventListener('input',function(){ lookupTerm.textContent=lookupInput.value.trim()||'— no term yet —'; });
+$('#copyTerm').addEventListener('click',function(){
+  var term=(lookupInput.value||'').trim();
+  if(!term){ showToast('Type or tap a Library link first — no term to copy yet'); return; }
+  function done(){ showToast('Copied: '+term+' — now open the Library and paste it in'); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(term).then(done,function(){ fallback(); }); } else fallback();
+  function fallback(){ lookupInput.select(); try{document.execCommand('copy'); done();}catch(err){ showToast('Copy failed — long-press the term to copy it manually'); } }
+});
+
+/* ---------- Editor: lock, drag, nest, resize, save ---------- */
+var KEY='apoc-dm-screen-layout-v1';
+var editToggle=$('#editToggle');
+function setEditing(on){
+  document.body.classList.toggle('editing',on);
+  editToggle.setAttribute('aria-pressed',on?'true':'false');
+  editToggle.textContent=on?'🔒 Done editing':'🔓 Edit page';
+  $$('.panel').forEach(function(p){ p.draggable=false; });
+  $$('.drag-handle').forEach(function(h){ h.draggable=on; });
+  if(on) showToast('Editing: drag panels by ⠿ to reorder, drop onto a panel to nest it, drag a panel\u2019s bottom edge to resize');
+}
+editToggle.addEventListener('click',function(){ setEditing(!document.body.classList.contains('editing')); });
+/* swallow panel control clicks while editing */
+document.addEventListener('click',function(e){
+  if(!document.body.classList.contains('editing')) return;
+  if(e.target.closest('.topbar')||e.target.closest('#resetLayout')) return;
+  if(e.target.closest('.panel')||e.target.closest('.preset')||e.target.closest('.lookup')){ e.preventDefault(); e.stopPropagation(); }
+},true);
+
+var dragPanel=null;
+document.addEventListener('dragstart',function(e){
+  if(!document.body.classList.contains('editing')) return;
+  var panel=e.target.closest?e.target.closest('.panel'):null;
+  if(panel){ dragPanel=panel; panel.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',panel.id)}catch(err){} }
+});
+document.addEventListener('dragend',function(){ if(dragPanel){dragPanel.classList.remove('dragging'); dragPanel=null;} $$('.panel').forEach(function(p){p.classList.remove('drop-hint')}); });
+document.addEventListener('dragover',function(e){
+  if(!dragPanel) return;
+  var panel=e.target.closest?e.target.closest('.panel'):null;
+  e.preventDefault();
+  $$('.panel').forEach(function(p){p.classList.toggle('drop-hint', p===panel&&p!==dragPanel)});
+});
+document.addEventListener('drop',function(e){
+  if(!dragPanel) return;
+  e.preventDefault();
+  var target=e.target.closest?e.target.closest('.panel'):null;
+  var nestZone=e.target.closest?e.target.closest('.panel-body'):null;
+  if(target && target!==dragPanel && nestZone){
+    /* nest under target */
+    dragPanel.classList.add('nested');
+    if(!$('.unnest-btn',dragPanel)){
+      var u=document.createElement('button'); u.className='btn btn-small unnest-btn'; u.textContent='Unnest panel';
+      u.setAttribute('data-tip','Unnest. Lifts this panel back out to the top level of the screen, keeping its place in the saved layout.');
+      u.addEventListener('click',function(ev){ ev.stopPropagation(); unnest(dragPanel); });
+      $('.panel-body',dragPanel).appendChild(u);
+    }
+    $('.panel-body',target).appendChild(dragPanel);
+    setPanelOpen(target,true);
+    showToast('Nested under: '+($('h2',target).textContent.trim()));
+  } else if(target && target!==dragPanel){
+    panelsEl.insertBefore(dragPanel,target);
+    showToast('Panel moved');
+  }
+  $$('.panel').forEach(function(p){p.classList.remove('drop-hint')});
+  saveLayout();
+});
+function unnest(panel){
+  panel.classList.remove('nested');
+  panelsEl.appendChild(panel);
+  var u=$('.unnest-btn',panel); if(u) u.remove();
+  saveLayout(); showToast('Panel unnested');
+}
+$$('.panel').forEach(function(p){
+  /* if a restored nested panel needs an unnest button it is added on drop; also observe resizes */
+  if(window.ResizeObserver){ new ResizeObserver(function(){ if(document.body.classList.contains('editing')) saveLayout(); }).observe(p); }
+});
+
+function saveLayout(){
+  if(document.body.classList.contains('saving')) return;
+  try{
+    var data={order:[],nested:{},open:{},pinned:{},sizes:{}};
+    $$('.panel').forEach(function(p){
+      var parentPanel=p.parentElement&&p.parentElement.closest?p.parentElement.closest('.panel'):null;
+      if(parentPanel){ data.nested[p.id]=parentPanel.id; } else { data.order.push(p.id); }
+      var body=$('.panel-body',p); data.open[p.id]=body?!body.hidden:true;
+      data.pinned[p.id]=p.classList.contains('pinned');
+      if(p.style.height) data.sizes[p.id]=p.style.height;
+    });
+    /* top-level order must include nested parents in place; rebuild full order by DOM walk of top-level children */
+    data.order=$$('#panels > .panel').map(function(p){return p.id});
+    localStorage.setItem(KEY,JSON.stringify(data));
+  }catch(err){}
+}
+function loadLayout(){
+  var raw=null; try{ raw=localStorage.getItem(KEY); }catch(err){}
+  if(!raw) return;
+  try{
+    var data=JSON.parse(raw);
+    (data.order||[]).forEach(function(id){ var p=document.getElementById(id); if(p) panelsEl.appendChild(p); });
+    Object.keys(data.nested||{}).forEach(function(childId){
+      var child=document.getElementById(childId), parent=document.getElementById(data.nested[childId]);
+      if(child&&parent&&child!==parent){ child.classList.add('nested'); var pb=$('.panel-body',parent); if(pb) pb.appendChild(child);
+        if(!$('.unnest-btn',child)){ var u=document.createElement('button'); u.className='btn btn-small unnest-btn'; u.textContent='Unnest panel'; u.addEventListener('click',function(ev){ev.stopPropagation(); unnest(child);}); $('.panel-body',child).appendChild(u); }
+      }
+    });
+    Object.keys(data.open||{}).forEach(function(id){ var p=document.getElementById(id); if(p){ var body=$('.panel-body',p),btn=$('.toggle-btn',p); if(body){body.hidden=!data.open[id];} if(btn){btn.setAttribute('aria-expanded',data.open[id]?'true':'false'); btn.textContent=data.open[id]?'▾':'▸';} } });
+    Object.keys(data.pinned||{}).forEach(function(id){ var p=document.getElementById(id); if(p&&data.pinned[id]){ p.classList.add('pinned'); var pin=$('.pin-btn',p); if(pin) pin.setAttribute('aria-pressed','true'); } });
+    Object.keys(data.sizes||{}).forEach(function(id){ var p=document.getElementById(id); if(p) p.style.height=data.sizes[id]; });
+  }catch(err){}
+}
+$('#resetLayout').addEventListener('click',function(){
+  try{ localStorage.removeItem(KEY); }catch(err){}
+  showToast('Layout reset — reloading the shipped arrangement');
+  setTimeout(function(){ location.reload(); },600);
+});
+loadLayout();
+/* nested accordions state also follows presets; persist open panels on toggle */
+$$('details.nest').forEach(function(d){ d.addEventListener('toggle',function(){ /* nests are session state; panel save covers the rest */ }); });
+})();
+</script>
+</body>
+</html>
