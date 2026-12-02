@@ -1003,9 +1003,6 @@
         </button>
       </div>
       <div class="hub-item">
-        <a class="hub-btn" href="lair.html" id="lairButton" target="_blank" rel="noopener" title="Open the DM's Lair on its own page — the AI DM session brief, the DM's Ledger, and the Lair journal"><span class="hub-name">DM's Lair</span></a>
-      </div>
-      <div class="hub-item">
         <a class="hub-btn" href="https://11durrum11.github.io/APOC-Weather-Engine/" target="_blank" rel="noopener" title="Open the Weather Engine in a new tab — the campaign's living weather"><span class="hub-name">The Weather</span></a>
       </div>
       <div class="hub-item">
@@ -1037,7 +1034,7 @@
         <a class="hub-btn" href="calendar.html" target="_blank" rel="noopener" title="Open the Campaign Calendar in a new tab — the shared tracking calendar: sessions, in-world dates and deadlines, kept by the whole table"><span class="hub-name">Calendar</span><span class="hub-sub">Campaign Calendar</span></a>
       </div>
     </div>
-    <p style="margin:10px 2px 0;font-size:.9rem;color:var(--muted-foreground)">The DM's Ledger — the game record of law, live dice and the state of the world — also stands <a href="ledger.html" target="_blank" rel="noopener" title="Open the DM's Ledger on its own page">on its own page</a>, beside its home in the DM's Lair.</p>
+    <p style="margin:10px 2px 0;font-size:.9rem;color:var(--muted-foreground)">The DM's Ledger — the game record of law, live dice and the state of the world — also stands <a href="ledger.html" target="_blank" rel="noopener" title="Open the DM's Ledger on its own page">on its own page</a>.</p>
   </section>
 
 
@@ -2613,7 +2610,7 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
   if (!row) return;
   var ORDER_KEY = "apoc-hub-button-order";
   /* Keys in the order the buttons ship in — this IS the default. */
-  var KEYS = ["tracker","tavern","lair","weather","blendcrafter","critgen","vtt","encounter","canon","sky","cosmetology","empty","johnshouse","calendar"];
+  var KEYS = ["tracker","tavern","weather","blendcrafter","critgen","vtt","encounter","canon","sky","cosmetology","empty","johnshouse","calendar"];
   var items = Array.prototype.slice.call(row.querySelectorAll(".hub-item"));
   if (items.length !== KEYS.length) return;
   var byKey = {};
