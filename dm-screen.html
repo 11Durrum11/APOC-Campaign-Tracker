@@ -91,10 +91,6 @@ body.editing #resetLayout{display:inline-block}
 .help-line strong{color:var(--text)}
 
 /* law strip */
-.lawstrip{margin:.7rem .8rem 0;background:var(--card);border:1px solid var(--amber-dim);border-radius:var(--radius);padding:.65rem .8rem}
-.lawstrip h2{font-size:1rem;margin:0 0 .3rem;color:var(--amber);letter-spacing:.02em}
-.lawstrip p{margin:.2rem 0;font-size:.95rem}
-.lawstrip .conduct{color:var(--muted-text);font-size:.9rem;border-top:1px solid var(--border);padding-top:.45rem;margin-top:.5rem}
 
 /* presets + search + lookup */
 .controls{margin:.7rem .8rem 0;display:grid;gap:.6rem}
@@ -103,8 +99,9 @@ body.editing #resetLayout{display:inline-block}
 .preset[aria-pressed="true"]{background:var(--amber);color:#1a1405;border-color:var(--amber)}
 .searchrow{display:flex;gap:.45rem;flex-wrap:wrap}
 .searchrow input{flex:1 1 200px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.6rem .7rem;font-size:1rem}
-.lookup{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.7rem .8rem}
-.lookup h2{font-size:1.05rem;margin:0 0 .25rem}
+.lookup{padding:0}
+.lookup .panel-head{cursor:pointer}
+.lookup h2{font-size:1.05rem;margin:0}
 .lookup p{margin:.25rem 0;color:var(--muted-text);font-size:.95rem}
 .lookup-term{font-family:Georgia,serif;font-size:1.5rem;color:var(--amber);margin:.4rem 0;word-break:break-word;min-height:1.6em}
 .lookup-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.4rem}
@@ -194,12 +191,6 @@ footer p{margin:.35rem 0}
   <p class="help-line"><strong>?</strong> Hover any control to see what it does; on phone/tablet press and hold instead. Press-and-hold shows the help without firing the control underneath.</p>
 </header>
 
-<section class="lawstrip" aria-label="World law at this table">
-  <h2>WORLD LAW — IN FORCE</h2>
-  <p><strong>Fog of Life</strong> is surface-only, grey and sunless, and never crosses mythals. The <strong>Melairshield</strong> bars aerial creatures, demons, undead and dragons from the Bastion. <strong>Gods are trapped outside the crystal sphere</strong> — power is drawn, not granted. <strong>Alchemy is the cornerstone.</strong> Raw magic is forbidden in law everywhere, enforceable only inside the Bastion walls.</p>
-  <p class="conduct">Conduct at this table: <strong>No cozy modes. No scaling</strong> — the world is the world, whatever it is. <strong>Dice are live</strong>, rolled visibly at the moment. <strong>Exploding dice — skill checks &amp; saving throws only:</strong> a natural 20 rolls again and adds, and keeps rolling on each further natural 20. <strong>Attack rolls do not explode.</strong></p>
-</section>
-
 <div class="controls">
   <div class="presets" role="group" aria-label="Mode presets">
     <button class="preset" data-preset="combat" aria-pressed="false" data-tip="Combat mode. Brings Initiative, Actions and Attacks of Opportunity, Attack and AC modifiers, Conditions, Manoeuvres, Wounds and Crits, Turning, and Weapons to the top and opens them. Everything else collapses below.">⚔ Combat</button>
@@ -214,8 +205,12 @@ footer p{margin:.35rem 0}
     <button class="btn btn-small" id="collapseAll" data-tip="Close every panel except pinned ones. Gives you a clean face of titles to scan from.">Close all</button>
   </div>
 
-  <section class="lookup" id="lookupDrawer" aria-label="Blendcrafter Library lookup">
-    <h2 data-tip="Blendcrafter Library lookup. One search box pools the whole 28,155-record 3.5 library — spells, feats, items, equipment, races, classes, templates, skills and rules — live as you type. Tap a result there for the full record in a detail dialog.">📚 Blendcrafter Library — 28,155 records · v20.141</h2>
+  <article class="panel lookup" id="lookupDrawer" aria-label="Blendcrafter Library lookup">
+    <div class="panel-head">
+      <h2 data-tip="Blendcrafter Library lookup. One search box pools the whole 28,155-record 3.5 library — spells, feats, items, equipment, races, classes, templates, skills and rules — live as you type. Tap a result there for the full record in a detail dialog. Tap this header to open or close the lookup.">📚 Blendcrafter Library — 28,155 records · v20.141</h2>
+      <button class="icon-btn toggle-btn" aria-expanded="false" aria-label="Open or close Blendcrafter Library lookup panel" data-tip="Open / close this panel. The panel stays on the screen either way — closing just folds the lookup away until you need it.">▸</button>
+    </div>
+    <div class="panel-body" hidden>
     <p>Tap <strong>Library</strong> beside any table entry, or type a term here. The term is carried below for copy/paste — the library search is <strong>not</strong> pre-filled. Open the library, then paste the term into its Reference search.</p>
     <div class="lookup-term" id="lookupTerm">— no term yet —</div>
     <div class="searchrow">
@@ -225,7 +220,8 @@ footer p{margin:.35rem 0}
       <button class="btn" id="copyTerm">Copy term</button>
       <a class="btn btn-amber" href="https://11durrum11.github.io/Blendcrafter/#/step/reference" target="_blank" rel="noopener">Open in Blendcrafter Library ↗</a>
     </div>
-  </section>
+    </div>
+  </article>
 </div>
 
 <main class="panels" id="panels">
@@ -891,6 +887,13 @@ $$('.panel').forEach(function(panel){
     saveLayout();
   });
 });
+var lookupHead=$('#lookupDrawer .panel-head');
+if(lookupHead) lookupHead.addEventListener('click',function(e){
+  if(document.body.classList.contains('editing')) return;
+  if(e.target.closest('.toggle-btn')) return;
+  var dr=$('#lookupDrawer'), body=$('.panel-body',dr);
+  if(dr&&body) setPanelOpen(dr, body.hidden);
+});
 $('#expandAll').addEventListener('click',function(){ $$('.panel').forEach(function(p){setPanelOpen(p,true)}); });
 $('#collapseAll').addEventListener('click',function(){ $$('.panel').forEach(function(p){ if(!p.classList.contains('pinned')) setPanelOpen(p,false); }); });
 
@@ -902,6 +905,7 @@ presetBtns.forEach(function(b){
     presetBtns.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false')});
     var match=[], rest=[];
     $$('.panel').forEach(function(p){
+      if(p.id==='lookupDrawer') return;
       var modes=(p.getAttribute('data-modes')||'').split(/\s+/);
       if(p.classList.contains('pinned') || modes.indexOf(mode)>-1) match.push(p); else rest.push(p);
     });
@@ -919,6 +923,7 @@ var searchInput=$('#panelSearch');
 function applyFilter(){
   var q=(searchInput.value||'').trim().toLowerCase();
   $$('.panel').forEach(function(p){
+    if(p.id==='lookupDrawer') return;
     if(!q){ p.classList.remove('hidden-by-filter'); return; }
     var hay=(p.textContent+' '+(p.getAttribute('data-keywords')||'')).toLowerCase();
     p.classList.toggle('hidden-by-filter', hay.indexOf(q)===-1);
@@ -932,6 +937,7 @@ var lookupInput=$('#lookupInput'), lookupTerm=$('#lookupTerm');
 function setLookup(term){
   term=(term||'').trim(); if(!term) return;
   lookupInput.value=term; lookupTerm.textContent=term;
+  var dr=$('#lookupDrawer'); if(dr) setPanelOpen(dr,true);
   $('#lookupDrawer').scrollIntoView({behavior:'smooth',block:'center'});
 }
 $$('.lib-link').forEach(function(b){
