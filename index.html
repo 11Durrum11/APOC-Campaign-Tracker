@@ -1003,7 +1003,7 @@
         </button>
       </div>
       <div class="hub-item">
-        <a class="hub-btn" href="#lair" id="lairButton" data-hub-action="aidm" aria-expanded="false" title="Open the DM's Lair — the AI DM session brief and the DM's journal"><span class="hub-name">DM's Lair</span></a>
+        <a class="hub-btn" href="lair.html" id="lairButton" target="_blank" rel="noopener" title="Open the DM's Lair on its own page — the AI DM session brief, the DM's Ledger, and the Lair journal"><span class="hub-name">DM's Lair</span></a>
       </div>
       <div class="hub-item">
         <a class="hub-btn" href="https://11durrum11.github.io/APOC-Weather-Engine/" target="_blank" rel="noopener" title="Open the Weather Engine in a new tab — the campaign's living weather"><span class="hub-name">The Weather</span></a>
@@ -1046,19 +1046,6 @@
        (Shaun, 2026-11-07). -->
 
 
-  <section class="panel hub-content-panel" id="lairPanel" hidden aria-label="DM's Lair">
-    <p class="eyebrow">DM's Lair</p>
-    <div class="ai-brief"><h3 style="margin-top:0">AI DM session brief</h3><pre id="lairBriefText"></pre></div>
-    <div class="lair-actions">
-      <button type="button" class="btn" id="lairCopyBriefBtn" title="Copy the AI DM session brief to paste into the AI DM chat">Copy AI DM brief</button>
-      <button type="button" class="btn" id="lairAddBtn" title="Add this brief to the Lair journal below">Add to the Lair</button>
-    </div>
-    <div class="lair-ledger">
-      <p>The DM's Ledger — the game record: the law, the dice rolled live, Jaspar, the state of the world, the log, and the save. <a href="ledger.html" target="_blank" rel="noopener" title="Open the DM's Ledger on its own page">Open the Ledger on its own page</a></p>
-      <iframe src="ledger.html" title="The DM's Ledger" loading="lazy"></iframe>
-    </div>
-    <div id="lairContent"></div>
-  </section>
 
   <section class="panel hub-content-panel" id="canonPanel" hidden aria-label="World and City Canon">
     <p class="eyebrow">APOC Survival · Compiled 2026-11-06</p>
@@ -1682,7 +1669,7 @@ function toggleHubPanel(panelId, btnId){
   if (!panel || !btn) return;
   const opening = panel.hidden;
   document.querySelectorAll(".hub-content-panel").forEach(p => { p.hidden = true; });
-  ["canonButton", "trackerButton", "lairButton", "cosmetologyButton", "skyButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
+  ["canonButton", "trackerButton", "cosmetologyButton", "skyButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
   panel.hidden = !opening;
   btn.setAttribute("aria-expanded", opening ? "true" : "false");
   if (opening) {
@@ -1693,8 +1680,6 @@ function activateHub(btn){
   const action = btn.dataset.hubAction;
   if (action === "tracker") {
     toggleHubPanel("trackerPanel", "trackerButton");
-  } else if (action === "aidm") {
-    toggleHubPanel("lairPanel", "lairButton");
   } else if (action === "canon") {
     toggleHubPanel("canonPanel", "canonButton");
   } else if (action === "cosmetology") {
@@ -1946,65 +1931,6 @@ $("addEntryBtn").addEventListener("click", () => openEntryForm());
 $("cancelEntryBtn").addEventListener("click", () => { $("entryForm").hidden = true; });
 $("refreshEntries").addEventListener("click", () => { loadSharedEntries(); loadCampaignStatus(); loadNpcStats(); loadArtwork(); });
 $("entrySearch").addEventListener("input", ev => { entryQuery = ev.target.value; renderTracker(); });
-/* ============ DM's Lair — its own panel (Shaun, 2026-11-07) ============
-   The Lair holds the journal (AI DM + session entries) and the AI DM
-   session brief, split out of the tracker panel. DISSEMINATE DOWN:
-   every Lair card carries a "File down to" row — filing an entry
-   re-categories it onto the shared board (or the DM-local store), so
-   what starts in the Lair lands in People / Quests / World / Timeline
-   / Lore below it. One record, one home at a time — never a copy. */
-const LAIR_CATS = ["aidm", "session"];
-function lairTargets(e){
-  const pool = e.origin === "shared" ? SHARED_CATEGORIES : Object.keys(CAT_LABEL);
-  return pool.filter(c => !LAIR_CATS.includes(c));
-}
-function renderLair(){
-  const host = $("lairContent");
-  if (!host) return;
-  const brief = $("lairBriefText");
-  if (brief) brief.textContent = aiDmBrief();
-  const list = allEntries().filter(e => LAIR_CATS.includes(e.category)).filter(entryMatches);
-  host.innerHTML = list.length
-    ? `<div class="cards">` + list.map(e => {
-        const opts = lairTargets(e).map(c => `<option value="${c}">${esc(CAT_LABEL[c])}</option>`).join("");
-        return `<div class="lair-wrap">${entryCard(e)}<div class="dissem"><label>File down to: <select data-dissem-sel="${esc(String(e.id))}" data-origin="${e.origin}" title="Choose where to file this entry down to">${opts}</select></label><button type="button" class="btn" data-dissem="${esc(String(e.id))}" data-origin="${e.origin}" title="File this entry down to the chosen place">Send down</button></div></div>`;
-      }).join("") + `</div>`
-    : `<div class="empty">Nothing in the Lair yet — add the first entry.</div>`;
-  host.querySelectorAll("[data-edit-entry]").forEach(b =>
-    b.addEventListener("click", () => { toggleHubPanel("trackerPanel", "trackerButton"); openEntryForm(b.dataset.origin, b.dataset.editEntry); }));
-  host.querySelectorAll("[data-delete-entry]").forEach(b =>
-    b.addEventListener("click", () => deleteEntry(b.dataset.origin, b.dataset.deleteEntry)));
-  host.querySelectorAll("[data-dissem]").forEach(b =>
-    b.addEventListener("click", () => {
-      const sel = [...host.querySelectorAll("[data-dissem-sel]")].find(s => s.dataset.dissemSel === b.dataset.dissem && s.dataset.origin === b.dataset.origin);
-      if (sel) disseminateEntry(b.dataset.origin, b.dataset.dissem, sel.value);
-    }));
-}
-async function disseminateEntry(origin, id, target){
-  if (origin === "dm") {
-    const e = localEntries.find(x => String(x.id) === String(id));
-    if (!e) return;
-    e.category = target;
-    saveLocalEntries(); renderTracker(); return;
-  }
-  if (!db) { showEntriesError("The board could not be reached, so that entry was not filed down."); return; }
-  try {
-    const { error } = await db.from(ENTRIES_TABLE).update({ category: target }).eq("id", Number(id));
-    if (error) throw error;
-    await loadSharedEntries();
-  } catch(err) { showEntriesError("That filing didn't go through — try Refresh and again."); }
-}
-$("lairCopyBriefBtn").addEventListener("click", async () => {
-  const text = aiDmBrief();
-  try { await navigator.clipboard.writeText(text); $("lairCopyBriefBtn").textContent = "Copied ✓"; }
-  catch(e) { $("lairCopyBriefBtn").textContent = "Copy failed — select the brief text"; }
-  setTimeout(() => { $("lairCopyBriefBtn").textContent = "Copy AI DM brief"; }, 2200);
-});
-$("lairAddBtn").addEventListener("click", () => {
-  toggleHubPanel("trackerPanel", "trackerButton");
-  openEntryForm();
-  if ([...$("entryCategory").options].some(o => o.value === "aidm")) $("entryCategory").value = "aidm";
-});
 $("entryForm").addEventListener("submit", async ev => {
   ev.preventDefault();
   const scope = $("entryScope").value;
