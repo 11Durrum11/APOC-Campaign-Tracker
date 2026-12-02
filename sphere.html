@@ -115,6 +115,7 @@
         background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
         border-radius: 6px; padding: .35rem .8rem; font-size: .9rem; cursor: pointer;
       }
+      a.tool-btn { display: inline-flex; align-items: center; text-decoration: none; }
       .tool-btn:hover { border-color: var(--amber); color: var(--amber-soft); }
       .tool-btn[aria-pressed="true"] { border-color: var(--amber); color: var(--amber-soft); }
       .map-note { font-size: .85rem; color: var(--ink-faint); margin: 0; }
@@ -349,6 +350,7 @@
       </header>
 
       <div class="map-tools">
+        <a class="tool-btn" href="index.html" title="Back to the Campaign Hub">&#8592; Campaign Hub</a>
         <button class="tool-btn" id="turnToggle" type="button" aria-pressed="false" title="Pause or resume the slow turning of the worlds around the sun.">Pause the turning</button>
         <p class="map-note">Orbit rings are compressed to fit the page — every distance is given true in the labels, the record panel, and the table. The turning is illustrative, not to scale.</p>
       </div>

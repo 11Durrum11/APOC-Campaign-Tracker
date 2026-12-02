@@ -115,6 +115,7 @@
         background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
         border-radius: 6px; padding: .32rem .75rem; font-size: .9rem; cursor: pointer; min-height: 2.25rem;
       }
+      a.tool-btn { display: inline-flex; align-items: center; text-decoration: none; }
       .tool-btn:hover { border-color: var(--amber); color: var(--amber-soft); }
       .tool-btn[aria-pressed="true"] { border-color: var(--amber); color: var(--amber-soft); background: hsl(38 40% 16%); }
       .tool-btn:focus-visible, .pin-hit:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
@@ -357,6 +358,7 @@
       </header>
 
       <div class="map-tools" role="group" aria-label="Map tools">
+        <a class="tool-btn" href="index.html" title="Back to the Campaign Hub">&#8592; Campaign Hub</a>
         <span class="zoom-group">
           <button class="tool-btn" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom the map out.">−</button>
           <button class="tool-btn" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom the map in.">+</button>
