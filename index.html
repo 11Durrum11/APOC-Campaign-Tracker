@@ -996,7 +996,7 @@
         <a class="hub-btn" href="dm-screen.html" target="_blank" rel="noopener" title="Open the DM Screen on its own page — the Best of Everything 3.5 reference screen"><span class="hub-name">DM Screen</span><span class="hub-sub">Best of Everything 3.5</span></a>
       </div>
       <div class="hub-item">
-        <a class="hub-btn" href="https://11durrum11.github.io/APOC-Weather-Engine/" target="_blank" rel="noopener" title="Open the Weather Engine in a new tab — the campaign's living weather"><span class="hub-name">The Weather</span></a>
+        <button class="hub-btn" type="button" data-hub-action="weather" aria-expanded="false" id="weatherButton" title="Open the Weather — the sky right now, and on to the Weather Engine"><span class="hub-name">Weather</span><span class="hub-sub">the sky right now</span></button>
       </div>
       <div class="hub-item">
         <a class="hub-btn" href="https://11durrum11.github.io/Blendcrafter/" target="_blank" rel="noopener" title="Open Blendcrafter, the APOC character creator, in a new tab"><span class="hub-name">Blendcrafter</span><span class="hub-sub">APOC Character Creator</span></a>
@@ -1012,9 +1012,6 @@
       </div>
       <div class="hub-item">
         <button class="hub-btn" type="button" data-hub-action="canon" aria-expanded="false" id="canonButton" title="Open the Canon — the settled lore of the world and the city"><span class="hub-name">Canon</span></button>
-      </div>
-      <div class="hub-item">
-        <button class="hub-btn" type="button" data-hub-action="sky" aria-expanded="false" id="skyButton" title="Open The Sky — Right Now — the weather over the Bastion and out in the Badlands"><span class="hub-name">The Sky — Right Now</span></button>
       </div>
       <div class="hub-item">
         <button class="hub-btn" type="button" data-hub-action="cosmetology" aria-expanded="false" id="cosmetologyButton" title="Open Cosmetology — the Crystal Sphere, Realmspace around Toril"><span class="hub-name">Cosmetology</span></button>
@@ -1206,10 +1203,11 @@
     <iframe src="sphere.html" title="Crystal Sphere Map — Realmspace" loading="lazy"></iframe>
   </section>
 
-  <section class="panel hub-content-panel" id="skyPanel" hidden aria-label="The sky right now">
-    <p class="eyebrow">APOC Survival · The Sky — Right Now</p>
+  <section class="panel hub-content-panel" id="weatherPanel" hidden aria-label="The Weather — the sky right now">
+    <p class="eyebrow">APOC Survival · The Weather — The Sky Right Now</p>
     <p class="sky-fact" id="skyFact">Regular fog over the Bastion — steady, thick, England-like. Only regular fog ever falls inside the walls.</p>
     <p class="sky-note" id="skyNote">Out in the badlands all around the Bastion, the set weather rules. The Fog of Life is inert and untouchable. The sky is grey or worse: no sun, no stars, no moon.</p>
+    <p><a href="https://11durrum11.github.io/APOC-Weather-Engine/" target="_blank" rel="noopener" title="Open the Weather Engine in a new tab — the campaign's living weather">Open the Weather Engine</a></p>
   </section>
 
 
@@ -1519,7 +1517,7 @@ function toggleHubPanel(panelId, btnId){
   if (!panel || !btn) return;
   const opening = panel.hidden;
   document.querySelectorAll(".hub-content-panel").forEach(p => { p.hidden = true; });
-  ["canonButton", "trackerButton", "cosmetologyButton", "skyButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
+  ["canonButton", "trackerButton", "cosmetologyButton", "weatherButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
   panel.hidden = !opening;
   btn.setAttribute("aria-expanded", opening ? "true" : "false");
   if (opening) {
@@ -1534,8 +1532,8 @@ function activateHub(btn){
     toggleHubPanel("canonPanel", "canonButton");
   } else if (action === "cosmetology") {
     toggleHubPanel("cosmetologyPanel", "cosmetologyButton");
-  } else if (action === "sky") {
-    toggleHubPanel("skyPanel", "skyButton");
+  } else if (action === "weather") {
+    toggleHubPanel("weatherPanel", "weatherButton");
   } else if (action === "gallery") {
     openGallery();
   }
