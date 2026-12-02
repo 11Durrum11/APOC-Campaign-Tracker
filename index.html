@@ -269,12 +269,6 @@
      nestled in it. */
   .hub-item-bottom-right{grid-column:3}
   #cosmetologyPanel iframe{width:100%;height:76vh;min-height:420px;border:1px solid var(--border);border-radius:8px;background:#000;display:block}
-  /* The DM's Ledger lives inside the DM's Lair (Shaun, 2026-11-22):
-     a hosted copy of the Ledger space, embedded the same way the
-     Crystal Sphere is embedded in Cosmetology. The space stays the
-     source of truth; ledger.html re-syncs from it on future pushes. */
-  #lairPanel iframe{width:100%;height:76vh;min-height:420px;border:1px solid var(--border);border-radius:8px;background:#12100d;display:block}
-  .lair-ledger{margin:0 0 12px}
   .hub-item{position:relative;min-width:0}
   /* Uniform hub buttons (Shaun, 2026-11-07): EVERY hub button is the
      SAME size — fixed height 47px for all nine, whatever the label:
@@ -368,10 +362,6 @@
   #canonPanel .laws-sub .law-item[open ]{grid-column:1/-1}
   #canonPanel .laws-sub .law-item[open ] > summary{text-align:left;justify-content:flex-start}
   @media (max-width:640px){ #canonPanel .laws-body{grid-template-columns:repeat(2,1fr)} }
-  /* DM's Lair panel (Shaun, 2026-11-07, v47.0): its own panel, split
-     out of the tracker; every Lair entry carries a "file down" row so
-     the Lair can disseminate down to the board's categories. */
-  .lair-actions{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
   .dissem{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 12px;font-size:.9rem}
   .dissem select{min-height:32px}
   .canon-item .law-why li:last-child{margin-bottom:0}
