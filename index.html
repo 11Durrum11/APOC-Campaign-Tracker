@@ -980,7 +980,7 @@
     </script>
     <div class="hub-row" id="hubRow">
       <div class="hub-item">
-        <button class="hub-btn" type="button" data-hub-action="tracker" aria-expanded="false" id="trackerButton" title="Open the Campaign Status Tracker — the shared board of party, places, and records"><span class="hub-name">Campaign Status Tracker</span></button>
+        <a class="hub-btn" href="campaign-status-tracker.html" target="_blank" rel="noopener" id="trackerButton" title="Open the Campaign Status Tracker — the shared board of party, places, and records, on its own page"><span class="hub-name">Campaign Status Tracker</span></a>
       </div>
       <div class="hub-item">
         <button class="hub-btn" type="button" data-hub-action="gallery" aria-haspopup="dialog" aria-expanded="false" id="galleryButton" title="Open The Tavern — the campaign pictures and the Common Room chat">
@@ -1212,117 +1212,7 @@
     <p class="sky-note" id="skyNote">Out in the badlands all around the Bastion, the set weather rules. The Fog of Life is inert and untouchable. The sky is grey or worse: no sun, no stars, no moon.</p>
   </section>
 
-  <section class="panel hub-content-panel" id="trackerPanel" hidden aria-label="Campaign Status Tracker">
-    <p class="eyebrow">Campaign status</p>
-    <form id="statusForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="statusDate" title="The current date inside the game world">In-world date</label>
-          <input id="statusDate" name="inWorldDate" type="text" title="The current date inside the game world" placeholder="e.g. 12 Mirtul, 2511 DR" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="statusScene" title="Choose the scene picture shown behind the hub">Current location / scene</label>
-          <select id="statusScene" name="scene" title="Choose the scene picture shown behind the hub"></select>
-        </div>
-        <div class="field">
-          <label for="statusFood" title="How many days of food the party has left">Food</label>
-          <input id="statusFood" name="food" type="text" title="How many days of food the party has left" placeholder="e.g. 6 days" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="statusWater" title="How many days of water the party has left">Water</label>
-          <input id="statusWater" name="water" type="text" title="How many days of water the party has left" placeholder="e.g. 4 days" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="weatherCategory" title="The kind of weather over the campaign right now">Weather category</label>
-          <select id="weatherCategory" name="weatherCategory" title="The kind of weather over the campaign right now"></select>
-        </div>
-        <div class="field">
-          <label for="weatherSubtype" title="The exact weather within that kind">Current weather — Weather Engine subtype</label>
-          <select id="weatherSubtype" name="weatherSubtype" title="The exact weather within that kind"></select>
-        </div>
-        <div class="field full">
-          <label for="statusSupplies" title="A note about what the party is carrying, missing, or rationing">Supplies note</label>
-          <textarea id="statusSupplies" name="suppliesNote" title="A note about what the party is carrying, missing, or rationing" placeholder="What the party is carrying, missing, or rationing…"></textarea>
-        </div>
-      </div>
-      <p class="status-line" id="statusWeatherLine" aria-live="polite"></p>
-      <div class="button-row">
-        <button class="btn primary" type="submit" title="Save this campaign status for the whole table">Save campaign status</button>
-      </div>
-      <p class="status-line" id="statusSaveLine" aria-live="polite"></p>
-      <div class="warning" id="statusSetupNote" hidden>Campaign status is being set up. Until the settings table is ready, Save keeps the status on this device and says so plainly.</div>
-    </form>
-    <hr style="border:none;border-top:1px solid var(--card-border);margin:18px 0">
-    <div class="tracker-head">
-      <div>
-        <p class="eyebrow">Shared board + DM-only browser records</p>
-      </div>
-      <button class="btn" id="refreshEntries" type="button" title="Reload the entries from the shared board">↻ Refresh</button>
-    </div>
 
-    <div class="error" id="entriesError" hidden></div>
-    <nav class="tabs" id="trackerTabs" aria-label="Tracker sections"></nav>
-
-    <div class="toolbar">
-      <input type="search" id="entrySearch" placeholder="Search the tracker…" aria-label="Search the tracker" title="Type to search the entries by name or text">
-      <button class="btn primary" id="addEntryBtn" type="button" title="Add a new entry to the tracker">+ Add entry</button>
-      <button class="btn" id="ambBtn" type="button" aria-pressed="false" title="Toggle animated scenes and ambient sound">🔇 Ambience off</button>
-    </div>
-
-    <form class="panel" id="entryForm" hidden style="margin-top:14px;box-shadow:none">
-      <h3 id="entryFormHeading" style="margin-top:0">Add entry</h3>
-      <input type="hidden" id="entryId">
-      <input type="hidden" id="entryOrigin">
-      <div class="form-grid">
-        <div class="field">
-          <label for="entryScope" title="Who can see this entry — the whole table, or DM only">Where this entry lives</label>
-          <select id="entryScope" title="Who can see this entry — the whole table, or DM only">
-            <option value="shared">Shared board</option>
-            <option value="dm">DM-only — this browser only</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="entryCategory" title="What kind of entry this is">Category</label>
-          <select id="entryCategory" title="What kind of entry this is"></select>
-        </div>
-        <div class="field full">
-          <label for="entryTitle" title="The entry's name">Title *</label>
-          <input id="entryTitle" required maxlength="300" autocomplete="off" title="The entry's name">
-        </div>
-        <div class="field">
-          <label for="entryStatus" title="A short status line shown with the entry">Status</label>
-          <input id="entryStatus" maxlength="200" autocomplete="off" title="A short status line shown with the entry">
-        </div>
-        <div class="field">
-          <label for="entryDate" title="The in-world date for this entry">Date label</label>
-          <input id="entryDate" maxlength="120" autocomplete="off" title="The in-world date for this entry">
-        </div>
-        <div class="field full">
-          <label for="entryDetail" title="The entry's full details">Details</label>
-          <textarea id="entryDetail" title="The entry's full details"></textarea>
-        </div>
-        <div class="field full">
-          <label for="entryLinks" title="Links for this entry — a Blendcrafter build link, or an image path to use as its picture">Links (a Blendcrafter build link; an image path like assets/… becomes the entry art)</label>
-          <input id="entryLinks" autocomplete="off" title="Links for this entry — a Blendcrafter build link, or an image path to use as its picture">
-        </div>
-        <div class="field full">
-          <label for="entryPinned" title="A short note pinned to the top of this entry">Pinned note (optional)</label>
-          <input id="entryPinned" maxlength="300" autocomplete="off" title="A short note pinned to the top of this entry">
-        </div>
-        <div class="field full" id="secretField">
-          <label for="entrySecret" title="A DM secret kept in this browser only — never sent to the shared board">DM secret — this browser only, never sent to the board</label>
-          <textarea id="entrySecret" placeholder="Only stored locally when this entry is DM-only." title="A DM secret kept in this browser only — never sent to the shared board"></textarea>
-        </div>
-      </div>
-      <p class="status-line" id="entryScopeNote"></p>
-      <div class="button-row">
-        <button class="btn primary" type="submit" title="Save this entry to the shared board">Save entry</button>
-        <button class="btn" id="cancelEntryBtn" type="button" title="Close the form without saving">Cancel</button>
-      </div>
-    </form>
-
-    <section id="trackerContent" aria-live="polite" style="margin-top:16px"></section>
-  </section>
 
 
 
@@ -1417,7 +1307,7 @@ async function loadNpcStats(){
   try {
     const { data, error } = await db.from(SETTINGS_TABLE).select("value").eq("key", STATS_KEY).maybeSingle();
     if (error) throw error;
-    if (data && data.value && data.value.stats) { npcStats = data.value.stats; renderTracker(); if (typeof renderLair === "function") renderLair(); }
+    if (data && data.value && data.value.stats) { npcStats = data.value.stats; if (typeof renderTracker === "function") renderTracker(); if (typeof renderLair === "function") renderLair(); }
   } catch(e) { /* stats are an addition; the board stands without them */ }
 }
 function statsHTML(text){
@@ -1495,6 +1385,7 @@ let campaignStatus = { ...DEFAULT_STATUS };
 let statusSharedReady = false;
 
 function applyStatusToForm(){
+  if (!$("statusForm")) { applySceneAndSky(); return; }
   $("statusDate").value = campaignStatus.inWorldDate || "";
   $("statusFood").value = campaignStatus.food || "";
   $("statusWater").value = campaignStatus.water || "";
@@ -1536,7 +1427,7 @@ function applySceneAndSky(){
     $("skyFact").textContent = "Regular fog over the Bastion — steady, thick, England-like. Only regular fog ever falls inside the walls.";
     $("skyNote").textContent = `Out in the badlands all around the Bastion: ${subtype} (${category}). ${CATEGORY_SCENARIO[category]} The sky is grey or worse: no sun, no stars, no moon.`;
   }
-  $("statusWeatherLine").textContent = `Current weather scenario: ${subtype} (${category}) — that is the badlands weather; over the Bastion itself, only regular fog ever falls.`;
+  const swl = $("statusWeatherLine"); if (swl) swl.textContent = `Current weather scenario: ${subtype} (${category}) — that is the badlands weather; over the Bastion itself, only regular fog ever falls.`;
 }
 // Background slideshow (Shaun): the backdrop stays pinned in place while it
 // cycles through every scene background; picking a scene in Campaign Status
@@ -1567,12 +1458,12 @@ async function loadCampaignStatus(){
   const saved = store.get("apoc-campaign-status");
   if (saved) { try { campaignStatus = { ...DEFAULT_STATUS, ...JSON.parse(saved) }; } catch(e){} }
   applyStatusToForm();
-  if (!db) { $("statusSetupNote").hidden = false; return; }
+  if (!db) { const ssn0 = $("statusSetupNote"); if (ssn0) ssn0.hidden = false; return; }
   try {
     const { data, error } = await db.from(SETTINGS_TABLE).select("value").eq("key", STATUS_KEY).maybeSingle();
     if (error) throw error;
     statusSharedReady = true;
-    $("statusSetupNote").hidden = true;
+    const ssn1 = $("statusSetupNote"); if (ssn1) ssn1.hidden = true;
     if (data && data.value) {
       campaignStatus = { ...DEFAULT_STATUS, ...data.value };
       store.set("apoc-campaign-status", JSON.stringify(campaignStatus));
@@ -1580,41 +1471,9 @@ async function loadCampaignStatus(){
     }
   } catch(e) {
     statusSharedReady = false;
-    $("statusSetupNote").hidden = false;
+    const ssn2 = $("statusSetupNote"); if (ssn2) ssn2.hidden = false;
   }
 }
-$("weatherCategory").addEventListener("change", () => {
-  campaignStatus = readStatusFromForm();
-  fillSubtypeOptions(campaignStatus.weatherCategory, null);
-  campaignStatus = readStatusFromForm();
-  applySceneAndSky();
-});
-["weatherSubtype","statusScene"].forEach(id => $(id).addEventListener("change", () => {
-  campaignStatus = readStatusFromForm();
-  applySceneAndSky();
-}));
-$("statusForm").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  campaignStatus = readStatusFromForm();
-  store.set("apoc-campaign-status", JSON.stringify(campaignStatus));
-  applySceneAndSky();
-  if (!db) { $("statusSaveLine").textContent = "Saved on this device. The status table could not be reached."; return; }
-  try {
-    const { error } = await db.from(SETTINGS_TABLE).upsert(
-      { key: STATUS_KEY, value: campaignStatus, updated_at: new Date().toISOString() },
-      { onConflict: "key" }
-    );
-    if (error) throw error;
-    statusSharedReady = true;
-    $("statusSetupNote").hidden = true;
-    $("statusSaveLine").textContent = "Saved.";
-  } catch(e) {
-    statusSharedReady = false;
-    $("statusSetupNote").hidden = false;
-    $("statusSaveLine").textContent = "Saved on this device. Campaign status is still being set up, so this has not gone to the table yet.";
-  }
-});
-
 /* ================= Countdown: every other Sunday, 11:00 AM Phoenix ================= */
 const SESSION_ANCHOR_UTC = Date.UTC(2026, 10, 8, 18, 0, 0); // Sun Nov 8, 2026, 11:00 AM America/Phoenix (UTC-7)
 const SESSION_PERIOD_MS = 14 * 24 * 60 * 60 * 1000;
@@ -1692,285 +1551,7 @@ document.addEventListener("keydown", ev => {
 
 </script>
 
-<script>
-"use strict";
-/* ================= Tracker: shared board + DM-only browser records =================
-   HARD RULE: a shared-board row is built from an explicit field list that has
-   NO secret in it. DM secrets exist only on DM-only records, which are kept
-   in this browser's localStorage and are never sent anywhere. */
-const SHARED_CATEGORIES = ["npc","location","faction","quest","timeline","event","note","thread","aidm"];
-const CAT_LABEL = {
-  npc:"Person", character:"Character", location:"Location", faction:"Faction", quest:"Quest",
-  timeline:"Timeline", event:"Festival / Event", note:"Lore note", thread:"Thread", aidm:"AI DM",
-  session:"Session", loot:"Loot"
-};
-const TABS = [
-  { id:"overview", label:"Overview", cats:null },
-  { id:"people", label:"People", cats:["npc","character"] },
-  { id:"quests", label:"Quests", cats:["quest"] },
-  { id:"world", label:"World", cats:["location","faction","loot"] },
-  { id:"time", label:"Timeline & Calendar", cats:["timeline","event"] },
-  { id:"lore", label:"Lore & Threads", cats:["note","thread"] }
-];
-let sharedEntries = [];
-let localEntries = [];
-let activeTab = "overview";
-let recentOpen = false;
-let entryQuery = "";
 
-try { localEntries = JSON.parse(store.get("apoc-dm-entries") || "[]"); } catch(e){ localEntries = []; }
-if (!Array.isArray(localEntries)) localEntries = [];
-
-function allEntries(){
-  const shared = sharedEntries.map(e => ({ ...e, origin:"shared" }));
-  const local = localEntries.map(e => ({ ...e, origin:"dm" }));
-  return [...shared, ...local].sort((a,b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
-}
-function saveLocalEntries(){ store.set("apoc-dm-entries", JSON.stringify(localEntries)); }
-function showEntriesError(msg){
-  const box = $("entriesError");
-  if (!msg) { box.hidden = true; box.textContent = ""; return; }
-  box.hidden = false; box.textContent = msg;
-}
-function buildTabs(){
-  const entries = allEntries();
-  $("trackerTabs").innerHTML = TABS.map(t => {
-    const n = t.cats ? entries.filter(e => t.cats.includes(e.category)).length : entries.length;
-    return `<button type="button" class="tab${t.id===activeTab?" active":""}" data-tab="${t.id}" title="Show the ${esc(t.label)} entries">${esc(t.label)} (${n})</button>`;
-  }).join("");
-  $("trackerTabs").querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setActiveTab(b.dataset.tab)));
-  const sel = $("entryCategory");
-  if (!sel.options.length) {
-    sel.innerHTML = Object.keys(CAT_LABEL).map(c => `<option value="${c}">${esc(CAT_LABEL[c])}</option>`).join("");
-  }
-}
-function setActiveTab(id){ activeTab = id; renderTracker(); }
-function setCategoryOptions(origin){
-  const cats = origin === "shared" ? SHARED_CATEGORIES : Object.keys(CAT_LABEL);
-  $("entryCategory").innerHTML = cats.map(c => `<option value="${c}">${esc(CAT_LABEL[c])}</option>`).join("");
-}
-function entryMatches(e){
-  const q = entryQuery.trim().toLowerCase();
-  if (!q) return true;
-  return [e.title,e.status,e.detail,e.date_label,e.links,e.pinned].join(" ").toLowerCase().includes(q);
-}
-function entryCard(e){
-  const meta = [
-    `<span class="pill cat">${esc(CAT_LABEL[e.category] || e.category)}</span>`,
-    e.origin === "dm" ? `<span class="pill dm">DM-only — this browser</span>` : `<span class="pill">Shared board</span>`,
-    e.status ? `<span class="pill">${esc(e.status)}</span>` : "",
-    e.date_label ? `<span class="pill">${esc(e.date_label)}</span>` : ""
-  ].join("");
-  const art = (e.links || "").match(/assets\/[^\s"']+\.(?:webp|jpg|jpeg|png)/i);
-  /* The card art path lives in links too — never print it as a raw
-     line under the card (bug sweep, 2026-11-08: Saint James showed
-     "assets/saint-james-winged.webp" as stray text). Only real,
-     non-image links are shown. */
-  const shownLinks = (e.links || "").replace(/assets\/[^\s"']+\.(?:webp|jpg|jpeg|png)/gi, "").replace(/\s+/g, " ").trim();
-  const statsText = (e.category === "npc" || e.category === "character") ? npcStats[e.title] : null;
-  const nameHTML = statsText
-    ? `<button type="button" class="name-toggle" data-stats-toggle aria-expanded="false" title="Show the full stats for ${esc(e.title)} — abilities, combat numbers, spells, skills, feats, and full equipment">${esc(e.title)}<span class="nt-arrow" aria-hidden="true">▸</span></button>`
-    : esc(e.title);
-  return `<article class="entry-card">
-    ${art ? `<img class="entry-art" src="${esc(art[0])}" alt="${esc(e.title)}" loading="lazy">` : ""}
-    <h3>${nameHTML}</h3>
-    ${statsText ? `<div class="entry-stats" data-stats-panel hidden>${statsHTML(statsText)}</div>` : ""}
-    <div class="meta">${meta}</div>
-    ${e.detail ? `<div class="detail">${esc(e.detail)}</div>` : ""}
-    ${e.origin === "dm" && e.secret ? `<div class="secret"><strong>DM secret (this browser only):</strong>\n${esc(e.secret)}</div>` : ""}
-    ${e.pinned ? `<div class="pinned">📌 ${esc(e.pinned)}</div>` : ""}
-    ${shownLinks ? `<div class="links">${linkify(shownLinks)}</div>` : ""}
-    <div class="actions">
-      <button type="button" class="btn" data-edit-entry="${esc(String(e.id))}" data-origin="${e.origin}" title="Edit this entry — its name, status, details, and links">Edit</button>
-      <button type="button" class="btn danger" data-delete-entry="${esc(String(e.id))}" data-origin="${e.origin}" title="Delete this entry for everyone">Delete</button>
-    </div>
-  </article>`;
-}
-function aiDmBrief(){
-  const entries = allEntries();
-  const openQuests = entries.filter(e => e.category === "quest" && /open/i.test(e.status || ""));
-  const recent = entries.slice(0, 5);
-  const lines = [
-    "APOC SURVIVAL — AI DM SESSION BRIEF",
-    `Current weather: ${campaignStatus.weatherSubtype} (${campaignStatus.weatherCategory})`,
-    `Current location: ${(SCENES[campaignStatus.scene] || SCENES["bastion-streets"]).label}`,
-    campaignStatus.inWorldDate ? `In-world date: ${campaignStatus.inWorldDate}` : null,
-    `Tracker: ${entries.length} entries (${sharedEntries.length} shared, ${localEntries.length} DM-only in this browser).`,
-    "",
-    "Open quests:",
-    ...(openQuests.length ? openQuests.map(q => `- ${q.title}${q.status ? ` — ${q.status}` : ""}`) : ["- None marked open."]),
-    "",
-    "Most recent entries:",
-    ...(recent.length ? recent.map(e => `- [${CAT_LABEL[e.category] || e.category}] ${e.title}`) : ["- None yet."])
-  ].filter(x => x !== null);
-  return lines.join("\n");
-}
-function renderTracker(){
-  buildTabs();
-  const entries = allEntries();
-  const tab = TABS.find(t => t.id === activeTab) || TABS[0];
-  let html = "";
-  if (activeTab === "overview") {
-    html += `<div class="counts">` + TABS.slice(1).map(t =>
-      `<div class="count"><b>${entries.filter(e => t.cats.includes(e.category)).length}</b><span>${esc(t.label)}</span></div>`
-    ).join("") + `</div>`;
-    const recent = entries.filter(entryMatches).slice(0, 12);
-    html += `<h3><button id="recentToggle" title="Fold or unfold the most recent entries" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0">${recentOpen ? "▾" : "▸"} Most recent (${recent.length})</button></h3>` + (recentOpen
-      ? (recent.length
-        ? `<div class="cards">${recent.map(entryCard).join("")}</div>`
-        : `<div class="empty">Nothing here yet.</div>`)
-      : "");
-  } else {
-    const list = entries.filter(e => tab.cats.includes(e.category)).filter(entryMatches);
-    html += list.length
-      ? `<div class="cards">${list.map(entryCard).join("")}</div>`
-      : `<div class="empty">Nothing in this tab yet — add the first entry.</div>`;
-  }
-  $("trackerContent").innerHTML = html;
-  const rt = $("trackerContent").querySelector("#recentToggle");
-  if (rt) rt.addEventListener("click", () => { recentOpen = !recentOpen; renderTracker(); });
-  if (typeof renderLair === "function") renderLair();
-  $("trackerContent").querySelectorAll("[data-edit-entry]").forEach(b =>
-    b.addEventListener("click", () => openEntryForm(b.dataset.origin, b.dataset.editEntry)));
-  $("trackerContent").querySelectorAll("[data-delete-entry]").forEach(b =>
-    b.addEventListener("click", () => deleteEntry(b.dataset.origin, b.dataset.deleteEntry)));
-}
-async function loadSharedEntries(showFailure = true){
-  if (!db) {
-    if (showFailure) showEntriesError("The board could not be reached — DM-only records in this browser still work below.");
-    renderTracker();
-    return;
-  }
-  try {
-    const { data, error } = await db.from(ENTRIES_TABLE).select("*").order("created_at", { ascending:false }).limit(2000);
-    if (error) throw error;
-    sharedEntries = data || [];
-    showEntriesError(null);
-  } catch(e) {
-    if (showFailure) showEntriesError("Couldn't load the board — it may be waking up. DM-only records in this browser still work below; try Refresh in a few seconds.");
-  }
-  renderTracker();
-}
-function updateScopeUI(){
-  const scope = $("entryScope").value;
-  const category = $("entryCategory").value;
-  const categoryIsShared = SHARED_CATEGORIES.includes(category);
-  const secretField = $("secretField");
-  if (!categoryIsShared && scope === "shared") {
-    $("entryScope").value = "dm";
-    $("entryScopeNote").textContent = "Sessions, characters, and loot are not part of the board's schema, so this entry stays DM-only in this browser.";
-  } else if (scope === "shared") {
-    $("entryScopeNote").textContent = "There is no secret field on a board entry — secrets are never sent to the board.";
-  } else {
-    $("entryScopeNote").textContent = "This entry — including its DM secret — is stored only in this browser and never leaves it.";
-  }
-  secretField.hidden = $("entryScope").value !== "dm";
-}
-function openEntryForm(origin, id){
-  const form = $("entryForm");
-  form.reset();
-  $("entryId").value = "";
-  $("entryOrigin").value = "";
-  $("entryFormHeading").textContent = "Add entry";
-  $("entryScope").disabled = false;
-  setCategoryOptions(origin);
-  const tab = TABS.find(t => t.id === activeTab);
-  if (tab && tab.cats && [...$("entryCategory").options].some(o => o.value === tab.cats[0])) $("entryCategory").value = tab.cats[0];
-  if (id) {
-    const list = origin === "dm" ? localEntries : sharedEntries;
-    const e = list.find(x => String(x.id) === String(id));
-    if (!e) return;
-    $("entryFormHeading").textContent = "Edit entry";
-    $("entryId").value = e.id;
-    $("entryOrigin").value = origin;
-    $("entryScope").value = origin === "dm" ? "dm" : "shared";
-    $("entryScope").disabled = true; // an entry does not move between the board and a browser
-    $("entryCategory").value = e.category;
-    $("entryTitle").value = e.title || "";
-    $("entryStatus").value = e.status || "";
-    $("entryDate").value = e.date_label || "";
-    $("entryDetail").value = e.detail || "";
-    $("entryLinks").value = e.links || "";
-    $("entryPinned").value = e.pinned || "";
-    $("entrySecret").value = origin === "dm" ? (e.secret || "") : "";
-  }
-  updateScopeUI();
-  form.hidden = false;
-  form.scrollIntoView({ behavior:"smooth", block:"center" });
-  $("entryTitle").focus({ preventScroll:true });
-}
-async function deleteEntry(origin, id){
-  const list = origin === "dm" ? localEntries : sharedEntries;
-  const e = list.find(x => String(x.id) === String(id));
-  const title = e ? e.title : id;
-  if (origin === "dm") {
-    if (!confirm(`Delete "${title}" from this browser? It exists only here.`)) return;
-    localEntries = localEntries.filter(x => String(x.id) !== String(id));
-    saveLocalEntries(); renderTracker(); return;
-  }
-  if (!confirm(`Delete "${title}" from the board?`)) return;
-  if (!db) { showEntriesError("The board could not be reached, so that delete did not go through."); return; }
-  try {
-    const { error } = await db.from(ENTRIES_TABLE).delete().eq("id", Number(id));
-    if (error) throw error;
-    await loadSharedEntries();
-  } catch(err) { showEntriesError("That delete didn't go through — try Refresh and again."); }
-}
-$("entryScope").addEventListener("change", updateScopeUI);
-$("entryCategory").addEventListener("change", updateScopeUI);
-$("addEntryBtn").addEventListener("click", () => openEntryForm());
-$("cancelEntryBtn").addEventListener("click", () => { $("entryForm").hidden = true; });
-$("refreshEntries").addEventListener("click", () => { loadSharedEntries(); loadCampaignStatus(); loadNpcStats(); loadArtwork(); });
-$("entrySearch").addEventListener("input", ev => { entryQuery = ev.target.value; renderTracker(); });
-$("entryForm").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const scope = $("entryScope").value;
-  const category = $("entryCategory").value;
-  const base = {
-    category,
-    title: $("entryTitle").value.trim(),
-    status: $("entryStatus").value.trim() || null,
-    date_label: $("entryDate").value.trim() || null,
-    detail: $("entryDetail").value.trim() || null,
-    links: $("entryLinks").value.trim() || null,
-    pinned: $("entryPinned").value.trim() || null
-  };
-  if (!base.title) return;
-  const editingId = $("entryId").value;
-  const origin = $("entryOrigin").value;
-
-  if (scope === "dm" || !SHARED_CATEGORIES.includes(category)) {
-    // DM-only: stored in this browser, secret included. Never transmitted.
-    const localRow = { ...base, secret: $("entrySecret").value.trim() || null, visibility:"dm" };
-    if (origin === "dm" && editingId) {
-      const i = localEntries.findIndex(x => String(x.id) === String(editingId));
-      if (i >= 0) localEntries[i] = { ...localEntries[i], ...localRow };
-    } else {
-      localRow.id = "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-      localRow.created_at = new Date().toISOString();
-      localEntries.unshift(localRow);
-    }
-    saveLocalEntries();
-    $("entryForm").hidden = true;
-    renderTracker();
-    return;
-  }
-
-  // Shared: explicit field list — no secret key exists on this object.
-  const sharedRow = { ...base, visibility:"shared" };
-  if (!db) { showEntriesError("The board could not be reached, so that entry was not saved. Switch it to DM-only to keep it in this browser."); return; }
-  try {
-    const result = (origin === "shared" && editingId)
-      ? await db.from(ENTRIES_TABLE).update(sharedRow).eq("id", Number(editingId))
-      : await db.from(ENTRIES_TABLE).insert(sharedRow);
-    if (result.error) throw result.error;
-    $("entryForm").hidden = true;
-    await loadSharedEntries();
-  } catch(err) {
-    showEntriesError("That save didn't go through — check the connection and try again.");
-  }
-});
-</script>
 
 <script>
 "use strict";
@@ -2339,18 +1920,18 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
 
 /* ================= Init ================= */
 (function init(){
-  $("statusScene").innerHTML = Object.entries(SCENES).map(([k,v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
-  $("weatherCategory").innerHTML = WEATHER_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
+  if ($("statusScene")) $("statusScene").innerHTML = Object.entries(SCENES).map(([k,v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
+  if ($("weatherCategory")) $("weatherCategory").innerHTML = WEATHER_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
   tickCountdown();
   setInterval(tickCountdown, 1000);
-  renderTracker();
+  if (typeof renderTracker === "function") renderTracker();
   loadCampaignStatus();
-  loadSharedEntries();
+  if (typeof loadSharedEntries === "function") loadSharedEntries();
   loadNpcStats();
   loadArtwork();
-  setInterval(() => loadSharedEntries(false), 60000);
+  if (typeof loadSharedEntries === "function") setInterval(() => loadSharedEntries(false), 60000);
   if (db) {
-    try {
+    if (typeof loadSharedEntries === "function") try {
       db.channel("entries-live")
         .on("postgres_changes", { event:"*", schema:"public", table:ENTRIES_TABLE }, () => loadSharedEntries(false))
         .subscribe();
@@ -2363,95 +1944,7 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
   }
 })();
 </script>
-<script>
-/* Ambience for the Campaign Tracker — the Live Tracker's engine,
-   brought over in the one-tracker consolidation (2026-11-04):
-   per-tab board scenes + synthesized ambient sound, one toggle.
-   Sound is synthesized live with Web Audio — no audio files. The
-   toggle click is the user gesture browsers require, so sound can
-   start the moment it is switched on. Volume is wallpaper-low.
-   Scene accents follow the board's active tab (tracked locally —
-   this page's body[data-scene] belongs to the campaign status). */
-(function(){
-  var TAB_SCENE = {overview:'overview', people:'people', quests:'quests', world:'world', journal:'journal', time:'time', lore:'lore'};
-  var currentScene = 'overview';
-  function setScene(tab){
-    currentScene = TAB_SCENE[tab] || 'overview';
-    var panel = document.getElementById('tracker');
-    if (panel) panel.dataset.scene = currentScene;
-  }
-  setScene('overview');
-  document.getElementById('trackerTabs').addEventListener('click', function(ev){
-    var b = ev.target.closest('button[data-tab]'); if(b) setScene(b.dataset.tab);
-  });
 
-  var on = false, ctx = null, master = null, windGain = null, windFilter = null, timer = null;
-  try { on = window.localStorage.getItem('livetracker:ambience') === '1'; } catch(e) {}
-  var btn = document.getElementById('ambBtn');
-
-  function noiseBuffer(){
-    var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
-    for (var i=0;i<len;i++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = last*3.2; }
-    return buf;
-  }
-  function startAudio(){
-    if (ctx) { ctx.resume(); return; }
-    var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
-    ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0.0; master.connect(ctx.destination);
-    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(); src.loop = true;
-    windFilter = ctx.createBiquadFilter(); windFilter.type='lowpass'; windFilter.frequency.value = 420;
-    windGain = ctx.createGain(); windGain.gain.value = 0.55;
-    src.connect(windFilter); windFilter.connect(windGain); windGain.connect(master);
-    src.start();
-    var lfo = ctx.createOscillator(); lfo.frequency.value = 0.07;
-    var lfoGain = ctx.createGain(); lfoGain.gain.value = 130;
-    lfo.connect(lfoGain); lfoGain.connect(windFilter.frequency); lfo.start();
-    master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1.5);
-    scheduleAccents();
-  }
-  function crackle(){ // tavern hearth / forge-like pops
-    if(!ctx || !on) return;
-    var t = ctx.currentTime, dur = 0.03 + Math.random()*0.05;
-    var s = ctx.createBufferSource(); s.buffer = noiseBuffer();
-    var f = ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value = 900 + Math.random()*1600; f.Q.value = 6;
-    var g = ctx.createGain(); g.gain.setValueAtTime(0.25 + Math.random()*0.3, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()*1.2, dur + 0.05);
-  }
-  function tick(vol, freq){ // clock / page tick
-    if(!ctx || !on) return;
-    var t = ctx.currentTime, o = ctx.createOscillator(); o.type='square'; o.frequency.value = freq;
-    var g = ctx.createGain(); g.gain.setValueAtTime(vol, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.06);
-  }
-  function scheduleAccents(){
-    if (timer) clearInterval(timer);
-    timer = setInterval(function(){
-      if(!on || !ctx) return;
-      var scene = currentScene;
-      if (scene === 'quests'){ if (Math.random() < 0.85) crackle(); if (Math.random() < 0.4) setTimeout(crackle, 90 + Math.random()*220); }
-      else if (scene === 'time'){ tick(0.12, 1900); }
-      else if (scene === 'journal' || scene === 'lore'){ if (Math.random() < 0.35) tick(0.05, 2600 + Math.random()*600); }
-      else if (scene === 'world'){ windFilter.frequency.value = 520; }
-      if (scene !== 'world' && windFilter) windFilter.frequency.value = 420;
-    }, 1000);
-  }
-  function apply(){
-    if (btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.textContent = on ? '🔊 Ambience on' : '🔇 Ambience off'; }
-    document.body.classList.toggle('bg-animated', on);
-    try { window.localStorage.setItem('livetracker:ambience', on ? '1' : '0'); } catch(e) {}
-    if (on) startAudio();
-    else if (ctx && master) master.gain.linearRampToValueAtTime(0.0, ctx.currentTime + 0.6);
-  }
-  if (btn) btn.addEventListener('click', function(){ on = !on; apply(); });
-  if (on) { document.body.classList.add('bg-animated'); if (btn) { btn.setAttribute('aria-pressed','true'); btn.textContent='🔊 Ambience on'; }
-    var arm = function(){ startAudio(); window.removeEventListener('pointerdown', arm); window.removeEventListener('keydown', arm); };
-    window.addEventListener('pointerdown', arm); window.addEventListener('keydown', arm); }
-})();
-</script>
 
 <script>
 /* Canon sub-buttons: only one open at a time (Shaun, 2026-11-07;
