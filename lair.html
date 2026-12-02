@@ -814,6 +814,118 @@
      arranging it shows as a dashed cell so a button can be dropped
      into it — that is how a button reaches the bottom-left cell. */
   body.hub-arranging .hub-spacer{outline:1px dashed hsla(222,89%,55%,.55);outline-offset:-1px;border-radius:8px}
+
+  /* The DM's Ledger — merged into the Lair as native sections (Shaun,
+     2026-12-01: "Blend the DM's ledger into the DM's layer. Get rid of
+     that aesthetic and make it all one." + "Everything editable."). The
+     Ledger's own stylesheet does NOT come with it: everything below is
+     built from this page's own variables and classes, so the Lair reads
+     as one piece. Every Ledger text block carries data-ledit and is
+     editable behind the Edit page lock; edits save to the shared board
+     (site_settings, key lair_ledger). */
+  .lair-ledger-native{margin:0 0 12px}
+  .lg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .lg-head .eyebrow{margin:0}
+  .lg-sec{margin-top:14px}
+  .lg-sec>.eyebrow{margin-bottom:8px}
+  .lg-flags{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:640px){.lg-flags{grid-template-columns:1fr 1fr}}
+  .lg-flag{border:1px solid var(--destructive);border-left:4px solid var(--destructive);border-radius:8px;padding:10px 12px}
+  .lg-flag b{display:block;color:#f0b1b1;margin-bottom:3px}
+  .lg-flag p{margin:0}
+  .lg-rule{margin-top:10px}
+  .lg-rule b{display:block;color:var(--primary);margin-bottom:3px}
+  .lg-rule p{margin:0}
+  .lg-out{margin-top:10px;text-align:center;box-shadow:none}
+  .lg-out b{color:var(--primary);display:block;margin-bottom:3px}
+  .lg-out p{margin:0}
+  .lg-flow{display:flex;flex-wrap:wrap;gap:8px}
+  .lg-step{flex:1 1 150px;border:1px solid var(--card-border);border-radius:8px;padding:10px 12px}
+  .lg-step .n{color:var(--primary);font-size:.75rem;letter-spacing:.15em}
+  .lg-step b{display:block;margin:2px 0}
+  .lg-step span{color:var(--muted-foreground);font-size:.92rem}
+  .lg-grid2{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){.lg-grid2{grid-template-columns:1fr 1fr}.lg-span2{grid-column:span 2}}
+  .lg-zone{margin-top:16px;border:1px solid var(--card-border);border-radius:var(--radius);padding:12px}
+  .lg-zone>h3{margin:2px 0 4px;font-size:1.3rem;font-weight:500}
+  .lg-where{color:var(--primary);letter-spacing:.05em;font-size:.9rem;margin:0 0 8px}
+  .lg-char-name{font-size:1.45rem;margin:0;line-height:1.15}
+  .lg-char-line{color:var(--primary);margin:3px 0 0}
+  .lg-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  @media(max-width:480px){.lg-stat-row{grid-template-columns:repeat(2,1fr)}}
+  .lg-stat{border:1px solid var(--card-border);border-radius:8px;padding:8px 4px;text-align:center}
+  .lg-stat .v{font-size:1.35rem;font-weight:700;line-height:1.1}
+  .lg-stat .l{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);margin-top:3px}
+  .lg-detail{border-top:1px solid var(--card-border);padding-top:10px}
+  .lg-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);margin:14px 0 6px}
+  .lg-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .lg-chip{border:1px solid var(--card-border);border-radius:999px;padding:4px 10px;font-size:.9rem}
+  .lg-skills{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--card-border);border-radius:8px;overflow:hidden}
+  @media(min-width:560px){.lg-skills{grid-template-columns:1fr 1fr 1fr}}
+  .lg-skill{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--card-border);border-right:1px solid var(--card-border);font-size:.92rem}
+  .lg-skill b{color:var(--primary)}
+  .lg-log-entry{border-left:2px solid var(--primary);padding:2px 0 2px 14px;margin-bottom:14px}
+  .lg-log-entry:last-child{margin-bottom:0}
+  .lg-log-date{font-size:.75rem;color:var(--primary);letter-spacing:.08em}
+  .lg-log-entry h4{margin:3px 0 4px;font-weight:600}
+  .lg-log-entry p{margin:0;color:var(--muted-foreground)}
+  .lg-npc{padding:10px 0;border-bottom:1px solid var(--card-border)}
+  .lg-npc:first-child{padding-top:0}.lg-npc:last-child{border-bottom:0;padding-bottom:0}
+  .lg-npc h4{margin:0;font-weight:600}
+  .lg-npc .role{color:var(--primary);font-size:.92rem}
+  .lg-npc p{margin:5px 0 0;color:var(--muted-foreground)}
+  .lg-npc .nums{font-size:.85rem;margin-top:5px}
+  .lg-loc h4{margin:0 0 3px;font-weight:600}
+  .lg-loc p{margin:0;color:var(--muted-foreground)}
+  .lg-loc + .lg-loc{margin-top:14px;padding-top:14px;border-top:1px solid var(--card-border)}
+  .lg-empty{border:1px dashed var(--card-border);border-radius:8px;text-align:center;padding:18px 14px;color:var(--muted-foreground)}
+  .lg-empty .big{color:var(--foreground);font-size:1.05rem;margin-bottom:4px}
+  .lg-type-grid,.lg-dice-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .lg-type-btn{flex:1 1 130px;flex-direction:column;gap:2px;padding:8px}
+  .lg-type-btn small{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+  .lg-die-btn{flex:1 1 56px}
+  .lg-type-btn[aria-pressed="true"],.lg-die-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);font-weight:700}
+  .lg-status{border:1px solid var(--card-border);border-left:4px solid var(--primary);border-radius:8px;padding:9px 12px;color:var(--muted-foreground);margin:10px 0}
+  .lg-status strong{color:var(--foreground)}
+  .lg-status.off{border-left-color:var(--card-border)}
+  .lg-dice-controls{display:flex;gap:10px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}
+  .lg-mod-box{display:flex;align-items:center;border:1px solid var(--card-border);border-radius:9px;overflow:hidden}
+  .lg-mod-box button{width:40px;min-height:44px;border:0;background:transparent;color:var(--primary);font-size:20px;cursor:pointer}
+  .lg-mod-box input{width:56px;text-align:center;border:0;background:transparent;color:var(--foreground);font-size:1.05rem;min-height:44px}
+  .lg-mod-label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);text-align:center;margin-top:5px}
+  .lg-roll-btn{flex:1 1 150px;min-height:44px;width:100%}
+  .lg-result{margin-top:14px;border:1px dashed var(--card-border);border-radius:9px;padding:14px;text-align:center;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+  .lg-result .total{font-size:2.4rem;font-weight:700;line-height:1}
+  .lg-result .math{color:var(--primary);margin-top:5px}
+  .lg-result .chain{color:var(--primary);font-size:.85rem;margin-top:5px}
+  .lg-result .empty{color:var(--muted-foreground)}
+  .lg-hist-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .lg-hist{list-style:none;margin:8px 0 0;padding:0;max-height:200px;overflow:auto}
+  .lg-hist li{display:flex;justify-content:space-between;gap:12px;padding:6px 8px;border-bottom:1px solid var(--card-border);font-size:.88rem}
+  .lg-hist li:last-child{border-bottom:0}
+  .lg-hist .h-total{font-weight:700;color:var(--primary)}
+  .lg-hist .h-time{color:var(--muted-foreground);font-size:.78rem}
+  .lg-tl-btn{width:100%;margin-top:14px}
+  .lg-tl-list{list-style:none;margin:14px 0 4px;padding:0;position:relative;display:flex;gap:2px}
+  .lg-tl-list::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:7px;height:2px;background:var(--card-border)}
+  .lg-tl-item{position:relative;flex:1 1 0;min-width:0;padding:24px 2px 0;text-align:center}
+  .lg-tl-item::before{content:"";position:absolute;left:50%;margin-left:-7px;top:0;width:14px;height:14px;border-radius:50%;background:var(--background);border:2px solid var(--primary);z-index:1}
+  .lg-tl-item.apoc::before{background:var(--destructive);border-color:var(--destructive)}
+  .lg-tl-year{font-size:.68rem;font-weight:700;letter-spacing:.03em;color:var(--primary);display:block;line-height:1.3}
+  .lg-tl-item h4{font-size:.72rem;margin:3px 0 2px;line-height:1.25;overflow-wrap:break-word;font-weight:600}
+  .lg-tl-item p{margin:0;font-size:.68rem;color:var(--muted-foreground);line-height:1.35;overflow-wrap:break-word}
+  .lg-secrets{text-align:center;box-shadow:none}
+  .lg-secrets .lock{font-size:26px;line-height:1}
+  .lg-secrets h4{margin:8px 0 5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+  .lg-secrets p{color:var(--muted-foreground);margin:0 auto;max-width:420px}
+  .lg-secrets .denied{font-size:.85rem;color:#f0b1b1;margin-top:8px;min-height:1.2em}
+  .lg-save-head b{color:var(--primary)}
+  .lg-file-list{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--card-border);border-radius:8px;overflow:hidden}
+  .lg-file-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--card-border);font-size:.92rem}
+  .lg-file-list li:last-child{border-bottom:0}
+  .lg-file-list code{color:var(--primary)}
+  .lg-file-list span{color:var(--muted-foreground);text-align:right}
+  body.lair-editing [data-ledit]{outline:1px dashed var(--primary);outline-offset:2px;min-height:1.2em}
 </style>
 </head>
 <body data-scene="bastion-streets">
@@ -892,9 +1004,312 @@
       </div>
     </form>
 
-    <div class="lair-ledger">
-      <p>The DM's Ledger — the game record: the law, the dice rolled live, Jaspar, the state of the world, the log, and the save. <a href="ledger.html" target="_blank" rel="noopener" title="Open the DM's Ledger on its own page">Open the Ledger on its own page</a></p>
-      <iframe src="ledger.html" title="The DM's Ledger" loading="lazy"></iframe>
+    <div class="lair-ledger-native" id="lairLedger">
+      <div class="lg-head">
+        <p class="eyebrow">The DM's Ledger</p>
+        <div class="lair-actions" style="margin:0">
+          <button type="button" class="btn" id="lairEditBtn" aria-pressed="false" title="Unlock the Ledger text on this page for editing — the page starts locked">🔓 Edit page</button>
+          <button type="button" class="btn primary" id="lairLedgerSaveBtn" hidden title="Save every edited Ledger block to the shared board">Save the Ledger</button>
+        </div>
+      </div>
+      <p class="status-line" id="lairLedgerStatus"></p>
+      <p data-ledit="intro">The files are the game record — the mechanics, the state of the world, written down. The story lives in the telling, in everyone&rsquo;s heads at the table. The DM brings the two together. If what gets said ever disagrees with the record, the record wins and the telling gets corrected.</p>
+      <p class="small muted" data-ledit="savechip">LAST SAVE&nbsp;·&nbsp;ae00b98&nbsp;·&nbsp;2026-11-22</p>
+
+      <!-- LAW -->
+      <section class="panel lg-sec" aria-label="The law">
+        <p class="eyebrow">The Law</p>
+        <div class="lg-flags">
+          <div class="lg-flag" data-ledit="law-flag-1"><b>🚩 No cozy forgiving modes</b><p>Failure lands, the world doesn&rsquo;t get gentle.</p></div>
+          <div class="lg-flag" data-ledit="law-flag-2"><b>🚩 Dice live &amp; in the open</b><p>Dice rolled live, in the open — never pre-rolled, never fudged.</p></div>
+          <div class="lg-flag" data-ledit="law-flag-3"><b>🚩 No scaling</b><p>No scaling — the world is not level-dependent.</p></div>
+          <div class="lg-flag" data-ledit="law-flag-4"><b>🚩 No placation</b><p>No placation — nothing given that wasn&rsquo;t earned, nothing let slide.</p></div>
+        </div>
+        <div class="warning lg-rule" data-ledit="law-explode">
+          <b>Exploding Dice — Skills &amp; Saving Throws Only</b>
+          <p>On a <strong>skill check</strong> or a <strong>saving throw</strong>, a natural 20 <strong>explodes</strong> — roll again and add it to the total, and keep rolling and adding on each further natural 20. <strong>Attack rolls do not explode</strong> — they keep their normal threat and confirm rules. The roller below enforces this: pick the roll type first.</p>
+        </div>
+        <div class="panel lg-out" data-ledit="law-out">
+          <b>The Standing Rule</b>
+          <p>There is always an <em>out</em> — placed in the world, never handed over. <em>Find it or miss it.</em></p>
+        </div>
+      </section>
+
+      <!-- FLOW -->
+      <section class="panel lg-sec" aria-label="How a session flows">
+        <p class="eyebrow">How a Session Flows</p>
+        <div class="lg-flow">
+          <div class="lg-step" data-ledit="flow-1"><span class="n">01</span><b>Prep</b><span>Situation built into the files first. The out placed in the world.</span></div>
+          <div class="lg-step" data-ledit="flow-2"><span class="n">02</span><b>Open</b><span>On the corrected recap from the adventure log.</span></div>
+          <div class="lg-step" data-ledit="flow-3"><span class="n">03</span><b>Play</b><span>Dice live. Skills &amp; saves explode on a natural 20; attacks don&rsquo;t. State written to its file as it happens.</span></div>
+          <div class="lg-step" data-ledit="flow-4"><span class="n">04</span><b>Land</b><span>Ends on what changed. Validator pass. Log drafted for correction.</span></div>
+          <div class="lg-step" data-ledit="flow-5"><span class="n">05</span><b>Save</b><span>One commit. The game is where the files say it is.</span></div>
+        </div>
+      </section>
+
+      <!-- DICE -->
+      <section class="panel lg-sec" aria-label="Dice">
+        <p class="eyebrow">Dice — Rolled Live</p>
+        <p class="lg-label" style="margin-top:0">Roll type — decides whether the die can explode</p>
+        <div class="lg-type-grid" role="group" aria-label="Choose a roll type">
+          <button type="button" class="btn lg-type-btn" data-type="skill" aria-pressed="true">Skill Check<small>Explodes on nat 20</small></button>
+          <button type="button" class="btn lg-type-btn" data-type="save" aria-pressed="false">Saving Throw<small>Explodes on nat 20</small></button>
+          <button type="button" class="btn lg-type-btn" data-type="attack" aria-pressed="false">Attack Roll<small>Does not explode</small></button>
+        </div>
+        <div class="lg-status" id="lgExplodeStatus" aria-live="polite"><strong>Exploding is ON</strong> — skill check: a natural 20 rolls again and adds, and keeps exploding on each further 20.</div>
+        <p class="lg-label">Die</p>
+        <div class="lg-dice-grid" role="group" aria-label="Choose a die">
+          <button type="button" class="btn lg-die-btn" data-sides="4">d4</button>
+          <button type="button" class="btn lg-die-btn" data-sides="6">d6</button>
+          <button type="button" class="btn lg-die-btn" data-sides="8">d8</button>
+          <button type="button" class="btn lg-die-btn" data-sides="10">d10</button>
+          <button type="button" class="btn lg-die-btn" data-sides="12">d12</button>
+          <button type="button" class="btn lg-die-btn" data-sides="20" aria-pressed="true">d20</button>
+          <button type="button" class="btn lg-die-btn" data-sides="100">d100</button>
+        </div>
+        <div class="lg-dice-controls">
+          <div>
+            <div class="lg-mod-box">
+              <button type="button" id="lgModMinus" aria-label="Decrease modifier">−</button>
+              <input id="lgModInput" type="number" inputmode="numeric" value="0" min="-20" max="30" aria-label="Modifier" />
+              <button type="button" id="lgModPlus" aria-label="Increase modifier">+</button>
+            </div>
+            <div class="lg-mod-label">Modifier</div>
+          </div>
+          <div style="flex:1 1 160px">
+            <button type="button" class="btn primary lg-roll-btn" id="lgRollBtn">Roll d20</button>
+            <div class="lg-mod-label">Rolled at the moment, in the open</div>
+          </div>
+        </div>
+        <div class="lg-result" id="lgRollResult" aria-live="polite">
+          <span class="empty">No roll yet this sitting. The next roll happens here, where it can be seen.</span>
+        </div>
+        <div class="lg-hist-head">
+          <span class="lg-label" style="margin:0">Roll History</span>
+          <button type="button" class="btn" id="lgClearHist">Clear</button>
+        </div>
+        <ul class="lg-hist" id="lgHistList"></ul>
+        <p class="small muted" id="lgHistEmpty">No rolls recorded yet.</p>
+      </section>
+
+      <!-- WORLD STATE -->
+      <section class="panel lg-sec" aria-label="World state">
+        <p class="eyebrow">World State</p>
+        <div data-ledit="world">
+          <p class="lg-where">2511 DR · THE BASTION OF LAST HOPE</p>
+          <p>The Bastion of Last Hope holds — six million souls behind its walls, a thousand years after the APOC scarred the crystal sphere shut.</p>
+          <p><strong>The war beyond the walls.</strong> The war goes on out there, and the held cities hold — each on its own course, none of them waiting on anyone inside the walls.</p>
+          <p><strong>The world moves on its own.</strong> Powers rise and press, cities and fronts shift on their own courses whether anyone here acts or not. Nothing is frozen, and nothing waits to be found.</p>
+        </div>
+        <button type="button" class="btn primary lg-tl-btn" id="lgTimelineBtn" aria-expanded="false" aria-controls="lgTimelinePanel">Timeline ▾</button>
+        <div id="lgTimelinePanel" hidden>
+          <ol class="lg-tl-list">
+            <li class="lg-tl-item">
+              <span class="lg-tl-year">1385 DR</span>
+              <h4>The World as It Was Published</h4>
+              <p>The last year of the world as it was published.</p>
+            </li>
+            <li class="lg-tl-item">
+              <span class="lg-tl-year">1386 DR</span>
+              <h4>Laney&rsquo;s Career Begins</h4>
+              <p>Laney&rsquo;s career begins.</p>
+            </li>
+            <li class="lg-tl-item apoc">
+              <span class="lg-tl-year">1511 DR</span>
+              <h4>The APOC</h4>
+              <p>The Demon God freed from Limbo. Eighty percent of life dead in a day. The crystal sphere scarred shut.</p>
+            </li>
+            <li class="lg-tl-item">
+              <span class="lg-tl-year">c. 1811 DR</span>
+              <h4>The Unwriting</h4>
+              <p>The dracolich&rsquo;s spell unwrites a sphere of the Bastion from Mount Waterdeep.</p>
+            </li>
+            <li class="lg-tl-item">
+              <span class="lg-tl-year">c. 2411 DR</span>
+              <h4>The Second Closing</h4>
+              <p>The Mid Wall&rsquo;s great doors shut for the second time.</p>
+            </li>
+            <li class="lg-tl-item">
+              <span class="lg-tl-year">2511 DR</span>
+              <h4>The Present Day</h4>
+              <p>The present day — the Bastion of Last Hope, a thousand years after the APOC.</p>
+            </li>
+          </ol>
+        </div>
+        <p class="lg-label" style="margin-top:20px">Fronts &amp; Clocks</p>
+        <div class="lg-empty" data-ledit="fronts">
+          <div class="big">None currently running</div>
+          <div>Between movements. The next situation&rsquo;s clocks open at its prep — not before.</div>
+        </div>
+      </section>
+
+      <!-- LOCATIONS -->
+      <section class="panel lg-sec" aria-label="Locations">
+        <p class="eyebrow">Locations</p>
+        <div class="lg-loc" data-ledit="loc-sump">
+          <h4>Sump Three</h4>
+          <p>One of the Bastion&rsquo;s sump districts — the Guild&rsquo;s boilerworks and the cistern stand here, down where the lower city&rsquo;s water and steam are worked.</p>
+        </div>
+        <div class="lg-loc" data-ledit="loc-market">
+          <h4>The Bastion Market</h4>
+          <p>The Bastion&rsquo;s great market. Six million souls, and the market feels like all of them at once.</p>
+        </div>
+        <p class="lg-label" style="margin-top:22px">Secrets</p>
+        <div class="panel lg-secrets">
+          <div class="lock" aria-hidden="true">🔒</div>
+          <h4>Sealed — DM Only</h4>
+          <p data-ledit="secrets"><code>secrets.md</code> exists as its own compartment, apart from everything above. It is never shown at the table and never leaks into the telling.</p>
+          <p style="margin-top:12px"><button type="button" class="btn" id="lgSecretsBtn">Try the seal</button></p>
+          <div class="denied" id="lgSecretsMsg" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SUNDAY TABLE -->
+      <section class="lg-zone" aria-label="The Sunday Table">
+        <p class="eyebrow">The live campaign — its own game · not the solo game</p>
+        <h3>The Sunday Table</h3>
+        <p class="muted" data-ledit="table-intro">The live campaign&rsquo;s corner of the Ledger — its own state and its own log, kept apart from the world above and from the solo game below.</p>
+        <div class="lg-grid2">
+          <section class="panel" aria-label="Sunday Table state" style="box-shadow:none">
+            <p class="eyebrow">Where the Campaign Stands</p>
+            <div data-ledit="table-state">
+              <p class="lg-where">RESUMES SUNDAY, DECEMBER 6, 2026</p>
+              <p>The Sunday table&rsquo;s game resumes <strong>Sunday, December 6, 2026</strong>.</p>
+              <p>Its state is written here as it is played — what happens at the table is the record, and this corner of the Ledger is corrected to match it.</p>
+            </div>
+          </section>
+          <section class="panel" aria-label="Sunday Table campaign log" style="box-shadow:none">
+            <p class="eyebrow">Campaign Log</p>
+            <div class="lg-empty" data-ledit="table-log">
+              <div class="big">Nothing played yet in this ledger</div>
+              <div>The log opens with the first session back — Sunday, December 6, 2026 — and fills as the campaign is played.</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- SOLO GAME -->
+      <section class="lg-zone" aria-label="The solo game — Jaspar Wren">
+        <p class="eyebrow">Solo game only — not world canon · not the Sunday table</p>
+        <h3>The Solo Game — Jaspar Wren</h3>
+        <p class="muted" data-ledit="solo-intro">Everything in this section is the solo game, kept apart from the state of the world above. The Boilerheart lives here, and only here.</p>
+        <div class="lg-grid2">
+          <section class="panel" aria-label="Character — solo game" style="box-shadow:none">
+            <p class="eyebrow">Character</p>
+            <div data-ledit="jaspar">
+              <p class="lg-char-name">Jaspar &ldquo;Tick&rdquo; Wren</p>
+              <p class="lg-char-line">Human · Rogue 3 / Psion (Seer) 1 · Level 4</p>
+              <div class="lg-stat-row">
+                <div class="lg-stat"><div class="v">23</div><div class="l">Hit Points</div></div>
+                <div class="lg-stat"><div class="v">16</div><div class="l">Armor Class</div></div>
+                <div class="lg-stat"><div class="v">+7</div><div class="l">Initiative</div></div>
+                <div class="lg-stat"><div class="v">4</div><div class="l">Level</div></div>
+              </div>
+              <p class="lg-detail"><strong>War-Torn left hand</strong> — fitted brass-and-steel, taken by a Guild press at seventeen. It ticks when he&rsquo;s nervous or standing too still; he pins a metal toothpick under the ticking spot to quiet it.</p>
+              <p class="lg-label">Feats</p>
+              <div class="lg-chips"><span class="lg-chip">Weapon Finesse</span><span class="lg-chip">Dodge</span><span class="lg-chip">Improved Initiative</span></div>
+              <p class="lg-label">Skills</p>
+              <div class="lg-skills">
+                <div class="lg-skill"><span>Search</span><b>+8</b></div>
+                <div class="lg-skill"><span>Disable Device</span><b>+8</b></div>
+                <div class="lg-skill"><span>Tumble</span><b>+8</b></div>
+                <div class="lg-skill"><span>Sense Motive</span><b>+7</b></div>
+                <div class="lg-skill"><span>Hide</span><b>+7</b></div>
+                <div class="lg-skill"><span>Move Silently</span><b>+7</b></div>
+                <div class="lg-skill"><span>Spot</span><b>+6</b></div>
+                <div class="lg-skill"><span>Listen</span><b>+6</b></div>
+                <div class="lg-skill"><span>Diplomacy</span><b>+5</b></div>
+                <div class="lg-skill"><span>Open Lock</span><b>+5</b></div>
+                <div class="lg-skill"><span>Craft (alchemy)</span><b>+5</b></div>
+                <div class="lg-skill"><span>Bluff</span><b>+4</b></div>
+                <div class="lg-skill"><span>Gather Info.</span><b>+4</b></div>
+                <div class="lg-skill"><span>Knowledge (local)</span><b>+4</b></div>
+                <div class="lg-skill"><span>Climb</span><b>+2</b></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Solo game state — the Boilerheart" style="box-shadow:none">
+            <p class="eyebrow">Where the Solo Game Stands</p>
+            <div data-ledit="solo-state">
+              <p class="lg-where">SUMP THREE · THE BOILERHEART</p>
+              <p>The Boilerheart arc stands at its end beat: the seal opened, Jaspar&rsquo;s sister rescued, Guild records taken as proof.</p>
+              <p><strong>Between movements.</strong> In the solo game, the world around Jaspar keeps moving off-screen — the Guild, the Watch, and Sump Three go on with their business whether he acts or not. Nothing is frozen waiting for him.</p>
+              <p>Play resumes from the end beat, at Shaun&rsquo;s word.</p>
+              <p class="lg-label" style="margin-top:20px">Harlo Venn</p>
+              <p>The Guild records taken at the landing name Harlo Venn&rsquo;s scheme. His position is the solo game&rsquo;s next movement&rsquo;s business.</p>
+            </div>
+          </section>
+
+          <section class="panel lg-span2" aria-label="Adventure log — solo game" style="box-shadow:none">
+            <p class="eyebrow">Adventure Log — Solo Game</p>
+            <div data-ledit="solo-log">
+              <div class="lg-log-entry">
+                <span class="lg-log-date">2026-11-17 — OPENING</span>
+                <h4>The Market</h4>
+                <p>Guild water-cart incident in the Bastion market. Sella Marr saved, the driver signed a chit. Level 4 taken — HP die rolled openly: 1 + 2 = 3.</p>
+              </div>
+              <div class="lg-log-entry">
+                <span class="lg-log-date">2026-11-17 / 18 — BOILERHEART, END BEAT</span>
+                <h4>The Seal Opened</h4>
+                <p>Seal opened, sister rescued, Guild records taken as proof. Milestone reached.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="People — solo game" style="box-shadow:none">
+            <p class="eyebrow">People — Solo Game</p>
+            <div data-ledit="solo-people">
+              <div class="lg-npc">
+                <h4>Pell</h4><span class="role">Companion — ex-pump-guard</span>
+                <div class="nums">Fighter 2 · HP 19 · AC 16 · Warhammer +5 (1d8+3)</div>
+                <p>Counts rivets under his breath when nervous. Runs on a no-spotlight leash — never solves the puzzle, never takes Jaspar&rsquo;s decisions.</p>
+              </div>
+              <div class="lg-npc">
+                <h4>Sella Marr</h4><span class="role">Spice-seller, the market</span>
+                <p>Saved by Jaspar in the water-cart incident, 2026-11-17.</p>
+              </div>
+              <div class="lg-npc">
+                <h4>Harlo Venn</h4><span class="role">Guild factor</span>
+                <p>The Boilerheart&rsquo;s villain. The Guild records taken at the landing name his scheme. His position is the next movement&rsquo;s business.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Places — solo game" style="box-shadow:none">
+            <p class="eyebrow">Places — Solo Game</p>
+            <div data-ledit="solo-places">
+              <div class="lg-loc">
+                <h4>Sump Three</h4>
+                <p>Jaspar&rsquo;s home ground — he grew up in the Sump. Site of the Boilerheart: the Guild&rsquo;s boilerworks, the seal, the cistern.</p>
+              </div>
+              <div class="lg-loc">
+                <h4>The Bastion Market</h4>
+                <p>Where the solo game opened — the Guild water-cart, Sella Marr&rsquo;s spice stall.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- SAVE -->
+      <section class="panel lg-sec" aria-label="The save">
+        <p class="eyebrow">The Save</p>
+        <div data-ledit="save">
+          <p class="lg-save-head">Save: <b>the ledger as of 2026-11-22 — the world, the Sunday table, and the solo game, each in its own files.</b><br>
+          Commit <b>ae00b98</b> · Stored in the game&rsquo;s own ledger files — one file per subject. A commit is a save; a branch is a what-if, never the record.</p>
+          <ul class="lg-file-list">
+            <li><code>character.md</code><span>Jaspar&rsquo;s state of record</span></li>
+            <li><code>world-state.md</code><span>Where the world stands</span></li>
+            <li><code>adventure-log.md</code><span>Corrected recaps</span></li>
+            <li><code>npcs.md</code><span>Each person, played from the note</span></li>
+            <li><code>locations.md</code><span>Places as established in play</span></li>
+            <li><code>secrets.md</code><span>DM-only — sealed</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="small muted" style="text-align:center;margin-top:14px" data-ledit="footer">Files as truth · Dice in the open · The world moves whether you act or not</p>
     </div>
     <div id="lairContent"></div>
   </section>
@@ -907,7 +1322,7 @@
    The Lair moved out of the hub panel onto its own page, with the same
    treatment as every other tracker page: the APOC gate, the hub's own
    styles, the scene backdrop, and the full Lair machinery — the AI DM
-   session brief, the DM's Ledger embed, and the journal with its
+   session brief, the DM's Ledger merged into the page itself, and the journal with its
    file-down rows — running on the same shared board and the same
    DM-only browser records as the hub. One record, one home at a time. */
 
@@ -1293,7 +1708,216 @@ $("lairAddBtn").addEventListener("click", () => {
   if ([...$("entryCategory").options].some(o => o.value === "aidm")) $("entryCategory").value = "aidm";
   updateScopeUI();
 });
-$("lairRefreshBtn").addEventListener("click", () => { loadSharedEntries(); loadCampaignStatus(); loadNpcStats(); });
+$("lairRefreshBtn").addEventListener("click", () => { loadSharedEntries(); loadCampaignStatus(); loadNpcStats(); loadLairLedger(); });
+
+
+/* ================= The DM's Ledger — merged into the Lair =================
+   The Ledger lives on this page now, as native sections in the Lair's
+   own treatment (Shaun, 2026-12-01). Every Ledger text block carries a
+   data-ledit id; behind the Edit page lock they edit in place, and Save
+   writes the whole set to the shared board (site_settings, key
+   lair_ledger) as a block-id → innerHTML map. On load, saved blocks
+   override the shipped text. The dice roller and the timeline are
+   machinery, not text — they stay live and are never editable. */
+const LEDGER_KEY = "lair_ledger";
+let lairEditing = false;
+function leditBlocks(){ return [...document.querySelectorAll("[data-ledit]")]; }
+function applyLairLedger(map){
+  if (!map || typeof map !== "object") return;
+  leditBlocks().forEach(el => {
+    const id = el.getAttribute("data-ledit");
+    if (typeof map[id] === "string") el.innerHTML = map[id];
+  });
+}
+async function loadLairLedger(){
+  if (!db) return;
+  try {
+    const { data, error } = await db.from(SETTINGS_TABLE).select("value").eq("key", LEDGER_KEY).maybeSingle();
+    if (error) throw error;
+    if (data && data.value) applyLairLedger(data.value);
+  } catch(e) { /* the shipped Ledger text stands */ }
+}
+function setLairEditing(on){
+  lairEditing = on;
+  document.body.classList.toggle("lair-editing", on);
+  const btn = $("lairEditBtn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "🔒 Lock page" : "🔓 Edit page";
+  }
+  const save = $("lairLedgerSaveBtn");
+  if (save) save.hidden = !on;
+  leditBlocks().forEach(el => { el.contentEditable = on ? "true" : "false"; });
+  const st = $("lairLedgerStatus");
+  if (st) st.textContent = on ? "Editing — every Ledger block above and below is open. Save when done." : "";
+}
+$("lairEditBtn").addEventListener("click", () => setLairEditing(!lairEditing));
+$("lairLedgerSaveBtn").addEventListener("click", async () => {
+  const st = $("lairLedgerStatus");
+  if (!db) { if (st) st.textContent = "The board could not be reached — nothing was saved."; return; }
+  const map = {};
+  leditBlocks().forEach(el => { map[el.getAttribute("data-ledit")] = el.innerHTML; });
+  if (st) st.textContent = "Saving…";
+  try {
+    const { error } = await db.from(SETTINGS_TABLE).upsert(
+      { key: LEDGER_KEY, value: map, updated_at: new Date().toISOString() },
+      { onConflict: "key" }
+    );
+    if (error) throw error;
+    if (st) st.textContent = "Saved ✓ — the Ledger as edited is now the record on every device.";
+  } catch(e) { if (st) st.textContent = "That save didn't go through — check the connection and try again."; }
+});
+
+/* ================= The Ledger dice roller (ported as it stood) =================
+   Skills & saving throws explode on a natural 20 and chain; attack
+   rolls never explode. Rolled live, in the open. */
+(function(){
+  var sides = 20;
+  var rollType = 'skill';
+  var dieBtns = document.querySelectorAll('.lg-die-btn');
+  var typeBtns = document.querySelectorAll('.lg-type-btn');
+  var explodeStatus = document.getElementById('lgExplodeStatus');
+  var modInput = document.getElementById('lgModInput');
+  var rollBtn = document.getElementById('lgRollBtn');
+  var result = document.getElementById('lgRollResult');
+  var histList = document.getElementById('lgHistList');
+  var histEmpty = document.getElementById('lgHistEmpty');
+  var history = [];
+
+  var TYPE_LABEL = { skill:'Skill', save:'Save', attack:'Attack' };
+  function canExplode(){ return (rollType==='skill' || rollType==='save') && sides===20; }
+  function fmtMod(m){ return (m>0?'+':'') + m; }
+
+  function updateExplodeStatus(){
+    if(rollType==='attack'){
+      explodeStatus.classList.add('off');
+      explodeStatus.innerHTML = '<strong>Exploding is OFF</strong> — attack roll: a natural 20 is a threat under the normal threat / confirm rules. It does not explode.';
+    } else if(sides!==20){
+      explodeStatus.classList.add('off');
+      explodeStatus.innerHTML = '<strong>Exploding is OFF</strong> — exploding needs a natural 20, so it only applies to a d20 ' + (rollType==='save' ? 'saving throw' : 'skill check') + '. This d' + sides + ' cannot roll one.';
+    } else {
+      explodeStatus.classList.remove('off');
+      explodeStatus.innerHTML = '<strong>Exploding is ON</strong> — ' + (rollType==='save' ? 'saving throw' : 'skill check') + ': a natural 20 rolls again and adds, and keeps exploding on each further 20.';
+    }
+  }
+
+  function selectType(btn){
+    typeBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    rollType = btn.getAttribute('data-type');
+    updateExplodeStatus();
+  }
+  typeBtns.forEach(function(b){ b.addEventListener('click', function(){ selectType(b); }); });
+
+  function selectDie(btn){
+    dieBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    sides = parseInt(btn.getAttribute('data-sides'),10);
+    rollBtn.textContent = 'Roll d' + sides;
+    updateExplodeStatus();
+  }
+  dieBtns.forEach(function(b){ b.addEventListener('click', function(){ selectDie(b); }); });
+
+  function getMod(){
+    var v = parseInt(modInput.value,10);
+    if(isNaN(v)) v = 0;
+    v = Math.max(-20, Math.min(30, v));
+    return v;
+  }
+  document.getElementById('lgModMinus').addEventListener('click', function(){ modInput.value = getMod()-1; });
+  document.getElementById('lgModPlus').addEventListener('click', function(){ modInput.value = getMod()+1; });
+  modInput.addEventListener('change', function(){ modInput.value = getMod(); });
+
+  function rollOne(){ return Math.floor(Math.random()*sides)+1; }
+
+  function roll(){
+    var mod = getMod();
+    var exploding = canExplode();
+    var rolls = [rollOne()];
+    if(exploding){
+      var guard = 0;
+      while(rolls[rolls.length-1]===20 && guard<50){
+        rolls.push(rollOne());
+        guard++;
+      }
+    }
+    var exploded = exploding && rolls.length>1;
+    var diceSum = rolls.reduce(function(a,b){ return a+b; }, 0);
+    var total = diceSum + mod;
+    var now = new Date();
+    var time = now.toLocaleTimeString([], {hour:'numeric', minute:'2-digit', second:'2-digit'});
+
+    result.classList.remove('crit','fumble','exploded','rolled');
+    if(exploded) result.classList.add('exploded');
+    else if(sides===20 && rolls[0]===20) result.classList.add('crit');
+    if(sides===20 && rolls[0]===1) result.classList.add('fumble');
+
+    var chain = rolls.join(' + ');
+    var math;
+    if(rolls.length>1) math = chain + (mod!==0 ? ' ' + (mod>0?'+':'−') + ' ' + Math.abs(mod) : '') + ' = ' + total;
+    else if(mod===0) math = 'd'+sides+' → '+rolls[0];
+    else math = rolls[0]+' '+ (mod>0?'+':'−') +' '+Math.abs(mod)+' = '+total+'  ·  d'+sides+' '+fmtMod(mod);
+    math = TYPE_LABEL[rollType]+' · ' + math;
+
+    var label = '';
+    var chainLine = '';
+    if(exploded){
+      label = ' · natural 20 — exploded ×' + (rolls.length-1);
+      chainLine = '<div class="chain">EXPLODED — ' + rolls.length + ' dice in the chain: ' + chain + '</div>';
+    } else if(sides===20 && rolls[0]===20 && rollType==='attack'){
+      label = ' · natural 20 · threat — attacks do not explode';
+    } else if(sides===20 && rolls[0]===20){
+      label = ' · natural 20';
+    }
+    if(sides===20 && rolls[0]===1) label = ' · natural 1';
+    result.innerHTML = '<div class="total">'+total+'</div><div class="math">'+math+label+'</div>' + chainLine;
+    void result.offsetWidth;
+    result.classList.add('rolled');
+
+    history.unshift({sides:sides, rolls:rolls, mod:mod, total:total, time:time, type:rollType, exploded:exploded});
+    renderHistory();
+  }
+  function renderHistory(){
+    histList.innerHTML = '';
+    histEmpty.style.display = history.length ? 'none' : 'block';
+    history.slice(0,30).forEach(function(h){
+      var rolls = h.rolls || [h.die];
+      var li = document.createElement('li');
+      var left = document.createElement('span');
+      left.textContent = (h.type ? TYPE_LABEL[h.type]+' · ' : '') + 'd'+h.sides+(h.mod!==0 ? ' '+fmtMod(h.mod) : '')+' → '+rolls.join('+')+(h.exploded ? ' ✦ exploded' : '')+(h.mod!==0 || rolls.length>1 ? ' → ' : ' ');
+      var mid = document.createElement('span');
+      mid.className='h-total'; mid.textContent = h.total;
+      var right = document.createElement('span');
+      right.className='h-time'; right.textContent = h.time;
+      var wrap = document.createElement('span'); wrap.appendChild(left); wrap.appendChild(mid);
+      li.appendChild(wrap); li.appendChild(right);
+      histList.appendChild(li);
+    });
+  }
+  rollBtn.addEventListener('click', roll);
+  document.getElementById('lgClearHist').addEventListener('click', function(){
+    history = []; renderHistory();
+    result.innerHTML = '<span class="empty">History cleared. The next roll happens here, where it can be seen.</span>';
+    result.classList.remove('crit','fumble','exploded');
+  });
+
+  var tBtn = document.getElementById('lgTimelineBtn');
+  var tPanel = document.getElementById('lgTimelinePanel');
+  tBtn.addEventListener('click', function(){
+    var open = tPanel.hidden;
+    tPanel.hidden = !open;
+    tBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tBtn.textContent = open ? 'Timeline ▴' : 'Timeline ▾';
+  });
+
+  var sBtn = document.getElementById('lgSecretsBtn');
+  var sMsg = document.getElementById('lgSecretsMsg');
+  sBtn.addEventListener('click', function(){
+    sMsg.textContent = 'Sealed. That drawer stays shut at the table.';
+  });
+  updateExplodeStatus();
+  renderHistory();
+})();
 
 /* ================= Boot ================= */
 jumpBackdropTo(campaignStatus.scene);
@@ -1301,6 +1925,7 @@ renderLairPage();
 loadSharedEntries();
 loadCampaignStatus();
 loadNpcStats();
+loadLairLedger();
 </script>
 </body>
 </html>
