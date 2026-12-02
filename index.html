@@ -2649,6 +2649,13 @@ setInterval(() => { if (!$("galleryOverlay").hidden) loadTavernChat(); }, 5000);
         saved.slice().sort().join(",") === DEFAULT_ORDER.filter(function(k){ return k !== "empty"; }).sort().join(",")) {
       saved = saved.slice(0, 12).concat(["empty"], saved.slice(12));
     }
+    /* Orders saved before the DM Screen button existed hold the
+       thirteen other keys: seat dmscreen in its shipped place
+       (index 2) and the arrangement carries over whole. */
+    if (saved.length === KEYS.length - 1 &&
+        saved.slice().sort().join(",") === DEFAULT_ORDER.filter(function(k){ return k !== "dmscreen"; }).sort().join(",")) {
+      saved = saved.slice(0, 2).concat(["dmscreen"], saved.slice(2));
+    }
     if (saved.length !== KEYS.length) return;
     if (saved.slice().sort().join(",") !== DEFAULT_ORDER.slice().sort().join(",")) return;
     applyOrder(saved);
