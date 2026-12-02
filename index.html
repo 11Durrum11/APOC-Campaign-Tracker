@@ -996,7 +996,7 @@
         <a class="hub-btn" href="dm-screen.html" target="_blank" rel="noopener" title="Open the DM Screen on its own page — the Best of Everything 3.5 reference screen"><span class="hub-name">DM Screen</span><span class="hub-sub">Best of Everything 3.5</span></a>
       </div>
       <div class="hub-item">
-        <button class="hub-btn" type="button" data-hub-action="weather" aria-expanded="false" id="weatherButton" title="Open the Weather — the sky right now, and on to the Weather Engine"><span class="hub-name">Weather</span><span class="hub-sub">the sky right now</span></button>
+        <a class="hub-btn" href="https://11durrum11.github.io/APOC-Weather-Engine/" target="_blank" rel="noopener" id="weatherButton" title="Open the Weather Engine — the sky right now over the Bastion and the Badlands"><span class="hub-name">Weather</span><span class="hub-sub">the sky right now</span></a>
       </div>
       <div class="hub-item">
         <a class="hub-btn" href="https://11durrum11.github.io/Blendcrafter/" target="_blank" rel="noopener" title="Open Blendcrafter, the APOC character creator, in a new tab"><span class="hub-name">Blendcrafter</span><span class="hub-sub">APOC Character Creator</span></a>
@@ -1202,12 +1202,6 @@
     <iframe src="sphere.html" title="Crystal Sphere Map — Realmspace" loading="lazy"></iframe>
   </section>
 
-  <section class="panel hub-content-panel" id="weatherPanel" hidden aria-label="The Weather — the sky right now">
-    <p class="eyebrow">APOC Survival · The Weather — The Sky Right Now</p>
-    <p class="sky-fact" id="skyFact">Regular fog over the Bastion — steady, thick, England-like. Only regular fog ever falls inside the walls.</p>
-    <p class="sky-note" id="skyNote">Out in the badlands all around the Bastion, the set weather rules. The Fog of Life is inert and untouchable. The sky is grey or worse: no sun, no stars, no moon.</p>
-    <p><a href="https://11durrum11.github.io/APOC-Weather-Engine/" target="_blank" rel="noopener" title="Open the Weather Engine in a new tab — the campaign's living weather">Open the Weather Engine</a></p>
-  </section>
 
 
 
@@ -1417,12 +1411,15 @@ function applySceneAndSky(){
   const category = categoryOfSubtype(subtype);
   campaignStatus.weatherCategory = category;
   $("hero").dataset.sky = category;
-  if (category === "Fog") {
-    $("skyFact").textContent = `${subtype} over the Bastion — regular fog, steady and thick, like always inside the walls.`;
-    $("skyNote").textContent = `${CATEGORY_SCENARIO[category]} The sky is grey or worse: no sun, no stars, no moon.`;
-  } else {
-    $("skyFact").textContent = "Regular fog over the Bastion — steady, thick, England-like. Only regular fog ever falls inside the walls.";
-    $("skyNote").textContent = `Out in the badlands all around the Bastion: ${subtype} (${category}). ${CATEGORY_SCENARIO[category]} The sky is grey or worse: no sun, no stars, no moon.`;
+  const sfEl = $("skyFact"), snEl = $("skyNote");
+  if (sfEl && snEl) {
+    if (category === "Fog") {
+      sfEl.textContent = `${subtype} over the Bastion — regular fog, steady and thick, like always inside the walls.`;
+      snEl.textContent = `${CATEGORY_SCENARIO[category]} The sky is grey or worse: no sun, no stars, no moon.`;
+    } else {
+      sfEl.textContent = "Regular fog over the Bastion — steady, thick, England-like. Only regular fog ever falls inside the walls.";
+      snEl.textContent = `Out in the badlands all around the Bastion: ${subtype} (${category}). ${CATEGORY_SCENARIO[category]} The sky is grey or worse: no sun, no stars, no moon.`;
+    }
   }
   const swl = $("statusWeatherLine"); if (swl) swl.textContent = `Current weather scenario: ${subtype} (${category}) — that is the badlands weather; over the Bastion itself, only regular fog ever falls.`;
 }
@@ -1516,7 +1513,7 @@ function toggleHubPanel(panelId, btnId){
   if (!panel || !btn) return;
   const opening = panel.hidden;
   document.querySelectorAll(".hub-content-panel").forEach(p => { p.hidden = true; });
-  ["canonButton", "trackerButton", "cosmetologyButton", "weatherButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
+  ["canonButton", "trackerButton", "cosmetologyButton"].forEach(id => { const b = $(id); if (b) b.setAttribute("aria-expanded", "false"); });
   panel.hidden = !opening;
   btn.setAttribute("aria-expanded", opening ? "true" : "false");
   if (opening) {
@@ -1531,8 +1528,6 @@ function activateHub(btn){
     toggleHubPanel("canonPanel", "canonButton");
   } else if (action === "cosmetology") {
     toggleHubPanel("cosmetologyPanel", "cosmetologyButton");
-  } else if (action === "weather") {
-    toggleHubPanel("weatherPanel", "weatherButton");
   } else if (action === "gallery") {
     openGallery();
   }
