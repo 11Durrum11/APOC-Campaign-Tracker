@@ -125,7 +125,7 @@
        are gone (they live in the hub now), so the hero is exactly
        title-height on EVERY screen — no dead space above the hub,
        nothing to scroll past before anything is open. */
-    min-height:0;margin:0 -16px;padding:6px 24px 6px;
+    min-height:0;margin:0 -16px;padding:2px 24px 6px;
     display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;column-gap:28px;justify-content:flex-start;
     border-bottom:1px solid var(--card-border);
   }
@@ -170,6 +170,9 @@
     .hero-recon-sub{display:none}
   }
   .eyebrow{margin:0 0 2px;color:var(--primary);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+  /* The very top line pulled a little closer together (Shaun,
+     2026-12-04) so the version badge sits right next to 2511 DR. */
+  .hero-copy>.eyebrow:first-child{letter-spacing:.07em}
   /* "SYSTEM HUB" small-caps line directly under the APOC Survival
      heading (Shaun, 2026-11-07) — it replaces the old "APOC System
      Hub" title that sat over the hub grid; the grid is untouched. */
@@ -607,7 +610,7 @@
      touch-first (coarse pointer) device up to 1400px wide. */
   @media (max-width:760px), (pointer:coarse) and (max-width:1400px){
     .page{padding:0 10px 22px}
-    .hero{margin:0 -10px;min-height:0;padding:10px 16px 8px}
+    .hero{margin:0 -10px;min-height:0;padding:4px 16px 8px}
     .timer{justify-content:flex-start}
     .form-grid{grid-template-columns:1fr}
     .toolbar{grid-template-columns:1fr 1fr}
@@ -815,7 +818,7 @@
   <!-- 1 / Visual hero header -->
   <header class="hero" id="hero" data-sky="Fog">
     <div class="hero-copy">
-      <p class="eyebrow">The Bastion of Last Hope · 2511 DR <span id="siteVersion" hidden style="display:inline-block;margin-left:.45rem;padding:.05rem .45rem;border:1px solid rgba(255,255,255,.35);border-radius:.375rem;font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.85;vertical-align:1px"></span></p>
+      <p class="eyebrow">The Bastion of Last Hope · 2511 DR <span id="siteVersion" hidden style="display:inline-block;margin-left:.22rem;padding:.05rem .45rem;border:1px solid rgba(255,255,255,.35);border-radius:.375rem;font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.85;vertical-align:1px"></span></p>
       <h1>APOC Survival</h1>
       <p class="eyebrow hero-hub-line" id="hubHeading">SYSTEM HUB</p>
       <!-- Version indicator (Shaun, 2026-11-04; moved up beside the
