@@ -165,6 +165,9 @@
   @media (max-width:760px){
     .hero-recon{margin-left:0;text-align:left;margin-top:10px}
     .hero-recon .timer{justify-content:flex-start}
+    /* Phone side only (Shaun, 2026-12-04): the "Every other Sunday ·
+       11:00 AM · Phoenix" sub-line under the reconvenes date is gone. */
+    .hero-recon-sub{display:none}
   }
   .eyebrow{margin:0 0 2px;color:var(--primary);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
   /* "SYSTEM HUB" small-caps line directly under the APOC Survival
@@ -804,38 +807,6 @@
      arranging it shows as a dashed cell so a button can be dropped
      into it — that is how a button reaches the bottom-left cell. */
   body.hub-arranging .hub-spacer{outline:1px dashed hsla(222,89%,55%,.55);outline-offset:-1px;border-radius:8px}
-
-  /* Phone PORTRAIT lock (Shaun, 2026-12-02 — "take off the slop of the
-     up and down… nothing should ever have to go up and down… except
-     when you turn the phone sideways you have to scroll"): on the
-     phone side in portrait the hub page NEVER scrolls — no scroll, no
-     bounce, no overscroll slop, in any state. The page is locked to
-     exactly the viewport height (100dvh, so the browser toolbar can
-     no longer lend it the 100vh slack that read as up-and-down play),
-     and the page column flexes so the hub grid absorbs whatever
-     height the phone gives it: every button stays on screen, nothing
-     is clipped and nothing can move. Landscape phones keep normal
-     scrolling (below) — the short sideways height needs it. Desktop
-     is untouched: every rule here lives inside the phone-side +
-     orientation queries. */
-  @media (max-width:760px) and (orientation:portrait), (pointer:coarse) and (max-width:1400px) and (orientation:portrait){
-    html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
-    body{min-height:100dvh}
-    .page{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-    .hero{flex:none}
-    #system{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-    .hub-row{flex:1 1 auto;min-height:0;grid-auto-rows:1fr}
-    .hub-item{min-height:0}
-    .hub-btn{height:100%;min-height:0}
-  }
-  /* Phone LANDSCAPE (same order): sideways the hub DOES scroll — the
-     height is short and everything must stay reachable — but the ends
-     stay firm: no overscroll bounce past the top or bottom, and the
-     body height is measured in dvh so no dead slack rides along. */
-  @media (max-width:760px) and (orientation:landscape), (pointer:coarse) and (max-width:1400px) and (orientation:landscape){
-    html,body{overscroll-behavior:none}
-    body{min-height:100dvh}
-  }
 </style>
 </head>
 <body data-scene="bastion-streets">
@@ -1298,9 +1269,19 @@ function tickCountdown(){
   const inSession = now >= start && now < start + SESSION_LENGTH_MS;
   const target = inSession ? start + SESSION_LENGTH_MS : start;
   const label = new Intl.DateTimeFormat("en-US", { timeZone:"America/Phoenix", weekday:"long", month:"long", day:"numeric", year:"numeric" }).format(new Date(start));
+  /* Phone side only (Shaun, 2026-12-04): the date reads as numbers —
+     "Sunday, 12 6, 2026" — and Phoenix is not named. The wide-screen
+     line keeps the full words. */
+  let shownLabel = label, shownTail = " at 11:00 AM Phoenix";
+  if (window.matchMedia("(max-width:760px)").matches){
+    const parts = {};
+    for (const part of new Intl.DateTimeFormat("en-US", { timeZone:"America/Phoenix", weekday:"long", month:"numeric", day:"numeric", year:"numeric" }).formatToParts(new Date(start))) parts[part.type] = part.value;
+    shownLabel = `${parts.weekday}, ${parts.month} ${parts.day}, ${parts.year}`;
+    shownTail = " at 11:00 AM";
+  }
   $("nextSessionLabel").textContent = inSession
-    ? `The table is gathered now — session began ${label} at 11:00 AM`
-    : `${label} at 11:00 AM Phoenix`;
+    ? `The table is gathered now — session began ${shownLabel} at 11:00 AM`
+    : `${shownLabel}${shownTail}`;
   /* The digits count to the session END while a session is running
      and to the next session's start otherwise — say which, so the
      numbers never sit under the wrong label (bug sweep, 2026-11-08). */
