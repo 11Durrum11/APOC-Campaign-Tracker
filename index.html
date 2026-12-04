@@ -837,7 +837,7 @@
     <div class="hero-recon" aria-label="The table reconvenes">
       <div class="hero-recon-text">
         <p class="eyebrow">The Table Reconvenes</p>
-        <p class="countdown-date" id="nextSessionLabel">Sunday, December 6, 2026 at 11:00 AM</p>
+        <p class="countdown-date" id="nextSessionLabel">Sunday, 12 6 26 at 11:00 AM</p>
         <p class="hero-recon-sub">Every other Sunday · 11:00 AM</p>
       </div>
       <div class="hero-recon-count">
@@ -1268,11 +1268,14 @@ function tickCountdown(){
   const start = nextSessionStart(now);
   const inSession = now >= start && now < start + SESSION_LENGTH_MS;
   const target = inSession ? start + SESSION_LENGTH_MS : start;
-  const label = new Intl.DateTimeFormat("en-US", { timeZone:"America/Phoenix", weekday:"long", month:"long", day:"numeric", year:"numeric" }).format(new Date(start));
+  const labelParts = {};
+  for (const part of new Intl.DateTimeFormat("en-US", { timeZone:"America/Phoenix", weekday:"long", month:"numeric", day:"numeric", year:"numeric" }).formatToParts(new Date(start))) labelParts[part.type] = part.value;
+  const label = `${labelParts.weekday}, ${labelParts.month} ${labelParts.day} ${String(labelParts.year).slice(2)}`;
   /* Phone side only (Shaun, 2026-12-04): the line reads exactly
      "Every other Sunday, 12 6 26" — every other next to the Sunday,
      then the next date as numbers. No Phoenix, no time, no separate
-     sub-line. The wide-screen line keeps the full words. */
+     sub-line. The wide-screen line carries the same numbers inside
+     its longer line (Shaun, 2026-12-04). */
   let shownLabel = label, shownTail = " at 11:00 AM", inSessionLabel = label;
   if (window.matchMedia("(max-width:760px)").matches){
     const parts = {};
