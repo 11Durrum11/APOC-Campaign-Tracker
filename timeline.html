@@ -50,22 +50,42 @@
 <title>The APOC Timeline — from the end of the published works to 2511 DR</title>
 <style>
   :root{
-    --bg:#0e0e11; --panel:#17171c; --panel2:#1d1d24; --ink:#e8e4d8; --dim:#a49e8f;
-    --line:#8a2f23; --gold:#c9a227; --violet:#8b5cf6; --grey:#5c5c64;
+    /* ONE aesthetic across the whole APOC system (Shaun, 2026-12-03): this page
+       carries the hub/tracker's own palette and component treatments — same
+       vars, same values as the tracker and the canon site (History). */
+    color-scheme:dark;
+    --bg:hsl(222 22% 10%); --panel:hsla(222,20%,14%,.55); --panel2:hsla(222,20%,13%,.88);
+    --ink:hsl(42 38% 88%); --dim:hsl(220 12% 62%);
+    --line:hsl(38 92% 50%); --gold:hsl(38 92% 50%); --grey:hsl(220 16% 38%);
+    --card-border:hsl(220 16% 24%); --radius:12px;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:Georgia,'Times New Roman',serif;}
+       font-family:Georgia,'Times New Roman',serif;
+       overflow-x:hidden;overflow-x:clip;min-height:100vh}
+  /* The hub's own backdrop treatment, unchanged: a plain fixed scene layer
+     under the same gradient scrim the tracker hub carries. */
+  body::before{
+    content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;
+    background-image:url("assets/scenes/bastion-streets.webp");background-size:cover;background-position:center;
+    opacity:.45;
+  }
+  body::after{
+    content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+    background:
+      linear-gradient(180deg,hsla(222,22%,10%,.62),hsla(222,22%,10%,.86) 46%,hsla(222,22%,10%,.96) 100%),
+      radial-gradient(ellipse at 50% 0%,transparent 0%,hsla(222,22%,10%,.40) 72%);
+  }
   header{padding:28px 22px 6px;text-align:center}
   h1{margin:0;font-size:1.9rem;letter-spacing:.14em;text-transform:uppercase}
   .sub{color:var(--dim);font-style:italic;margin-top:6px}
   .hint{color:var(--grey);font-size:.85rem;text-align:center;margin-top:4px}
-  .hub-back{display:inline-block;color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid #2c2c34;border-top:3px solid var(--gold);border-radius:999px;padding:.32rem .9rem;font-size:.85rem;margin-bottom:12px}
+  .hub-back{display:inline-block;color:var(--ink);text-decoration:none;background:var(--panel);border:1px solid var(--card-border);border-top:3px solid var(--gold);border-radius:999px;padding:.32rem .9rem;font-size:.85rem;margin-bottom:12px}
   /* ---------- anchor chips ---------- */
   .anchors{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative;z-index:60;
            max-width:1100px;margin:14px auto 0;padding:0 14px}
   .anchors a{color:var(--ink);text-decoration:none;background:var(--panel);
-             border:1px solid #2c2c34;border-top:3px solid var(--line);border-radius:999px;
+             border:1px solid var(--card-border);border-top:3px solid var(--line);border-radius:999px;
              padding:7px 14px;font-size:.85rem;cursor:pointer}
   .anchors a.gold{border-top-color:var(--gold)}
   .anchors a.grey{border-top-color:var(--grey)}
@@ -75,16 +95,16 @@
   .scroll{padding:8px 0 2px}
   .track{position:relative;width:100%;max-width:1600px;height:470px;margin:0 auto}
   .axis{position:absolute;left:1%;right:1%;top:225px;height:4px;
-        background:linear-gradient(90deg,#3a3a41,var(--line) 8%,var(--line) 92%,var(--gold));border-radius:2px}
-  .era{position:absolute;top:207px;height:40px;background:rgba(139,92,246,.10);
-       border-top:1px dashed rgba(139,92,246,.4);border-bottom:1px dashed rgba(139,92,246,.4)}
+        background:linear-gradient(90deg,hsl(220 16% 28%),var(--line) 8%,var(--line) 92%,var(--gold));border-radius:2px}
+  .era{position:absolute;top:207px;height:40px;background:hsla(220,12%,62%,.10);
+       border-top:1px dashed hsla(220,12%,62%,.4);border-bottom:1px dashed hsla(220,12%,62%,.4)}
   .era span{position:absolute;top:10px;left:0;right:0;text-align:center;color:var(--dim);
             font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
   .entry{position:absolute;top:217px;width:20px;height:20px;margin-left:-10px;z-index:3;
          background:none;border:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .entry .dot{display:block;width:20px;height:20px;border-radius:50%;
               background:var(--bg);border:4px solid var(--line)}
-  .entry.gold .dot{border-color:var(--gold)} .entry.grey .dot{border-color:var(--grey)}
+  .entry.gold .dot{border-color:var(--gold);background:var(--gold)} .entry.grey .dot{border-color:var(--grey)}
   .entry .lab{position:absolute;left:50%;transform:translateX(-50%);width:min(148px,23vw);
               text-align:center;pointer-events:none}
   .entry.first .lab{left:0;transform:none;text-align:left;width:150px}
@@ -103,7 +123,7 @@
   .entry.mid.below .lab{top:80px}
   .entry.far.above .lab{bottom:130px}
   .entry.far.below .lab{top:130px}
-  .entry .lab::after{content:"";position:absolute;left:50%;width:2px;background:#3c3c45}
+  .entry .lab::after{content:"";position:absolute;left:50%;width:2px;background:hsl(220 16% 30%)}
   .entry.above .lab::after{top:100%;height:22px}
   .entry.below .lab::after{bottom:100%;height:22px}
   .entry.far.above .lab::after{height:122px}
@@ -111,19 +131,19 @@
   .entry.mid.above .lab::after{height:72px}
   .entry.mid.below .lab::after{height:72px}
   .entry:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:50%}
-  .entry.lit .dot{box-shadow:0 0 0 5px rgba(201,162,39,.35)}
+  .entry.lit .dot{box-shadow:0 0 0 5px hsla(38,92%,50%,.35)}
   .detail{display:none}
   #n4 .lab{width:212px}
-  .dtag{display:inline-block;color:#b98a2f;font-size:.58rem;letter-spacing:.18em;
+  .dtag{display:inline-block;color:var(--gold);font-size:.58rem;letter-spacing:.18em;
         text-transform:uppercase;margin-left:7px;vertical-align:2px}
-  #tip .draftline{color:#b98a2f;font-size:.72rem;letter-spacing:.22em;
+  #tip .draftline{color:var(--gold);font-size:.72rem;letter-spacing:.22em;
         text-transform:uppercase;margin:0 0 6px}
   /* ---------- the hover-over bubble ---------- */
   #tip{position:fixed;z-index:50;display:none;max-width:min(88vw,450px);
        max-height:72vh;overflow-y:auto;background:var(--panel2);
-       border:1px solid #3a3a44;border-top:3px solid var(--gold);border-radius:8px;
+       border:1px solid var(--card-border);border-top:3px solid var(--gold);border-radius:var(--radius);
        padding:.8rem 1rem;box-shadow:0 10px 34px rgba(0,0,0,.65);
-       font-size:1.02rem;line-height:1.5;color:#ddd7c8}
+       font-size:1.02rem;line-height:1.5;color:var(--ink)}
   #tip.show{display:block}
   #tip .tyr{color:var(--gold);font-size:1.06rem;margin:0}
   #tip h3{margin:1px 0 2px;font-size:1.08rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
@@ -131,15 +151,15 @@
   #tip p{margin:0 0 9px} #tip p:last-child{margin-bottom:0}
   /* ---------- unsettled ---------- */
   .preface{max-width:1000px;margin:16px auto 2px;padding:12px 18px;background:var(--panel);
-        border:1px solid #2c2c34;border-radius:6px;color:var(--dim)}
+        border:1px solid var(--card-border);border-radius:var(--radius);color:var(--dim);backdrop-filter:blur(3px)}
   .preface h2{margin:0 0 6px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
   .preface p{margin:0 0 6px;font-size:.92rem;line-height:1.5}
   .preface p:last-child{margin-bottom:0}
-  .preface b{color:#c9c2b0;font-weight:normal}
+  .preface b{color:hsl(42 38% 82%);font-weight:normal}
   .open{max-width:1000px;margin:14px auto 34px;padding:14px 18px;background:var(--panel2);
-        border:1px solid #2c2c34;border-radius:6px}
+        border:1px solid var(--card-border);border-radius:var(--radius);backdrop-filter:blur(3px)}
   .open h2{margin:0 0 8px;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-  .open ul{margin:0;padding-left:20px;color:#cfc9ba;font-size:.95rem;line-height:1.55}
+  .open ul{margin:0;padding-left:20px;color:hsl(42 30% 82%);font-size:.95rem;line-height:1.55}
   footer{color:var(--grey);font-size:.8rem;text-align:center;padding:0 16px 26px}
   @media (max-width:760px){
     .track{height:330px}
